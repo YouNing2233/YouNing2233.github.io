@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Agreement Center · LTEDC / USE / TJM3</title>
+<meta name="description" content="Online reading of the LTEDC, USE and Tianjin Metro MTR3 Adapted Edition User Agreements">
+<style>
+:root{
+  --brand:#0b57d0;
+  --brand-2:#1677ff;
+  --brand-ink:#072a66;
+  --cyan:#00a6ff;
+  --ink:#0d1b33;
+  --text:#33435a;
+  --muted:#6b7c93;
+  --line:#e4ebf4;
+  --line-strong:#d7e2ef;
+  --surface:#ffffff;
+  --page:#f3f6fb;
+  --soft:#f7faff;
+  --radius:20px;
+  --header-h:72px;
+  --max:1240px;
+  --shadow:0 18px 50px rgba(10,44,102,.08);
+  --shadow-sm:0 8px 24px rgba(10,44,102,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--page);
+  font-size:16px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+a{color:var(--brand);text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid rgba(22,119,255,.38);outline-offset:2px;border-radius:8px}
+::selection{background:#cfe6ff;color:#062b6f}
+
+/* ---------- top utility bar ---------- */
+.utility-bar{background:#06152e;color:rgba(255,255,255,.72);font-size:12.5px;letter-spacing:.02em}
+.utility-inner{max-width:var(--max);margin:0 auto;padding:0 28px;height:36px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.utility-left{display:inline-flex;align-items:center;white-space:nowrap}
+.utility-dot{width:6px;height:6px;border-radius:50%;background:#39c6ff;display:inline-block;margin-right:9px;box-shadow:0 0 0 4px rgba(57,198,255,.14)}
+.utility-right{display:flex;align-items:center;gap:18px;white-space:nowrap}
+.utility-right a{color:rgba(255,255,255,.7)}
+.utility-right a:hover{color:#fff}
+.utility-right .u-sep{width:1px;height:11px;background:rgba(255,255,255,.18)}
+
+/* ---------- sticky header ---------- */
+.site-header{position:sticky;top:0;z-index:80;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(220,230,243,.9);transition:box-shadow .25s ease}
+.site-header.is-scrolled{box-shadow:0 8px 30px rgba(10,44,102,.08)}
+.nav-inner{max-width:var(--max);margin:0 auto;padding:0 28px;height:var(--header-h);display:flex;align-items:center;gap:30px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);flex-shrink:0}
+.brand-mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#073582 0%,#0b57d0 52%,#22a7ff 100%);box-shadow:0 8px 20px rgba(11,87,208,.28);flex-shrink:0}
+.brand-mark svg{width:25px;height:25px}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-text strong{font-size:19px;font-weight:750;letter-spacing:.02em;color:#0b1f3f}
+.brand-text small{font-size:10px;letter-spacing:.14em;color:var(--muted);font-weight:650;margin-top:3px;white-space:nowrap}
+.main-nav{display:flex;align-items:center;gap:28px;margin-left:14px;height:100%}
+.nav-link{position:relative;height:100%;display:flex;align-items:center;color:#34465f;font-size:14.5px;font-weight:500;white-space:nowrap}
+.nav-link:hover{color:var(--brand)}
+.nav-link.active{color:var(--brand);font-weight:650}
+.nav-link.active::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#0b57d0,#1aa7ff)}
+.nav-actions{margin-left:auto;display:flex;align-items:center;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;font-size:13.5px;font-weight:650;font-family:inherit;cursor:pointer;border:1px solid transparent;transition:all .2s ease;white-space:nowrap;line-height:1}
+.btn svg{width:15px;height:15px;flex-shrink:0}
+.btn-ghost{background:#fff;border-color:var(--line-strong);color:#253753}
+.btn-ghost:hover{border-color:#9fc2ff;color:var(--brand);background:#f7fbff}
+.btn-primary{background:linear-gradient(135deg,#0b57d0,#1178ff);color:#fff;box-shadow:0 8px 18px rgba(11,87,208,.22)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(11,87,208,.3)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 500px at 85% 10%,rgba(65,190,255,.36),transparent 60%),linear-gradient(120deg,#04143a 0%,#072b6b 42%,#0b57d0 100%);color:#fff;padding:54px 0 132px}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.75),transparent 88%);mask-image:linear-gradient(to bottom,rgba(0,0,0,.75),transparent 88%);pointer-events:none}
+.hero::after{content:"";position:absolute;width:560px;height:560px;right:-140px;top:-220px;border-radius:50%;background:radial-gradient(circle,rgba(0,166,255,.25),rgba(0,166,255,0) 68%);pointer-events:none}
+.hero-watermark{position:absolute;right:-10px;bottom:-80px;font-size:clamp(160px,24vw,340px);font-weight:800;letter-spacing:-.04em;line-height:1;color:rgba(255,255,255,.045);pointer-events:none;user-select:none;font-family:Arial,Helvetica,sans-serif}
+.hero-inner{position:relative;max-width:var(--max);margin:0 auto;padding:0 28px;z-index:2}
+.breadcrumb{display:flex;align-items:center;gap:8px;font-size:12.5px;color:rgba(255,255,255,.68);margin-bottom:38px;flex-wrap:wrap}
+.breadcrumb a{color:rgba(255,255,255,.78)}
+.breadcrumb a:hover{color:#fff}
+.breadcrumb .sep{opacity:.42}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:60px;align-items:end}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);border-radius:999px;font-size:11.5px;letter-spacing:.16em;font-weight:650;color:#cfe7ff;text-transform:uppercase}
+.eyebrow-dot{width:6px;height:6px;border-radius:50%;background:#4bd0ff;box-shadow:0 0 12px #4bd0ff}
+.hero h1{margin:20px 0 16px;font-size:clamp(34px,4.1vw,54px);line-height:1.22;font-weight:760;letter-spacing:.01em;text-wrap:balance}
+.hero h1 .h1-sub{display:block;font-size:.62em;font-weight:560;color:rgba(255,255,255,.84);margin-top:8px;letter-spacing:.03em}
+.hero-lead{max-width:720px;margin:0;color:rgba(235,245,255,.8);font-size:15.5px;line-height:1.9}
+.meta-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chip{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.9);font-size:12.8px;backdrop-filter:blur(8px);white-space:nowrap}
+.chip svg{width:14px;height:14px;opacity:.8;flex-shrink:0}
+.hero-panel{position:relative;padding:24px;border-radius:22px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);box-shadow:0 24px 60px rgba(0,10,40,.28);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.hero-panel-kicker{font-size:10.5px;letter-spacing:.16em;color:#9fd0ff;font-weight:650;margin-bottom:16px}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hero-stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 10px;text-align:center}
+.hero-stat strong{display:block;font-size:28px;font-weight:750;line-height:1.1;color:#fff}
+.hero-stat span{font-size:11.5px;color:rgba(255,255,255,.65);letter-spacing:.06em}
+.hero-panel-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);margin:18px 0}
+.hero-panel-row{display:flex;justify-content:space-between;gap:14px;font-size:12.4px;color:rgba(255,255,255,.66);padding:5px 0}
+.hero-panel-row b{font-weight:600;color:rgba(255,255,255,.92);text-align:right}
+.hero-panel-tag{margin-top:16px;display:flex;align-items:center;gap:8px;font-size:10.5px;letter-spacing:.12em;color:#a9d8ff}
+.hero-panel-tag i{width:6px;height:6px;border-radius:50%;background:#4bd0ff;display:inline-block;box-shadow:0 0 10px #4bd0ff}
+
+/* ---------- layout ---------- */
+.page-shell{max-width:var(--max);margin:-64px auto 0;padding:0 28px 84px;position:relative;z-index:5}
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}
+.sidebar{position:relative;min-width:0}
+.sidebar-sticky{position:sticky;top:96px;max-height:calc(100vh - 112px);overflow:auto;padding:2px 2px 12px;scrollbar-width:thin;scrollbar-color:#c9d8ee transparent}
+.sidebar-sticky::-webkit-scrollbar{width:6px}
+.sidebar-sticky::-webkit-scrollbar-thumb{background:#c9d8ee;border-radius:99px}
+.toc-card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);padding:10px 12px 14px;margin-bottom:16px}
+.mobile-toc-btn{display:none}
+.toc-head{display:flex;justify-content:space-between;align-items:center;padding:10px 8px 12px;font-size:12px;letter-spacing:.12em;color:var(--muted);font-weight:650}
+.toc-progress-inline{color:var(--brand);letter-spacing:0;font-variant-numeric:tabular-nums}
+.toc{display:flex;flex-direction:column;gap:2px}
+.toc-chapter{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;font-size:13.5px;font-weight:650;color:#1a2e4c;line-height:1.45;transition:all .18s}
+.toc-chapter:hover{background:#f3f8ff;color:var(--brand)}
+.toc-chapter.is-active,.toc-chapter.is-parent{color:var(--brand);background:#edf5ff}
+.toc-cnum{font-size:10.5px;font-weight:700;color:#92a6c2;font-variant-numeric:tabular-nums;width:20px;flex-shrink:0}
+.toc-chapter.is-active .toc-cnum,.toc-chapter.is-parent .toc-cnum{color:var(--brand)}
+.toc-articles{margin:1px 0 7px 19px;padding-left:11px;border-left:1px solid #e6edf7;display:flex;flex-direction:column;gap:1px}
+.toc-article{display:block;padding:6px 8px;border-radius:7px;font-size:12.4px;line-height:1.5;color:#65758c;transition:all .16s}
+.toc-article:hover{color:var(--brand);background:#f6faff}
+.toc-article.is-active{color:var(--brand);background:#edf5ff;font-weight:600}
+.toc-divider{margin:12px 8px 8px;padding-top:14px;border-top:1px dashed #dfe8f4;font-size:11px;letter-spacing:.14em;color:#8a9ab0;font-weight:650}
+.toc-att{display:block;padding:7px 10px;border-radius:8px;font-size:12.5px;color:#51647e}
+.toc-att:hover,.toc-att.is-active{color:var(--brand);background:#f3f8ff}
+.side-help{background:linear-gradient(150deg,#07255d,#0b57d0);color:#fff;border-radius:18px;padding:20px;box-shadow:0 14px 30px rgba(11,87,208,.18)}
+.side-help .sh-kicker{font-size:10.5px;letter-spacing:.14em;color:#9fd0ff;font-weight:650;margin-bottom:8px}
+.side-help h4{margin:0 0 6px;font-size:15px;font-weight:650}
+.side-help p{margin:0 0 14px;font-size:12.5px;line-height:1.75;color:rgba(255,255,255,.75)}
+.side-help a{display:inline-flex;align-items:center;gap:6px;color:#fff;font-size:12.5px;font-weight:650;background:rgba(255,255,255,.12);padding:8px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.14)}
+.side-help a:hover{background:rgba(255,255,255,.2)}
+
+/* ---------- content ---------- */
+.content{min-width:0;display:flex;flex-direction:column;gap:20px}
+.reading-notice{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid #dbe8fb;border-radius:18px;padding:18px 22px;box-shadow:var(--shadow-sm);border-left:4px solid var(--brand)}
+.notice-icon{width:36px;height:36px;border-radius:11px;background:#eaf3ff;color:var(--brand);display:grid;place-items:center;flex-shrink:0}
+.notice-icon svg{width:18px;height:18px}
+.reading-notice strong{display:block;font-size:14.5px;color:#0d2f6b;margin-bottom:2px}
+.reading-notice p{margin:0;font-size:13.5px;line-height:1.8;color:#54667f}
+.chapter-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:34px 40px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden;scroll-margin-top:96px}
+.chapter-card::before{content:"";position:absolute;left:0;top:0;width:100%;height:4px;background:linear-gradient(90deg,#0b57d0,#1e88ff 45%,#57d0ff)}
+.chapter-header{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding-bottom:20px;border-bottom:1px solid #eaf0f8;margin-bottom:4px}
+.chapter-kicker{font-size:10.5px;letter-spacing:.18em;color:#7b91ae;font-weight:700;margin-bottom:5px}
+.chapter-header h2{margin:0;font-size:25px;line-height:1.35;font-weight:750;color:#0b1f3f;letter-spacing:.01em}
+.chapter-ghost{font-size:62px;line-height:1;font-weight:800;color:#edf3fb;letter-spacing:-.04em;user-select:none}
+.article{padding:27px 0 21px;border-bottom:1px dashed #e7eef7;scroll-margin-top:100px}
+.article:last-child{border-bottom:none;padding-bottom:10px}
+.article-title{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;font-size:17.5px;line-height:1.5;font-weight:700;color:#10264a;position:relative;flex-wrap:wrap}
+.article-no{color:var(--brand);font-weight:700;flex-shrink:0}
+.article-name{font-weight:700}
+.anchor-link{margin-left:4px;font-size:13px;color:#b3c3d9;opacity:0;transition:opacity .18s;font-weight:500;align-self:center}
+.article-title:hover .anchor-link{opacity:1}
+.anchor-link:hover{color:var(--brand)}
+.clause{margin:0 0 12px;color:#36475e;font-size:15.5px;line-height:1.95;text-align:justify;letter-spacing:.005em;word-break:break-word}
+.clause:last-child{margin-bottom:0}
+.clause-key{margin:13px 0;padding:12px 16px 12px 18px;color:#0a2c63;background:linear-gradient(90deg,#f0f6ff 0%,rgba(240,246,255,0) 100%);border-left:3px solid #1c74f5;border-radius:0 10px 10px 0;font-weight:600}
+.clause-key strong{font-weight:700}
+.xref{color:#0b57d0;border-bottom:1px dashed rgba(11,87,208,.42);font-weight:inherit;white-space:nowrap}
+.xref:hover{border-bottom-style:solid;background:#eef5ff}
+.url-link{color:#0b57d0;word-break:break-all;border-bottom:1px solid rgba(11,87,208,.25)}
+.url-link:hover{border-bottom-color:var(--brand)}
+
+/* ---------- appendices ---------- */
+.appendices-head{margin:26px 4px 2px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.appendices-head .kicker{font-size:10.5px;letter-spacing:.18em;color:var(--brand);font-weight:700;margin-bottom:4px}
+.appendices-head h2{margin:0;font-size:26px;font-weight:760;color:#0b1f3f}
+.appendices-head .sub{font-size:12.5px;color:var(--muted)}
+.attachment-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 38px 30px;box-shadow:var(--shadow);scroll-margin-top:100px}
+.attachment-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:18px;border-bottom:1px solid #eaf0f8}
+.attachment-badge{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:7px;background:#eaf3ff;color:var(--brand);font-size:12px;font-weight:700;letter-spacing:.03em}
+.attachment-head h2{margin:0;font-size:20px;line-height:1.45;font-weight:720;color:#0b1f3f}
+.table-wrap{margin:18px 0 16px;border:1px solid #e1eaf5;border-radius:13px;overflow-x:auto;background:#fff}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th{background:linear-gradient(180deg,#f4f8ff,#edf4ff);color:#123d83;font-size:13px;font-weight:650;text-align:left;padding:13px 16px;border-bottom:1px solid #dbe7f6;white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid #edf2f9;font-size:13.2px;line-height:1.7;color:#3c4e66;vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even) td{background:#fafcff}
+td:first-child{color:#192e4f;font-weight:500}
+.att-note{margin-top:12px;padding:13px 16px;border-radius:11px;background:#f7faff;border:1px solid #e3edf9;color:#5c6f87;font-size:13px;line-height:1.85}
+
+/* ---------- preamble / parties ---------- */
+.preamble-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 38px 28px;box-shadow:var(--shadow);scroll-margin-top:100px}
+.preamble-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid #eaf0f8;margin-bottom:20px}
+.preamble-head .kicker{font-size:10.5px;letter-spacing:.18em;color:var(--brand);font-weight:700;margin-bottom:2px}
+.preamble-head h2{margin:0;font-size:20px;font-weight:740;color:#0b1f3f}
+.preamble-badge{font-size:11.5px;color:#4e6a91;background:#f2f7ff;border:1px solid #e1edfd;padding:5px 10px;border-radius:8px;white-space:nowrap}
+.party-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.party-block{border:1px solid #e6eef8;border-radius:14px;padding:18px 18px 14px;background:linear-gradient(180deg,#fbfdff,#f8fbff)}
+.party-label{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--brand);background:#eaf3ff;border-radius:7px;padding:4px 9px;margin-bottom:10px}
+.party-value{margin:0 0 12px;font-size:14px;line-height:1.8;color:#182f52;font-weight:600}
+.party-details{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.party-details li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;font-size:12.5px;line-height:1.7}
+.party-key{color:#8394aa}
+.party-val{color:#43566f;word-break:break-word}
+.recital{margin-top:20px;padding:16px 18px;border-radius:12px;background:#f7faff;border:1px solid #e4eefb;display:flex;gap:12px;align-items:flex-start}
+.recital-tag{flex-shrink:0;font-size:11px;font-weight:700;color:var(--brand);background:#e8f2ff;padding:3px 8px;border-radius:6px;margin-top:2px}
+.recital p{margin:0;font-size:13.5px;line-height:1.9;color:#53677f}
+
+/* ---------- footer ---------- */
+.site-footer{background:#06142b;color:rgba(255,255,255,.66);padding:56px 0 0;margin-top:20px}
+.footer-inner{max-width:var(--max);margin:0 auto;padding:0 28px}
+.footer-grid{display:grid;grid-template-columns:1.7fr 1fr 1fr 1.1fr;gap:38px;padding-bottom:40px}
+.footer-brand{display:flex;align-items:center;gap:11px;color:#fff;margin-bottom:14px}
+.footer-brand .brand-mark{width:36px;height:36px;border-radius:11px}
+.footer-brand strong{font-size:17px;font-weight:700}
+.footer-about{font-size:12.8px;line-height:1.9;color:rgba(255,255,255,.54);max-width:340px;margin:0}
+.footer-col h4{margin:0 0 14px;font-size:12px;letter-spacing:.12em;color:rgba(255,255,255,.86);font-weight:650}
+.footer-col a,.footer-col span{display:block;font-size:12.8px;color:rgba(255,255,255,.56);margin-bottom:10px;line-height:1.6}
+.footer-col a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:12px;color:rgba(255,255,255,.42)}
+.footer-bottom a{color:rgba(255,255,255,.64)}
+
+/* ---------- floating controls ---------- */
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;background:linear-gradient(90deg,#2a8cff,#56d5ff);box-shadow:0 0 12px rgba(42,140,255,.5);transition:width .08s linear}
+.back-to-top{position:fixed;right:26px;bottom:28px;width:46px;height:46px;border-radius:14px;border:1px solid #d9e6f8;background:#fff;color:var(--brand);display:grid;place-items:center;box-shadow:0 10px 28px rgba(10,44,102,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:all .22s;z-index:70;padding:0}
+.back-to-top.is-visible{opacity:1;visibility:visible;transform:none}
+.back-to-top:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+.back-to-top svg{width:19px;height:19px}
+
+/* ---------- portal (index page) ---------- */
+.portal-hero{padding:58px 0 132px}
+.portal-hero h1{max-width:900px}
+.portal-strip{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.portal-content{display:flex;flex-direction:column;gap:30px;padding-top:84px}
+.portal-section-head{margin:0 4px 18px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.portal-section-head .kicker{font-size:10.5px;letter-spacing:.18em;color:var(--brand);font-weight:700;margin-bottom:4px}
+.portal-section-head h2{margin:0;font-size:26px;font-weight:760;color:#0b1f3f}
+.portal-section-head .sub{font-size:12.5px;color:var(--muted)}
+.portal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.portal-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px 32px 28px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+.portal-card:hover{transform:translateY(-4px);box-shadow:0 24px 60px rgba(10,44,102,.13)}
+.portal-card::before{content:"";position:absolute;right:-60px;top:-60px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(22,119,255,.12),transparent 70%);pointer-events:none}
+.portal-card-top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:18px;position:relative}
+.portal-logo{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,#0a3a8c,#0b57d0 55%,#20a2ff);box-shadow:0 10px 24px rgba(11,87,208,.22)}
+.portal-logo svg{width:29px;height:29px}
+.portal-tag{font-size:10.5px;letter-spacing:.14em;color:#7a90ad;font-weight:650}
+.portal-card h2{margin:0 0 8px;font-size:21px;line-height:1.45;font-weight:740;color:#0b1f3f;position:relative}
+.portal-card h2 .portal-doc-type{display:inline-block;margin-top:2px;font-size:.86em;font-weight:640;color:#415d85;letter-spacing:.02em}
+.portal-card p.desc{margin:0 0 18px;font-size:13.8px;line-height:1.85;color:#566980;position:relative;min-height:52px}
+.portal-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;position:relative}
+.portal-meta span{font-size:12px;color:#415a7b;background:#f2f7ff;border:1px solid #e1edfd;padding:5px 10px;border-radius:8px}
+.portal-actions{display:flex;gap:10px;flex-wrap:wrap;position:relative}
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.feature-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 24px 22px;box-shadow:var(--shadow-sm)}
+.feature-icon{width:40px;height:40px;border-radius:11px;background:#edf5ff;color:var(--brand);display:grid;place-items:center;margin-bottom:14px}
+.feature-icon svg{width:20px;height:20px}
+.feature-card h3{margin:0 0 6px;font-size:15.5px;font-weight:680;color:#10264a}
+.feature-card p{margin:0;font-size:13px;line-height:1.8;color:#61748c}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .hero-grid{grid-template-columns:minmax(0,1fr) 320px;gap:36px}
+  .layout{grid-template-columns:272px minmax(0,1fr);gap:22px}
+  .chapter-card{padding:32px 32px 14px}
+}
+@media (max-width:1024px){
+  .main-nav{display:none}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-panel{display:none}
+  .layout{grid-template-columns:1fr}
+  .sidebar-sticky{position:static;max-height:none;overflow:visible;padding:0}
+  .side-help{display:none}
+  .mobile-toc-btn{display:flex;align-items:center;justify-content:space-between;width:100%;gap:10px;background:transparent;border:0;font-family:inherit;font-size:13.5px;font-weight:650;color:#13315d;padding:11px 10px;cursor:pointer;text-align:left}
+  .mobile-toc-btn .mtb-left{display:inline-flex;align-items:center;gap:9px}
+  .mobile-toc-btn svg{width:16px;height:16px;color:#8aa0bd;transition:transform .2s}
+  .mobile-toc-btn .mtb-pct{font-size:11.5px;color:var(--brand);font-weight:600;margin-left:auto;margin-right:6px;font-variant-numeric:tabular-nums}
+  .mobile-toc-btn[aria-expanded="true"] .mtb-chevron{transform:rotate(180deg)}
+  .toc-card{padding:6px 10px 10px;margin-bottom:14px}
+  .toc-card:not(.is-open) .toc-panel{display:none}
+  .toc-card.is-open .toc-panel{display:block;border-top:1px solid #edf2f9;padding-top:6px;max-height:62vh;overflow:auto}
+  .toc-head{display:none}
+  .portal-grid{grid-template-columns:1fr}
+  .feature-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1.5fr 1fr 1fr}
+  .footer-col:last-child{grid-column:span 3}
+}
+@media (max-width:760px){
+  .utility-bar{display:none}
+  .nav-inner{padding:0 18px;height:64px;gap:14px}
+  .brand-mark{width:38px;height:38px;border-radius:11px}
+  .brand-mark svg{width:22px;height:22px}
+  .brand-text strong{font-size:17px}
+  .brand-text small{display:none}
+  .nav-actions{gap:8px}
+  .btn{height:36px;padding:0 12px;font-size:12.5px;border-radius:9px}
+  .btn-ghost{display:none}
+  .hero{padding:36px 0 106px}
+  .hero-inner{padding:0 18px}
+  .breadcrumb{margin-bottom:26px}
+  .hero h1{font-size:31px;line-height:1.3;margin:16px 0 12px}
+  .hero-lead{font-size:14px;line-height:1.85}
+  .meta-chips{margin-top:22px;gap:8px}
+  .chip{height:31px;padding:0 11px;font-size:12px}
+  .page-shell{padding:0 16px 56px;margin-top:-50px}
+  .portal-content{padding-top:70px;gap:24px}
+  .chapter-card{padding:24px 20px 10px;border-radius:16px}
+  .preamble-card{padding:24px 20px;border-radius:16px}
+  .party-grid{grid-template-columns:1fr;gap:14px}
+  .chapter-header{padding-bottom:16px}
+  .chapter-header h2{font-size:21px}
+  .chapter-ghost{display:none}
+  .article{padding:22px 0 16px}
+  .article-title{font-size:16.5px;gap:7px}
+  .clause{font-size:15px;line-height:1.9}
+  .clause-key{padding:11px 13px;margin:11px 0}
+  .attachment-card{padding:24px 20px;border-radius:16px}
+  .attachment-head h2{font-size:18px}
+  .appendices-head{margin:22px 2px 2px;flex-direction:column;align-items:flex-start;gap:4px}
+  .appendices-head h2{font-size:22px}
+  .portal-card{padding:24px 22px;border-radius:18px}
+  .portal-section-head{flex-direction:column;align-items:flex-start;gap:4px}
+  .portal-section-head h2{font-size:22px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
+  .footer-col:last-child{grid-column:span 2}
+  .footer-inner{padding:0 18px}
+  .back-to-top{right:16px;bottom:18px;width:42px;height:42px;border-radius:12px}
+  .reading-notice{padding:15px 16px;gap:12px}
+}
+@media (max-width:420px){
+  .footer-grid{grid-template-columns:1fr}
+  .footer-col:last-child{grid-column:span 1}
+}
+
+/* ---------- print ---------- */
+@media print{
+  @page{margin:16mm 15mm}
+  body{background:#fff;color:#000;font-size:11pt}
+  .utility-bar,.site-header,.hero-panel,.sidebar,.back-to-top,.scroll-progress,.site-footer,.anchor-link,.hero-watermark{display:none!important}
+  .hero{background:#fff!important;color:#000;padding:0 0 10px;overflow:visible}
+  .hero::before,.hero::after{display:none}
+  .hero-inner{padding:0;max-width:none}
+  .breadcrumb,.eyebrow{display:none}
+  .hero h1,.hero h1 .h1-sub,.hero-lead{color:#000!important;margin-left:0}
+  .hero h1{font-size:22pt;line-height:1.35}
+  .hero-lead{font-size:10pt;color:#333!important}
+  .meta-chips{margin-top:10px;gap:6px}
+  .chip{background:#fff;border:1px solid #999;color:#000;height:auto;padding:3px 8px;font-size:9pt}
+  .page-shell{max-width:none;margin:0;padding:0}
+  .layout{display:block}
+  .content{gap:10px}
+  .reading-notice{box-shadow:none;border:1px solid #bbb;padding:8px 12px;break-inside:avoid}
+  .chapter-card,.attachment-card{box-shadow:none;border:none;padding:0;margin:0;border-radius:0;overflow:visible}
+  .preamble-card{box-shadow:none;border:1px solid #bbb;padding:9px 12px;border-radius:0}
+  .party-grid{gap:8px}
+  .party-block{border:1px solid #ddd;background:#fff;padding:8px 10px}
+  .party-details li{font-size:9pt}
+  .recital{margin-top:8px;padding:7px 9px;background:#f7f7f7}
+  .chapter-card::before{display:none}
+  .chapter-header{padding-bottom:8px;margin-bottom:2px}
+  .chapter-header h2{font-size:16pt}
+  .chapter-kicker,.chapter-ghost{display:none}
+  .article{padding:10px 0 6px;border-bottom:1px solid #ddd}
+  .article-title{font-size:12pt;margin-bottom:4px;break-after:avoid}
+  .clause{font-size:10.5pt;line-height:1.75;margin-bottom:5px;color:#000;text-align:justify}
+  .clause-key{background:#f4f4f4!important;border-left:2px solid #333;color:#000;padding:6px 9px;margin:6px 0}
+  .xref,.url-link{color:#000;border:0}
+  .appendices-head{margin-top:16px}
+  .appendices-head h2{font-size:16pt}
+  .attachment-head{padding-bottom:8px}
+  .attachment-head h2{font-size:13pt}
+  .table-wrap{overflow:visible;margin:8px 0;border-radius:0}
+  table{min-width:0}
+  th{background:#eee!important;color:#000;font-size:9.5pt;padding:6px 8px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  td{font-size:9pt;padding:6px 8px;color:#000}
+  .att-note{font-size:9pt;background:#fff;border:1px solid #ccc;padding:6px 9px}
+  a{color:#000;text-decoration:none}
+  .article,.attachment-card,.table-wrap tr{break-inside:avoid}
+}
+
+
+.portal-card{display:flex;flex-direction:column}
+.portal-actions{margin-top:auto}
+
+/* ---------- three documents ---------- */
+@media (min-width:1181px){.portal-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.portal-card{padding:26px 24px 24px}.portal-card h2{font-size:19px}}
+@media (min-width:1025px) and (max-width:1180px){.portal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
+
+/* ---------- language switch ---------- */
+.lang-switch{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 13px;border-radius:10px;border:1px solid var(--line-strong);background:#fff;color:#27446d;font-size:12.5px;font-weight:650;letter-spacing:.02em;white-space:nowrap;transition:border-color .2s,color .2s,background .2s;text-decoration:none}
+.lang-switch:hover{border-color:var(--brand);color:var(--brand);background:#f4f8ff}
+@media (max-width:760px){.lang-switch{height:36px;padding:0 10px;font-size:12px;border-radius:9px}}
+
+@media (max-width:760px){.nav-actions .btn-primary{display:none}}
+</style>
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="utility-bar">
+    <div class="utility-inner">
+      <span class="utility-left"><span class="utility-dot"></span>YouNing's Rail Studio · Legal &amp; Agreements</span>
+      <div class="utility-right">
+        <a href="index-en.html">Agreement Center</a>
+        <span class="u-sep"></span>
+        <span>English</span>
+      </div>
+    </div>
+  </div>
+  <div class="nav-inner">
+    <a class="brand" href="index-en.html" aria-label="返回协议中心">
+      <span class="brand-mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="5" y="4" width="22" height="20" rx="6" stroke="currentColor" stroke-width="2.2"/><path d="M5 13h22" stroke="currentColor" stroke-width="2.2"/><circle cx="11" cy="18.5" r="1.8" fill="currentColor"/><circle cx="21" cy="18.5" r="1.8" fill="currentColor"/><path d="M10 24l-2.5 4M22 24l2.5 4M11 8.5h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+      <span class="brand-text"><strong>Agreement Center</strong><small>LTEDC · USE · TJM3</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation"><a class="nav-link active" href="index-en.html">Agreement Center</a><a class="nav-link" href="ltedc-en.html">LTEDC Agreement</a><a class="nav-link" href="use-en.html">USE Agreement</a><a class="nav-link" href="tjmetro-en.html">Tianjin Metro Agreement</a></nav>
+    <div class="nav-actions"><a class="lang-switch" href="index.html" hreflang="zh-CN" lang="zh-CN">中文</a><a class="btn btn-primary" href="ltedc-en.html">Browse Agreements<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+</header>
+<section class="hero portal-hero" id="top">
+  <div class="hero-watermark" aria-hidden="true">LEGAL</div>
+  <div class="hero-inner">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="index-en.html">Agreement Center</a><span class="sep">/</span><span>Legal Documents</span>
+    </nav>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span>LEGAL DOCUMENTS CENTER</span>
+        <h1>Mod User Agreement Center<span class="h1-sub"></span></h1>
+        <p class="hero-lead">Browse the User Agreements for the mods of YouNing's Rail Studio in one place.</p>
+        <div class="portal-strip">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v5h5"/><path d="M10 13h5M10 17h5"/></svg>3 Agreements</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>Unified Format</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>HTML Web Edition</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13l-7 7-9-9V4h7z"/><circle cx="8" cy="8" r="1.3" fill="currentColor" stroke="none"/></svg>English</span>
+        </div>
+      </div>
+
+  </div>
+</section>
+<div class="page-shell">
+  <div class="portal-content">
+    <section id="documents">
+      <div class="portal-section-head">
+        <div>
+          <div class="kicker">AGREEMENTS</div>
+          <h2>Agreement Documents</h2>
+        </div>
+        <span class="sub">Select a project to read its User Agreement web edition</span>
+      </div>
+      <div class="portal-grid">
+
+        <article class="portal-card">
+          <div class="portal-card-top">
+            <div class="portal-logo"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="5" y="4" width="22" height="20" rx="6" stroke="currentColor" stroke-width="2.2"/><path d="M5 13h22" stroke="currentColor" stroke-width="2.2"/><circle cx="11" cy="18.5" r="1.8" fill="currentColor"/><circle cx="21" cy="18.5" r="1.8" fill="currentColor"/><path d="M10 24l-2.5 4M22 24l2.5 4M11 8.5h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+            <span class="portal-tag">MOD AGREEMENT · 01</span>
+          </div>
+          <h2>LTY's Transit Expansion Decoration For MTR4 (LTEDC)<br><span class="portal-doc-type">User Agreement</span></h2>
+          <p class="desc">Covers the license scope, usage restrictions, third-party components, disclaimers and dispute resolution for LTY's Transit Expansion Decoration For MTR4 (mtrlte).</p>
+          <div class="portal-meta">
+            <span>Version v1.1</span>
+            <span>Effective December 20, 2026</span>
+            <span>Mod ID mtrlte</span>
+            <span>7 chapters · 22 articles · 3 appendices</span>
+          </div>
+          <div class="portal-actions">
+            <a class="btn btn-primary" href="ltedc-en.html">Read Online<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+<article class="portal-card">
+          <div class="portal-card-top">
+            <div class="portal-logo"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="5" y="4" width="22" height="20" rx="6" stroke="currentColor" stroke-width="2.2"/><path d="M5 13h22" stroke="currentColor" stroke-width="2.2"/><circle cx="11" cy="18.5" r="1.8" fill="currentColor"/><circle cx="21" cy="18.5" r="1.8" fill="currentColor"/><path d="M10 24l-2.5 4M22 24l2.5 4M11 8.5h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+            <span class="portal-tag">MOD AGREEMENT · 02</span>
+          </div>
+          <h2>YouNing's Urban Transport Expansion (USE)<br><span class="portal-doc-type">User Agreement</span></h2>
+          <p class="desc">Covers source-code and art-asset licensing, usage restrictions, privacy protection, disclaimers and dispute resolution for YouNing's Urban Transport Expansion (use).</p>
+          <div class="portal-meta">
+            <span>Version v1.1</span>
+            <span>Effective December 20, 2026</span>
+            <span>Mod ID use</span>
+            <span>7 chapters · 22 articles · 2 appendices</span>
+          </div>
+          <div class="portal-actions">
+            <a class="btn btn-primary" href="use-en.html">Read Online<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+        <article class="portal-card">
+          <div class="portal-card-top">
+            <div class="portal-logo"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="5" y="4" width="22" height="20" rx="6" stroke="currentColor" stroke-width="2.2"/><path d="M5 13h22" stroke="currentColor" stroke-width="2.2"/><circle cx="11" cy="18.5" r="1.8" fill="currentColor"/><circle cx="21" cy="18.5" r="1.8" fill="currentColor"/><path d="M10 24l-2.5 4M22 24l2.5 4M11 8.5h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+            <span class="portal-tag">MOD AGREEMENT · 03</span>
+          </div>
+          <h2>Tianjin Metro - MTR3 Adapted Edition<br><span class="portal-doc-type">User Agreement</span></h2>
+          <p class="desc">Covers mixed licensing, source-code obligations, use of trademarks and logos, disclaimers and dispute resolution for Tianjin Metro - MTR3 Adapted Edition (tjmetro).</p>
+          <div class="portal-meta">
+            <span>Version v1.1</span>
+            <span>Effective December 20, 2026</span>
+            <span>Mod ID tjmetro</span>
+            <span>7 chapters · 22 articles · 3 appendices</span>
+          </div>
+          <div class="portal-actions">
+            <a class="btn btn-primary" href="tjmetro-en.html">Read Online<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand-col">
+        <div class="footer-brand">
+          <span class="brand-mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="5" y="4" width="22" height="20" rx="6" stroke="currentColor" stroke-width="2.2"/><path d="M5 13h22" stroke="currentColor" stroke-width="2.2"/><circle cx="11" cy="18.5" r="1.8" fill="currentColor"/><circle cx="21" cy="18.5" r="1.8" fill="currentColor"/><path d="M10 24l-2.5 4M22 24l2.5 4M11 8.5h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+          <strong>Agreement Center</strong>
+        </div>
+        <p class="footer-about">The legal and agreements hub of YouNing's Rail Studio, providing web editions of the User Agreements for LTEDC, USE and Tianjin Metro MTR3 Adapted Edition. The official texts published in each project repository prevail.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Agreement Documents</h4>
+        <a href="ltedc-en.html">LTEDC User Agreement</a>
+        <a href="use-en.html">USE User Agreement</a>
+        <a href="tjmetro-en.html">Tianjin Metro User Agreement</a>
+        <a href="index-en.html">Agreement Center</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project Links</h4>
+        <a href="https://github.com/YouNing2233/LTY-s-Transit-Expansion-Decoration-For-MTR4" target="_blank" rel="noopener noreferrer">LTEDC Project Home</a>
+        <a href="https://github.com/YouNing2233/YouNing-s-Urban-Transport-Expansion" target="_blank" rel="noopener noreferrer">USE Project Home</a>
+        <a href="https://github.com/YouNing2233/Tianjin-Metro-MTR3-Adapted-Edition" target="_blank" rel="noopener noreferrer">TJM3 Project Home</a>
+      </div>
+      <div class="footer-col">
+        <h4>Document Info</h4>
+        <span>Version v1.1</span>
+        <span>Updated December 20, 2026</span>
+        <span>Language English</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 YouNing's Rail Studio · The official texts published in each project repository prevail</span>
+      <a href="#top">Back to top</a>
+    </div>
+  </div>
+</footer>
+<button class="back-to-top" id="backToTop" type="button" aria-label="返回顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg></button>
+<script>
+(function () {
+  "use strict";
+
+  var progress = document.getElementById("scrollProgress");
+  var backToTop = document.getElementById("backToTop");
+  var header = document.getElementById("siteHeader");
+  var pctEls = Array.prototype.slice.call(document.querySelectorAll("[data-reading-pct]"));
+  var tocCard = document.getElementById("tocCard");
+  var tocToggle = document.getElementById("tocToggle");
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".toc a[href^='#']"));
+  var tocItems = tocLinks.map(function (link) {
+    return { link: link, target: document.querySelector(link.getAttribute("href")) };
+  }).filter(function (item) { return !!item.target; });
+
+  function throttle(fn) {
+    var ticking = false;
+    return function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          fn();
+          ticking = false;
+        });
+      }
+    };
+  }
+
+  function updateReadingState() {
+    var top = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = docH > 0 ? Math.min(100, Math.max(0, (top / docH) * 100)) : 0;
+
+    if (progress) progress.style.width = pct.toFixed(1) + "%";
+    pctEls.forEach(function (el) { el.textContent = Math.round(pct) + "%"; });
+    if (backToTop) backToTop.classList.toggle("is-visible", top > 520);
+    if (header) header.classList.toggle("is-scrolled", top > 8);
+
+    if (!tocItems.length) return;
+    var active = null;
+    for (var i = 0; i < tocItems.length; i++) {
+      var rect = tocItems[i].target.getBoundingClientRect();
+      if (rect.top <= 140) active = tocItems[i].link;
+      else break;
+    }
+    if (!active && top < 120) active = tocItems[0].link;
+    if (!active && top + window.innerHeight >= document.documentElement.scrollHeight - 4) {
+      active = tocItems[tocItems.length - 1].link;
+    }
+
+    tocLinks.forEach(function (link) { link.classList.remove("is-active"); });
+    var parents = document.querySelectorAll(".toc-chapter.is-parent");
+    for (var j = 0; j < parents.length; j++) parents[j].classList.remove("is-parent");
+
+    if (active) {
+      active.classList.add("is-active");
+      var chapterId = active.getAttribute("data-chapter");
+      if (chapterId) {
+        var parentLink = document.querySelector(".toc-chapter[data-target='" + chapterId + "']");
+        if (parentLink) parentLink.classList.add("is-parent");
+      }
+    }
+  }
+
+  var onScroll = throttle(updateReadingState);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+
+  if (tocToggle && tocCard) {
+    var mobileQuery = window.matchMedia("(max-width: 1024px)");
+    function closeToc() {
+      tocCard.classList.remove("is-open");
+      tocToggle.setAttribute("aria-expanded", "false");
+    }
+    function openToc() {
+      tocCard.classList.add("is-open");
+      tocToggle.setAttribute("aria-expanded", "true");
+    }
+    if (mobileQuery.matches) closeToc(); else tocCard.classList.add("is-open");
+
+    tocToggle.addEventListener("click", function () {
+      if (tocCard.classList.contains("is-open")) closeToc(); else openToc();
+    });
+
+    tocLinks.forEach(function (link) {
+      link.addEventListener("click", function () {
+        if (mobileQuery.matches) closeToc();
+      });
+    });
+
+    var onViewportChange = function () {
+      if (!mobileQuery.matches) tocCard.classList.add("is-open"); else closeToc();
+      updateReadingState();
+    };
+    if (mobileQuery.addEventListener) mobileQuery.addEventListener("change", onViewportChange);
+    else if (mobileQuery.addListener) mobileQuery.addListener(onViewportChange);
+  }
+
+  var printBtn = document.getElementById("printBtn");
+  if (printBtn) printBtn.addEventListener("click", function () { window.print(); });
+
+  if (backToTop) {
+    backToTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  updateReadingState();
+})();
+
+</script>
+</body>
+</html>

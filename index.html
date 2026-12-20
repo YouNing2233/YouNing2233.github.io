@@ -381,6 +381,13 @@ td:first-child{color:#192e4f;font-weight:500}
 /* ---------- three documents ---------- */
 @media (min-width:1181px){.portal-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.portal-card{padding:26px 24px 24px}.portal-card h2{font-size:19px}}
 @media (min-width:1025px) and (max-width:1180px){.portal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
+
+/* ---------- language switch ---------- */
+.lang-switch{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 13px;border-radius:10px;border:1px solid var(--line-strong);background:#fff;color:#27446d;font-size:12.5px;font-weight:650;letter-spacing:.02em;white-space:nowrap;transition:border-color .2s,color .2s,background .2s;text-decoration:none}
+.lang-switch:hover{border-color:var(--brand);color:var(--brand);background:#f4f8ff}
+@media (max-width:760px){.lang-switch{height:36px;padding:0 10px;font-size:12px;border-radius:9px}}
+
+@media (max-width:760px){.nav-actions .btn-primary{display:none}}
 </style>
 </head>
 <body>
@@ -403,7 +410,7 @@ td:first-child{color:#192e4f;font-weight:500}
       <span class="brand-text"><strong>协议中心</strong><small>LTEDC · USE · TJM3</small></span>
     </a>
     <nav class="main-nav" aria-label="主导航"><a class="nav-link active" href="index.html">协议中心</a><a class="nav-link" href="ltedc.html">LTEDC 用户协议</a><a class="nav-link" href="use.html">USE 用户协议</a><a class="nav-link" href="tjmetro.html">Tianjin Metro 用户协议</a></nav>
-    <div class="nav-actions"><a class="btn btn-primary" href="ltedc.html">浏览协议<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a></div>
+    <div class="nav-actions"><a class="lang-switch" href="index-en.html" hreflang="en" lang="en">EN</a><a class="btn btn-primary" href="ltedc.html">浏览协议<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a></div>
   </div>
 </header>
 <section class="hero portal-hero" id="top">

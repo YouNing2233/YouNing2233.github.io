@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="YouNing&#x27;s Urban Transport Expansion (USE) User Agreement · Web reading edition">
+<title>YouNing's Urban Transport Expansion (USE) User Agreement · USE</title>
+<style>
+:root{
+  --brand:#0b57d0;
+  --brand-2:#1677ff;
+  --brand-ink:#072a66;
+  --cyan:#00a6ff;
+  --ink:#0d1b33;
+  --text:#33435a;
+  --muted:#6b7c93;
+  --line:#e4ebf4;
+  --line-strong:#d7e2ef;
+  --surface:#ffffff;
+  --page:#f3f6fb;
+  --soft:#f7faff;
+  --radius:20px;
+  --header-h:72px;
+  --max:1240px;
+  --shadow:0 18px 50px rgba(10,44,102,.08);
+  --shadow-sm:0 8px 24px rgba(10,44,102,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--page);
+  font-size:16px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+a{color:var(--brand);text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid rgba(22,119,255,.38);outline-offset:2px;border-radius:8px}
+::selection{background:#cfe6ff;color:#062b6f}
+
+/* ---------- top utility bar ---------- */
+.utility-bar{background:#06152e;color:rgba(255,255,255,.72);font-size:12.5px;letter-spacing:.02em}
+.utility-inner{max-width:var(--max);margin:0 auto;padding:0 28px;height:36px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.utility-left{display:inline-flex;align-items:center;white-space:nowrap}
+.utility-dot{width:6px;height:6px;border-radius:50%;background:#39c6ff;display:inline-block;margin-right:9px;box-shadow:0 0 0 4px rgba(57,198,255,.14)}
+.utility-right{display:flex;align-items:center;gap:18px;white-space:nowrap}
+.utility-right a{color:rgba(255,255,255,.7)}
+.utility-right a:hover{color:#fff}
+.utility-right .u-sep{width:1px;height:11px;background:rgba(255,255,255,.18)}
+
+/* ---------- sticky header ---------- */
+.site-header{position:sticky;top:0;z-index:80;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(220,230,243,.9);transition:box-shadow .25s ease}
+.site-header.is-scrolled{box-shadow:0 8px 30px rgba(10,44,102,.08)}
+.nav-inner{max-width:var(--max);margin:0 auto;padding:0 28px;height:var(--header-h);display:flex;align-items:center;gap:30px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);flex-shrink:0}
+.brand-mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#073582 0%,#0b57d0 52%,#22a7ff 100%);box-shadow:0 8px 20px rgba(11,87,208,.28);flex-shrink:0}
+.brand-mark svg{width:25px;height:25px}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-text strong{font-size:19px;font-weight:750;letter-spacing:.02em;color:#0b1f3f}
+.brand-text small{font-size:10px;letter-spacing:.14em;color:var(--muted);font-weight:650;margin-top:3px;white-space:nowrap}
+.main-nav{display:flex;align-items:center;gap:28px;margin-left:14px;height:100%}
+.nav-link{position:relative;height:100%;display:flex;align-items:center;color:#34465f;font-size:14.5px;font-weight:500;white-space:nowrap}
+.nav-link:hover{color:var(--brand)}
+.nav-link.active{color:var(--brand);font-weight:650}
+.nav-link.active::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#0b57d0,#1aa7ff)}
+.nav-actions{margin-left:auto;display:flex;align-items:center;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;font-size:13.5px;font-weight:650;font-family:inherit;cursor:pointer;border:1px solid transparent;transition:all .2s ease;white-space:nowrap;line-height:1}
+.btn svg{width:15px;height:15px;flex-shrink:0}
+.btn-ghost{background:#fff;border-color:var(--line-strong);color:#253753}
+.btn-ghost:hover{border-color:#9fc2ff;color:var(--brand);background:#f7fbff}
+.btn-primary{background:linear-gradient(135deg,#0b57d0,#1178ff);color:#fff;box-shadow:0 8px 18px rgba(11,87,208,.22)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(11,87,208,.3)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 500px at 85% 10%,rgba(65,190,255,.36),transparent 60%),linear-gradient(120deg,#04143a 0%,#072b6b 42%,#0b57d0 100%);color:#fff;padding:54px 0 132px}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.75),transparent 88%);mask-image:linear-gradient(to bottom,rgba(0,0,0,.75),transparent 88%);pointer-events:none}
+.hero::after{content:"";position:absolute;width:560px;height:560px;right:-140px;top:-220px;border-radius:50%;background:radial-gradient(circle,rgba(0,166,255,.25),rgba(0,166,255,0) 68%);pointer-events:none}
+.hero-watermark{position:absolute;right:-10px;bottom:-80px;font-size:clamp(160px,24vw,340px);font-weight:800;letter-spacing:-.04em;line-height:1;color:rgba(255,255,255,.045);pointer-events:none;user-select:none;font-family:Arial,Helvetica,sans-serif}
+.hero-inner{position:relative;max-width:var(--max);margin:0 auto;padding:0 28px;z-index:2}
+.breadcrumb{display:flex;align-items:center;gap:8px;font-size:12.5px;color:rgba(255,255,255,.68);margin-bottom:38px;flex-wrap:wrap}
+.breadcrumb a{color:rgba(255,255,255,.78)}
+.breadcrumb a:hover{color:#fff}
+.breadcrumb .sep{opacity:.42}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:60px;align-items:end}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);border-radius:999px;font-size:11.5px;letter-spacing:.16em;font-weight:650;color:#cfe7ff;text-transform:uppercase}
+.eyebrow-dot{width:6px;height:6px;border-radius:50%;background:#4bd0ff;box-shadow:0 0 12px #4bd0ff}
+.hero h1{margin:20px 0 16px;font-size:clamp(34px,4.1vw,54px);line-height:1.22;font-weight:760;letter-spacing:.01em;text-wrap:balance}
+.hero h1 .h1-sub{display:block;font-size:.62em;font-weight:560;color:rgba(255,255,255,.84);margin-top:8px;letter-spacing:.03em}
+.hero-lead{max-width:720px;margin:0;color:rgba(235,245,255,.8);font-size:15.5px;line-height:1.9}
+.meta-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chip{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.9);font-size:12.8px;backdrop-filter:blur(8px);white-space:nowrap}
+.chip svg{width:14px;height:14px;opacity:.8;flex-shrink:0}
+.hero-panel{position:relative;padding:24px;border-radius:22px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);box-shadow:0 24px 60px rgba(0,10,40,.28);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.hero-panel-kicker{font-size:10.5px;letter-spacing:.16em;color:#9fd0ff;font-weight:650;margin-bottom:16px}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hero-stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 10px;text-align:center}
+.hero-stat strong{display:block;font-size:28px;font-weight:750;line-height:1.1;color:#fff}
+.hero-stat span{font-size:11.5px;color:rgba(255,255,255,.65);letter-spacing:.06em}
+.hero-panel-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);margin:18px 0}
+.hero-panel-row{display:flex;justify-content:space-between;gap:14px;font-size:12.4px;color:rgba(255,255,255,.66);padding:5px 0}
+.hero-panel-row b{font-weight:600;color:rgba(255,255,255,.92);text-align:right}
+.hero-panel-tag{margin-top:16px;display:flex;align-items:center;gap:8px;font-size:10.5px;letter-spacing:.12em;color:#a9d8ff}
+.hero-panel-tag i{width:6px;height:6px;border-radius:50%;background:#4bd0ff;display:inline-block;box-shadow:0 0 10px #4bd0ff}
+
+/* ---------- layout ---------- */
+.page-shell{max-width:var(--max);margin:-64px auto 0;padding:0 28px 84px;position:relative;z-index:5}
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}
+.sidebar{position:relative;min-width:0}
+.sidebar-sticky{position:sticky;top:96px;max-height:calc(100vh - 112px);overflow:auto;padding:2px 2px 12px;scrollbar-width:thin;scrollbar-color:#c9d8ee transparent}
+.sidebar-sticky::-webkit-scrollbar{width:6px}
+.sidebar-sticky::-webkit-scrollbar-thumb{background:#c9d8ee;border-radius:99px}
+.toc-card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);padding:10px 12px 14px;margin-bottom:16px}
+.mobile-toc-btn{display:none}
+.toc-head{display:flex;justify-content:space-between;align-items:center;padding:10px 8px 12px;font-size:12px;letter-spacing:.12em;color:var(--muted);font-weight:650}
+.toc-progress-inline{color:var(--brand);letter-spacing:0;font-variant-numeric:tabular-nums}
+.toc{display:flex;flex-direction:column;gap:2px}
+.toc-chapter{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;font-size:13.5px;font-weight:650;color:#1a2e4c;line-height:1.45;transition:all .18s}
+.toc-chapter:hover{background:#f3f8ff;color:var(--brand)}
+.toc-chapter.is-active,.toc-chapter.is-parent{color:var(--brand);background:#edf5ff}
+.toc-cnum{font-size:10.5px;font-weight:700;color:#92a6c2;font-variant-numeric:tabular-nums;width:20px;flex-shrink:0}
+.toc-chapter.is-active .toc-cnum,.toc-chapter.is-parent .toc-cnum{color:var(--brand)}
+.toc-articles{margin:1px 0 7px 19px;padding-left:11px;border-left:1px solid #e6edf7;display:flex;flex-direction:column;gap:1px}
+.toc-article{display:block;padding:6px 8px;border-radius:7px;font-size:12.4px;line-height:1.5;color:#65758c;transition:all .16s}
+.toc-article:hover{color:var(--brand);background:#f6faff}
+.toc-article.is-active{color:var(--brand);background:#edf5ff;font-weight:600}
+.toc-divider{margin:12px 8px 8px;padding-top:14px;border-top:1px dashed #dfe8f4;font-size:11px;letter-spacing:.14em;color:#8a9ab0;font-weight:650}
+.toc-att{display:block;padding:7px 10px;border-radius:8px;font-size:12.5px;color:#51647e}
+.toc-att:hover,.toc-att.is-active{color:var(--brand);background:#f3f8ff}
+.side-help{background:linear-gradient(150deg,#07255d,#0b57d0);color:#fff;border-radius:18px;padding:20px;box-shadow:0 14px 30px rgba(11,87,208,.18)}
+.side-help .sh-kicker{font-size:10.5px;letter-spacing:.14em;color:#9fd0ff;font-weight:650;margin-bottom:8px}
+.side-help h4{margin:0 0 6px;font-size:15px;font-weight:650}
+.side-help p{margin:0 0 14px;font-size:12.5px;line-height:1.75;color:rgba(255,255,255,.75)}
+.side-help a{display:inline-flex;align-items:center;gap:6px;color:#fff;font-size:12.5px;font-weight:650;background:rgba(255,255,255,.12);padding:8px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.14)}
+.side-help a:hover{background:rgba(255,255,255,.2)}
+
+/* ---------- content ---------- */
+.content{min-width:0;display:flex;flex-direction:column;gap:20px}
+.reading-notice{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid #dbe8fb;border-radius:18px;padding:18px 22px;box-shadow:var(--shadow-sm);border-left:4px solid var(--brand)}
+.notice-icon{width:36px;height:36px;border-radius:11px;background:#eaf3ff;color:var(--brand);display:grid;place-items:center;flex-shrink:0}
+.notice-icon svg{width:18px;height:18px}
+.reading-notice strong{display:block;font-size:14.5px;color:#0d2f6b;margin-bottom:2px}
+.reading-notice p{margin:0;font-size:13.5px;line-height:1.8;color:#54667f}
+.chapter-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:34px 40px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden;scroll-margin-top:96px}
+.chapter-card::before{content:"";position:absolute;left:0;top:0;width:100%;height:4px;background:linear-gradient(90deg,#0b57d0,#1e88ff 45%,#57d0ff)}
+.chapter-header{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding-bottom:20px;border-bottom:1px solid #eaf0f8;margin-bottom:4px}
+.chapter-kicker{font-size:10.5px;letter-spacing:.18em;color:#7b91ae;font-weight:700;margin-bottom:5px}
+.chapter-header h2{margin:0;font-size:25px;line-height:1.35;font-weight:750;color:#0b1f3f;letter-spacing:.01em}
+.chapter-ghost{font-size:62px;line-height:1;font-weight:800;color:#edf3fb;letter-spacing:-.04em;user-select:none}
+.article{padding:27px 0 21px;border-bottom:1px dashed #e7eef7;scroll-margin-top:100px}
+.article:last-child{border-bottom:none;padding-bottom:10px}
+.article-title{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;font-size:17.5px;line-height:1.5;font-weight:700;color:#10264a;position:relative;flex-wrap:wrap}
+.article-no{color:var(--brand);font-weight:700;flex-shrink:0}
+.article-name{font-weight:700}
+.anchor-link{margin-left:4px;font-size:13px;color:#b3c3d9;opacity:0;transition:opacity .18s;font-weight:500;align-self:center}
+.article-title:hover .anchor-link{opacity:1}
+.anchor-link:hover{color:var(--brand)}
+.clause{margin:0 0 12px;color:#36475e;font-size:15.5px;line-height:1.95;text-align:justify;letter-spacing:.005em;word-break:break-word}
+.clause:last-child{margin-bottom:0}
+.clause-key{margin:13px 0;padding:12px 16px 12px 18px;color:#0a2c63;background:linear-gradient(90deg,#f0f6ff 0%,rgba(240,246,255,0) 100%);border-left:3px solid #1c74f5;border-radius:0 10px 10px 0;font-weight:600}
+.clause-key strong{font-weight:700}
+.xref{color:#0b57d0;border-bottom:1px dashed rgba(11,87,208,.42);font-weight:inherit;white-space:nowrap}
+.xref:hover{border-bottom-style:solid;background:#eef5ff}
+.url-link{color:#0b57d0;word-break:break-all;border-bottom:1px solid rgba(11,87,208,.25)}
+.url-link:hover{border-bottom-color:var(--brand)}
+
+/* ---------- appendices ---------- */
+.appendices-head{margin:26px 4px 2px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.appendices-head .kicker{font-size:10.5px;letter-spacing:.18em;color:var(--brand);font-weight:700;margin-bottom:4px}
+.appendices-head h2{margin:0;font-size:26px;font-weight:760;color:#0b1f3f}
+.appendices-head .sub{font-size:12.5px;color:var(--muted)}
+.attachment-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 38px 30px;box-shadow:var(--shadow);scroll-margin-top:100px}
+.attachment-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:18px;border-bottom:1px solid #eaf0f8}
+.attachment-badge{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:7px;background:#eaf3ff;color:var(--brand);font-size:12px;font-weight:700;letter-spacing:.03em}
+.attachment-head h2{margin:0;font-size:20px;line-height:1.45;font-weight:720;color:#0b1f3f}
+.table-wrap{margin:18px 0 16px;border:1px solid #e1eaf5;border-radius:13px;overflow-x:auto;background:#fff}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th{background:linear-gradient(180deg,#f4f8ff,#edf4ff);color:#123d83;font-size:13px;font-weight:650;text-align:left;padding:13px 16px;border-bottom:1px solid #dbe7f6;white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid #edf2f9;font-size:13.2px;line-height:1.7;color:#3c4e66;vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even) td{background:#fafcff}
+td:first-child{color:#192e4f;font-weight:500}
+.att-note{margin-top:12px;padding:13px 16px;border-radius:11px;background:#f7faff;border:1px solid #e3edf9;color:#5c6f87;font-size:13px;line-height:1.85}
+
+/* ---------- preamble / parties ---------- */
+.preamble-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 38px 28px;box-shadow:var(--shadow);scroll-margin-top:100px}
+.preamble-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid #eaf0f8;margin-bottom:20px}
+.preamble-head .kicker{font-size:10.5px;letter-spacing:.18em;color:var(--brand);font-weight:700;margin-bottom:2px}
+.preamble-head h2{margin:0;font-size:20px;font-weight:740;color:#0b1f3f}
+.preamble-badge{font-size:11.5px;color:#4e6a91;background:#f2f7ff;border:1px solid #e1edfd;padding:5px 10px;border-radius:8px;white-space:nowrap}
+.party-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.party-block{border:1px solid #e6eef8;border-radius:14px;padding:18px 18px 14px;background:linear-gradient(180deg,#fbfdff,#f8fbff)}
+.party-label{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--brand);background:#eaf3ff;border-radius:7px;padding:4px 9px;margin-bottom:10px}
+.party-value{margin:0 0 12px;font-size:14px;line-height:1.8;color:#182f52;font-weight:600}
+.party-details{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.party-details li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;font-size:12.5px;line-height:1.7}
+.party-key{color:#8394aa}
+.party-val{color:#43566f;word-break:break-word}
+.recital{margin-top:20px;padding:16px 18px;border-radius:12px;background:#f7faff;border:1px solid #e4eefb;display:flex;gap:12px;align-items:flex-start}
+.recital-tag{flex-shrink:0;font-size:11px;font-weight:700;color:var(--brand);background:#e8f2ff;padding:3px 8px;border-radius:6px;margin-top:2px}
+.recital p{margin:0;font-size:13.5px;line-height:1.9;color:#53677f}
+
+/* ---------- footer ---------- */
+.site-footer{background:#06142b;color:rgba(255,255,255,.66);padding:56px 0 0;margin-top:20px}
+.footer-inner{max-width:var(--max);margin:0 auto;padding:0 28px}
+.footer-grid{display:grid;grid-template-columns:1.7fr 1fr 1fr 1.1fr;gap:38px;padding-bottom:40px}
+.footer-brand{display:flex;align-items:center;gap:11px;color:#fff;margin-bottom:14px}
+.footer-brand .brand-mark{width:36px;height:36px;border-radius:11px}
+.footer-brand strong{font-size:17px;font-weight:700}
+.footer-about{font-size:12.8px;line-height:1.9;color:rgba(255,255,255,.54);max-width:340px;margin:0}
+.footer-col h4{margin:0 0 14px;font-size:12px;letter-spacing:.12em;color:rgba(255,255,255,.86);font-weight:650}
+.footer-col a,.footer-col span{display:block;font-size:12.8px;color:rgba(255,255,255,.56);margin-bottom:10px;line-height:1.6}
+.footer-col a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:12px;color:rgba(255,255,255,.42)}
+.footer-bottom a{color:rgba(255,255,255,.64)}
+
+/* ---------- floating controls ---------- */
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;background:linear-gradient(90deg,#2a8cff,#56d5ff);box-shadow:0 0 12px rgba(42,140,255,.5);transition:width .08s linear}
+.back-to-top{position:fixed;right:26px;bottom:28px;width:46px;height:46px;border-radius:14px;border:1px solid #d9e6f8;background:#fff;color:var(--brand);display:grid;place-items:center;box-shadow:0 10px 28px rgba(10,44,102,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:all .22s;z-index:70;padding:0}
+.back-to-top.is-visible{opacity:1;visibility:visible;transform:none}
+.back-to-top:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+.back-to-top svg{width:19px;height:19px}
+
+/* ---------- portal (index page) ---------- */
+.portal-hero{padding:58px 0 132px}
+.portal-hero h1{max-width:900px}
+.portal-strip{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.portal-content{display:flex;flex-direction:column;gap:30px;padding-top:84px}
+.portal-section-head{margin:0 4px 18px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.portal-section-head .kicker{font-size:10.5px;letter-spacing:.18em;color:var(--brand);font-weight:700;margin-bottom:4px}
+.portal-section-head h2{margin:0;font-size:26px;font-weight:760;color:#0b1f3f}
+.portal-section-head .sub{font-size:12.5px;color:var(--muted)}
+.portal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.portal-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px 32px 28px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+.portal-card:hover{transform:translateY(-4px);box-shadow:0 24px 60px rgba(10,44,102,.13)}
+.portal-card::before{content:"";position:absolute;right:-60px;top:-60px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(22,119,255,.12),transparent 70%);pointer-events:none}
+.portal-card-top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:18px;position:relative}
+.portal-logo{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,#0a3a8c,#0b57d0 55%,#20a2ff);box-shadow:0 10px 24px rgba(11,87,208,.22)}
+.portal-logo svg{width:29px;height:29px}
+.portal-tag{font-size:10.5px;letter-spacing:.14em;color:#7a90ad;font-weight:650}
+.portal-card h2{margin:0 0 8px;font-size:21px;line-height:1.45;font-weight:740;color:#0b1f3f;position:relative}
+.portal-card h2 .portal-doc-type{display:inline-block;margin-top:2px;font-size:.86em;font-weight:640;color:#415d85;letter-spacing:.02em}
+.portal-card p.desc{margin:0 0 18px;font-size:13.8px;line-height:1.85;color:#566980;position:relative;min-height:52px}
+.portal-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;position:relative}
+.portal-meta span{font-size:12px;color:#415a7b;background:#f2f7ff;border:1px solid #e1edfd;padding:5px 10px;border-radius:8px}
+.portal-actions{display:flex;gap:10px;flex-wrap:wrap;position:relative}
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.feature-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 24px 22px;box-shadow:var(--shadow-sm)}
+.feature-icon{width:40px;height:40px;border-radius:11px;background:#edf5ff;color:var(--brand);display:grid;place-items:center;margin-bottom:14px}
+.feature-icon svg{width:20px;height:20px}
+.feature-card h3{margin:0 0 6px;font-size:15.5px;font-weight:680;color:#10264a}
+.feature-card p{margin:0;font-size:13px;line-height:1.8;color:#61748c}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .hero-grid{grid-template-columns:minmax(0,1fr) 320px;gap:36px}
+  .layout{grid-template-columns:272px minmax(0,1fr);gap:22px}
+  .chapter-card{padding:32px 32px 14px}
+}
+@media (max-width:1024px){
+  .main-nav{display:none}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-panel{display:none}
+  .layout{grid-template-columns:1fr}
+  .sidebar-sticky{position:static;max-height:none;overflow:visible;padding:0}
+  .side-help{display:none}
+  .mobile-toc-btn{display:flex;align-items:center;justify-content:space-between;width:100%;gap:10px;background:transparent;border:0;font-family:inherit;font-size:13.5px;font-weight:650;color:#13315d;padding:11px 10px;cursor:pointer;text-align:left}
+  .mobile-toc-btn .mtb-left{display:inline-flex;align-items:center;gap:9px}
+  .mobile-toc-btn svg{width:16px;height:16px;color:#8aa0bd;transition:transform .2s}
+  .mobile-toc-btn .mtb-pct{font-size:11.5px;color:var(--brand);font-weight:600;margin-left:auto;margin-right:6px;font-variant-numeric:tabular-nums}
+  .mobile-toc-btn[aria-expanded="true"] .mtb-chevron{transform:rotate(180deg)}
+  .toc-card{padding:6px 10px 10px;margin-bottom:14px}
+  .toc-card:not(.is-open) .toc-panel{display:none}
+  .toc-card.is-open .toc-panel{display:block;border-top:1px solid #edf2f9;padding-top:6px;max-height:62vh;overflow:auto}
+  .toc-head{display:none}
+  .portal-grid{grid-template-columns:1fr}
+  .feature-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1.5fr 1fr 1fr}
+  .footer-col:last-child{grid-column:span 3}
+}
+@media (max-width:760px){
+  .utility-bar{display:none}
+  .nav-inner{padding:0 18px;height:64px;gap:14px}
+  .brand-mark{width:38px;height:38px;border-radius:11px}
+  .brand-mark svg{width:22px;height:22px}
+  .brand-text strong{font-size:17px}
+  .brand-text small{display:none}
+  .nav-actions{gap:8px}
+  .btn{height:36px;padding:0 12px;font-size:12.5px;border-radius:9px}
+  .btn-ghost{display:none}
+  .hero{padding:36px 0 106px}
+  .hero-inner{padding:0 18px}
+  .breadcrumb{margin-bottom:26px}
+  .hero h1{font-size:31px;line-height:1.3;margin:16px 0 12px}
+  .hero-lead{font-size:14px;line-height:1.85}
+  .meta-chips{margin-top:22px;gap:8px}
+  .chip{height:31px;padding:0 11px;font-size:12px}
+  .page-shell{padding:0 16px 56px;margin-top:-50px}
+  .portal-content{padding-top:70px;gap:24px}
+  .chapter-card{padding:24px 20px 10px;border-radius:16px}
+  .preamble-card{padding:24px 20px;border-radius:16px}
+  .party-grid{grid-template-columns:1fr;gap:14px}
+  .chapter-header{padding-bottom:16px}
+  .chapter-header h2{font-size:21px}
+  .chapter-ghost{display:none}
+  .article{padding:22px 0 16px}
+  .article-title{font-size:16.5px;gap:7px}
+  .clause{font-size:15px;line-height:1.9}
+  .clause-key{padding:11px 13px;margin:11px 0}
+  .attachment-card{padding:24px 20px;border-radius:16px}
+  .attachment-head h2{font-size:18px}
+  .appendices-head{margin:22px 2px 2px;flex-direction:column;align-items:flex-start;gap:4px}
+  .appendices-head h2{font-size:22px}
+  .portal-card{padding:24px 22px;border-radius:18px}
+  .portal-section-head{flex-direction:column;align-items:flex-start;gap:4px}
+  .portal-section-head h2{font-size:22px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
+  .footer-col:last-child{grid-column:span 2}
+  .footer-inner{padding:0 18px}
+  .back-to-top{right:16px;bottom:18px;width:42px;height:42px;border-radius:12px}
+  .reading-notice{padding:15px 16px;gap:12px}
+}
+@media (max-width:420px){
+  .footer-grid{grid-template-columns:1fr}
+  .footer-col:last-child{grid-column:span 1}
+}
+
+/* ---------- print ---------- */
+@media print{
+  @page{margin:16mm 15mm}
+  body{background:#fff;color:#000;font-size:11pt}
+  .utility-bar,.site-header,.hero-panel,.sidebar,.back-to-top,.scroll-progress,.site-footer,.anchor-link,.hero-watermark{display:none!important}
+  .hero{background:#fff!important;color:#000;padding:0 0 10px;overflow:visible}
+  .hero::before,.hero::after{display:none}
+  .hero-inner{padding:0;max-width:none}
+  .breadcrumb,.eyebrow{display:none}
+  .hero h1,.hero h1 .h1-sub,.hero-lead{color:#000!important;margin-left:0}
+  .hero h1{font-size:22pt;line-height:1.35}
+  .hero-lead{font-size:10pt;color:#333!important}
+  .meta-chips{margin-top:10px;gap:6px}
+  .chip{background:#fff;border:1px solid #999;color:#000;height:auto;padding:3px 8px;font-size:9pt}
+  .page-shell{max-width:none;margin:0;padding:0}
+  .layout{display:block}
+  .content{gap:10px}
+  .reading-notice{box-shadow:none;border:1px solid #bbb;padding:8px 12px;break-inside:avoid}
+  .chapter-card,.attachment-card{box-shadow:none;border:none;padding:0;margin:0;border-radius:0;overflow:visible}
+  .preamble-card{box-shadow:none;border:1px solid #bbb;padding:9px 12px;border-radius:0}
+  .party-grid{gap:8px}
+  .party-block{border:1px solid #ddd;background:#fff;padding:8px 10px}
+  .party-details li{font-size:9pt}
+  .recital{margin-top:8px;padding:7px 9px;background:#f7f7f7}
+  .chapter-card::before{display:none}
+  .chapter-header{padding-bottom:8px;margin-bottom:2px}
+  .chapter-header h2{font-size:16pt}
+  .chapter-kicker,.chapter-ghost{display:none}
+  .article{padding:10px 0 6px;border-bottom:1px solid #ddd}
+  .article-title{font-size:12pt;margin-bottom:4px;break-after:avoid}
+  .clause{font-size:10.5pt;line-height:1.75;margin-bottom:5px;color:#000;text-align:justify}
+  .clause-key{background:#f4f4f4!important;border-left:2px solid #333;color:#000;padding:6px 9px;margin:6px 0}
+  .xref,.url-link{color:#000;border:0}
+  .appendices-head{margin-top:16px}
+  .appendices-head h2{font-size:16pt}
+  .attachment-head{padding-bottom:8px}
+  .attachment-head h2{font-size:13pt}
+  .table-wrap{overflow:visible;margin:8px 0;border-radius:0}
+  table{min-width:0}
+  th{background:#eee!important;color:#000;font-size:9.5pt;padding:6px 8px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  td{font-size:9pt;padding:6px 8px;color:#000}
+  .att-note{font-size:9pt;background:#fff;border:1px solid #ccc;padding:6px 9px}
+  a{color:#000;text-decoration:none}
+  .article,.attachment-card,.table-wrap tr{break-inside:avoid}
+}
+
+
+.hero-panel-row span{white-space:nowrap;flex-shrink:0}
+.hero-panel-row b{line-height:1.55;max-width:230px}
+
+/* ---------- language switch ---------- */
+.lang-switch{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 13px;border-radius:10px;border:1px solid var(--line-strong);background:#fff;color:#27446d;font-size:12.5px;font-weight:650;letter-spacing:.02em;white-space:nowrap;transition:border-color .2s,color .2s,background .2s;text-decoration:none}
+.lang-switch:hover{border-color:var(--brand);color:var(--brand);background:#f4f8ff}
+@media (max-width:760px){.lang-switch{height:36px;padding:0 10px;font-size:12px;border-radius:9px}}
+
+@media (max-width:760px){.nav-actions .btn-primary{display:none}}
+</style>
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="utility-bar">
+    <div class="utility-inner">
+      <span class="utility-left"><span class="utility-dot"></span>USE Project · Legal &amp; Agreements</span>
+      <div class="utility-right">
+        <a href="index-en.html">Agreement Center</a>
+        <span class="u-sep"></span>
+        <span>English</span>
+      </div>
+    </div>
+  </div>
+  <div class="nav-inner">
+    <a class="brand" href="index-en.html" aria-label="Back to Agreement Center">
+      <span class="brand-mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="5" y="4" width="22" height="20" rx="6" stroke="currentColor" stroke-width="2.2"/><path d="M5 13h22" stroke="currentColor" stroke-width="2.2"/><circle cx="11" cy="18.5" r="1.8" fill="currentColor"/><circle cx="21" cy="18.5" r="1.8" fill="currentColor"/><path d="M10 24l-2.5 4M22 24l2.5 4M11 8.5h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+      <span class="brand-text"><strong>USE</strong><small>URBAN TRANSPORT EXPANSION</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation"><a class="nav-link active" href="#top">User Agreement</a><a class="nav-link" href="#chapters">Agreement Text</a><a class="nav-link" href="#attachments">Appendices</a><a class="nav-link" href="index-en.html">Agreement Center</a></nav>
+    <div class="nav-actions"><a class="lang-switch" href="use.html" hreflang="zh-CN" lang="zh-CN">中文</a><button class="btn btn-ghost" id="printBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V4h12v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 15h10v5H7z"/></svg>Print</button><a class="btn btn-primary" href="https://github.com/YouNing2233/YouNing-s-Urban-Transport-Expansion" target="_blank" rel="noopener noreferrer">Repository<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M10 6H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg></a></div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-watermark" aria-hidden="true">USE</div>
+  <div class="hero-inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index-en.html">Agreement Center</a><span class="sep">/</span>
+      <span>Legal &amp; Agreements</span><span class="sep">/</span>
+      <span>USE User Agreement</span>
+    </nav>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span>LEGAL · USER AGREEMENT</span>
+        <h1>YouNing's Urban Transport Expansion (USE)<span class="h1-sub">User Agreement</span></h1>
+        <p class="hero-lead">The complete User Agreement governing the licensing of the source code and art assets, usage restrictions, privacy protection, disclaimers and dispute resolution for YouNing&#x27;s Urban Transport Expansion (mod ID use).</p>
+        <div class="meta-chips">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13l-7 7-9-9V4h7z"/><circle cx="8" cy="8" r="1.3" fill="currentColor" stroke="none"/></svg>Version v1.1</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Effective December 20, 2026</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>Mod ID use</span>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-label="Agreement overview">
+        <div class="hero-panel-kicker">AGREEMENT OVERVIEW</div>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>7</strong><span>Chapters</span></div>
+          <div class="hero-stat"><strong>22</strong><span>Articles</span></div>
+          <div class="hero-stat"><strong>2</strong><span>Appendices</span></div>
+        </div>
+        <div class="hero-panel-divider"></div>
+        <div class="hero-panel-row"><span>Supported Platforms</span><b>Minecraft Java Edition 1.20.1 · Fabric / Forge</b></div>
+        <div class="hero-panel-row"><span>Open-Source License</span><b>Source code: MIT · Art assets: CC BY-NC-SA 4.0</b></div>
+        <div class="hero-panel-row"><span>Structure</span><b>7 chapters · 22 articles</b></div>
+        <div class="hero-panel-row"><span>Language</span><b>English</b></div>
+        <div class="hero-panel-tag"><i></i>OFFICIAL AGREEMENT · v1.1</div>
+      </aside>
+    </div>
+  </div>
+</section>
+<div class="page-shell">
+  <div class="layout">
+    <aside class="sidebar" aria-label="Agreement contents and help">
+      <div class="sidebar-sticky">
+
+        <div class="toc-card is-open" id="tocCard">
+          <button class="mobile-toc-btn" id="tocToggle" type="button" aria-expanded="true" aria-controls="tocPanel">
+            <span class="mtb-left">Contents</span>
+            <span class="mtb-pct" data-reading-pct>0%</span>
+            <svg class="mtb-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="toc-panel" id="tocPanel">
+            <div class="toc-head"><span>Contents</span><span class="toc-progress-inline">Reading progress <span data-reading-pct>0%</span></span></div>
+            <nav class="toc" aria-label="Agreement contents">
+<div class="toc-divider">Main Text</div>
+<a class="toc-chapter" href="#ch-1" data-target="ch-1"><span class="toc-cnum">01</span><span>Chapter 1 — General Provisions</span></a>
+<div class="toc-articles">
+<a class="toc-article" href="#art-1" data-chapter="ch-1">Article 1 · Definitions and Interpretation</a>
+<a class="toc-article" href="#art-2" data-chapter="ch-1">Article 2 · Acceptance, Amendment and Application of the Agreement</a>
+<a class="toc-article" href="#art-3" data-chapter="ch-1">Article 3 · User Eligibility</a>
+</div>
+<a class="toc-chapter" href="#ch-2" data-target="ch-2"><span class="toc-cnum">02</span><span>Chapter 2 — License Scope and Restrictions</span></a>
+<div class="toc-articles">
+<a class="toc-article" href="#art-4" data-chapter="ch-2">Article 4 · Subject Matter of the License and Scope of Authorization</a>
+<a class="toc-article" href="#art-5" data-chapter="ch-2">Article 5 · Number of Licenses and Users</a>
+<a class="toc-article" href="#art-6" data-chapter="ch-2">Article 6 · Restrictions on Use and Prohibited Conduct</a>
+<a class="toc-article" href="#art-7" data-chapter="ch-2">Article 7 · Intellectual Property Ownership and Open-Source Licensing</a>
+<a class="toc-article" href="#art-8" data-chapter="ch-2">Article 8 · Third-Party Components and Open-Source Licenses</a>
+</div>
+<a class="toc-chapter" href="#ch-3" data-target="ch-3"><span class="toc-cnum">03</span><span>Chapter 3 — Delivery, Quality and Runtime Environment</span></a>
+<div class="toc-articles">
+<a class="toc-article" href="#art-9" data-chapter="ch-3">Article 9 · Delivery and Acquisition Channels</a>
+<a class="toc-article" href="#art-10" data-chapter="ch-3">Article 10 · Quality Standards and Delivery on an “As Is” Basis</a>
+<a class="toc-article" href="#art-11" data-chapter="ch-3">Article 11 · Runtime Environment, Dependencies and Compatibility</a>
+<a class="toc-article" href="#art-12" data-chapter="ch-3">Article 12 · Data, Save and Configuration Risks</a>
+<a class="toc-article" href="#art-13" data-chapter="ch-3">Article 13 · Network Behavior and Personal Information</a>
+</div>
+<a class="toc-chapter" href="#ch-4" data-target="ch-4"><span class="toc-cnum">04</span><span>Chapter 4 — Fees</span></a>
+<div class="toc-articles">
+<a class="toc-article" href="#art-14" data-chapter="ch-4">Article 14 · License Fees</a>
+</div>
+<a class="toc-chapter" href="#ch-5" data-target="ch-5"><span class="toc-cnum">05</span><span>Chapter 5 — Trademarks and Logos</span></a>
+<div class="toc-articles">
+<a class="toc-article" href="#art-15" data-chapter="ch-5">Article 15 · Use of Third-Party Trademarks and Logos</a>
+</div>
+<a class="toc-chapter" href="#ch-6" data-target="ch-6"><span class="toc-cnum">06</span><span>Chapter 6 — Liability and Termination</span></a>
+<div class="toc-articles">
+<a class="toc-article" href="#art-16" data-chapter="ch-6">Article 16 · Disclaimer and Limitation of Liability</a>
+<a class="toc-article" href="#art-17" data-chapter="ch-6">Article 17 · Liability for Breach</a>
+<a class="toc-article" href="#art-18" data-chapter="ch-6">Article 18 · Force Majeure and Upstream Changes</a>
+<a class="toc-article" href="#art-19" data-chapter="ch-6">Article 19 · Rescission and Termination of the Agreement</a>
+</div>
+<a class="toc-chapter" href="#ch-7" data-target="ch-7"><span class="toc-cnum">07</span><span>Chapter 7 — Dispute Resolution and Miscellaneous</span></a>
+<div class="toc-articles">
+<a class="toc-article" href="#art-20" data-chapter="ch-7">Article 20 · Governing Law and Dispute Resolution</a>
+<a class="toc-article" href="#art-21" data-chapter="ch-7">Article 21 · Notices and Service</a>
+<a class="toc-article" href="#art-22" data-chapter="ch-7">Article 22 · Effectiveness, Counterparts and Miscellaneous</a>
+</div>
+<div class="toc-divider">Appendices</div>
+<a class="toc-att" href="#att-1">Appendix 1 · Runtime Environment and Support Scope</a>
+<a class="toc-att" href="#att-2">Appendix 2 · Third-Party Components and Resources</a>
+            </nav>
+          </div>
+        </div>
+        <div class="side-help">
+          <div class="sh-kicker">NEED HELP?</div>
+          <h4>Questions about the terms?</h4>
+          <p>Submit questions through the issue tracker of the Project Repository, or review the open-source license texts in the repository.</p>
+          <a href="https://github.com/YouNing2233/YouNing-s-Urban-Transport-Expansion/issues" target="_blank" rel="noopener noreferrer">Submit feedback<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M10 6H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg></a>
+        </div>
+      </div>
+    </aside>
+    <main class="content">
+
+      <div class="reading-notice">
+        <span class="notice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+        <div>
+          <strong>Reading Notice</strong>
+          <p>Clauses that exempt or limit the Licensor's liability, increase the User's liability, limit the User's main rights, or concern dispute resolution are highlighted in bold. Please read the bold text carefully before downloading, installing or using the Mod.</p>
+        </div>
+      </div>
+      <div id="chapters">
+      <article class="chapter-card" id="ch-1">
+        <header class="chapter-header">
+          <div>
+            <div class="chapter-kicker">CHAPTER 01</div>
+            <h2>Chapter 1 — General Provisions</h2>
+          </div>
+          <span class="chapter-ghost" aria-hidden="true">01</span>
+        </header>
+<section class="article" id="art-1">
+            <h3 class="article-title"><span class="article-no">Article 1</span><span class="article-name">Definitions and Interpretation</span><a class="anchor-link" href="#art-1" aria-label="Link to Article 1">#</a></h3>
+            <p class="clause">The following terms in this Agreement have the meanings set out below and, unless the context requires otherwise, shall have the same meaning throughout this Agreement:</p><p class="clause">(1) “Mod”: YouNing&#x27;s Urban Transport Expansion (“USE”, mod ID use), including the mod program and resource files published by the Licensor for Minecraft Java Edition 1.20.1 (Fabric / Forge), including but not limited to jar files, source code, documentation, and accompanying art, fonts and configuration files, as well as subsequent versions, patches and accompanying resources.</p><p class="clause">(2) “Licensor”: the copyright owner of the Mod, __YouNing__, the co-owner of the copyright in the self-made Art Assets, 厦航在拍车的无名机长 (kigurumiLTY), and maintainers authorized in writing by the foregoing rights holders. “Contributors” means persons who have made substantive contributions to the Mod and whose attribution has been confirmed by the Licensor. Unless authorized in writing by the Licensor, Contributors are not deemed licensors under this Agreement.</p><p class="clause">(3) “User”: a natural person, legal person or other organization that downloads, installs, runs, deploys or otherwise uses the Mod.</p><p class="clause">(4) “Source Code”: the program source code of the Mod licensed under the MIT License.</p><p class="clause">(5) “Art Assets”: image files self-made by the Mod&#x27;s authors and stored under the assets/use/ directory, including block and item textures, icons and interface assets.</p><p class="clause">(6) “Third-Party Components”: works and software on which the Mod depends or which accompany it and whose rights do not belong to the Licensor, including but not limited to Minecraft, MTR (Minecraft Transit Railway), Architectury API, Fabric Loader / Fabric API, Forge, Cloth Config and accompanying fonts, as detailed in <a class="xref" href="#att-2">Appendix 2</a>.</p><p class="clause">(7) “Third-Party Resources”: models, textures, icons, fonts and other resources originating from third parties, referenced by or accompanying the Mod, the rights in which belong to their respective rights holders.</p><p class="clause">(8) “Project Repository”: https://github.com/YouNing2233/YouNing-s-Urban-Transport-Expansion.</p><p class="clause">(9) “Commercial Use”: use of the Mod for the purpose of directly or indirectly obtaining economic benefit, including but not limited to charging players server entry fees, paid modpacks, paid distribution channels, paid customization services, or advertising and promotion.</p><p class="clause">(10) “Modpack”: a game modpack that packages and distributes the Mod together with other mods, resources or configurations.</p><p class="clause">(11) “Open-Source Licenses”: the MIT License and the CC BY-NC-SA 4.0 license set out in <a class="xref" href="#art-7">Article 7</a>, and the respective licenses applicable to the third-party components listed in <a class="xref" href="#att-2">Appendix 2</a>.</p>
+          </section>
+<section class="article" id="art-2">
+            <h3 class="article-title"><span class="article-no">Article 2</span><span class="article-name">Acceptance, Amendment and Application of the Agreement</span><a class="anchor-link" href="#art-2" aria-label="Link to Article 2">#</a></h3>
+            <p class="clause">This Agreement is a civil-law agreement between the User and the Licensor concerning the use of the Mod, containing provisions on licensing, restrictions, disclaimers and dispute resolution.</p><p class="clause">By downloading, installing, running, deploying or otherwise using the Mod, the User is deemed to have read this Agreement in full and agreed to be bound by all of its terms. This Agreement is a standard-form contract formulated in advance by the Licensor for repeated use.</p><p class="clause">The Licensor has highlighted in bold the terms that exempt or limit the Licensor&#x27;s liability, increase the User&#x27;s liability, or limit the User&#x27;s main rights. The User confirms that it has paid sufficient attention to, and understands, the meaning and legal consequences of such terms.</p><p class="clause clause-key"><strong>The Licensor has the right to publish revised versions of this Agreement in the Project Repository to amend it. Amendments take effect on the announcement page of the Project Repository 30 days after publication and do not apply retroactively. Continued use of the Mod after the effective date is deemed acceptance of the amended Agreement; a User who does not agree to the amendment shall cease using and uninstall the Mod before that effective date.</strong></p><p class="clause">The relationship between this Agreement and the Open-Source Licenses is set out in <a class="xref" href="#art-7">Article 7</a>. The Mod&#x27;s source code is licensed under the MIT License and its self-made Art Assets under the CC BY-NC-SA 4.0 license; where this Agreement is inconsistent with the foregoing licenses, the respective licenses prevail with respect to the works concerned.</p><p class="clause">If the User does not agree to any term of this Agreement, the User shall immediately cease using the Mod and delete all copies in its possession.</p>
+          </section>
+<section class="article" id="art-3">
+            <h3 class="article-title"><span class="article-no">Article 3</span><span class="article-name">User Eligibility</span><a class="anchor-link" href="#art-3" aria-label="Link to Article 3">#</a></h3>
+            <p class="clause">Where the User is a natural person, the User shall be at least 18 years old. A natural person under 18 who uses the Mod shall obtain prior consent from their parent or other guardian, and the guardian shall read and accept this Agreement on their behalf.</p><p class="clause">Where the User is a legal person or an unincorporated organization, this Agreement shall be accepted by its legal representative, responsible person or duly authorized representative.</p><p class="clause">The User shall also comply with the mandatory provisions of the laws of its jurisdiction concerning computer software, network information and the protection of minors. Where the use of the Mod is prohibited in the User&#x27;s jurisdiction, the User shall not use the Mod.</p>
+          </section>
+      </article>
+      <article class="chapter-card" id="ch-2">
+        <header class="chapter-header">
+          <div>
+            <div class="chapter-kicker">CHAPTER 02</div>
+            <h2>Chapter 2 — License Scope and Restrictions</h2>
+          </div>
+          <span class="chapter-ghost" aria-hidden="true">02</span>
+        </header>
+<section class="article" id="art-4">
+            <h3 class="article-title"><span class="article-no">Article 4</span><span class="article-name">Subject Matter of the License and Scope of Authorization</span><a class="anchor-link" href="#art-4" aria-label="Link to Article 4">#</a></h3>
+            <p class="clause">Subject to the User&#x27;s compliance with this Agreement, the Licensor grants the User a worldwide, non-exclusive, non-transferable, royalty-free license to exercise the following rights within the scope set out in <a class="xref" href="#art-5">Article 5</a>:</p><p class="clause">(1) to install and run the Mod on a personal computer or a server managed by the User, for personal use, study, research or other purposes permitted by this Agreement;</p><p class="clause">(2) to copy the Mod for backup, migration and disaster recovery;</p><p class="clause">(3) to modify the Mod&#x27;s source code and Art Assets to create derivative works, subject to compliance with <a class="xref" href="#art-7">Article 7</a> and the applicable Open-Source Licenses;</p><p class="clause">(4) to redistribute the original or derivative versions of the Mod, subject to compliance with <a class="xref" href="#art-7">Article 7</a> and the applicable Open-Source Licenses.</p><p class="clause">Except for the rights expressly granted by this Agreement and the applicable Open-Source Licenses, the Licensor retains all other rights in the Mod. Rights not granted by the Licensor under this Agreement are not granted by implication through the User&#x27;s act of use.</p><p class="clause">The license granted by this Article does not include any authorization in respect of Third-Party Components, Third-Party Resources or third-party trademarks and logos (Articles 6, 8 and 15).</p>
+          </section>
+<section class="article" id="art-5">
+            <h3 class="article-title"><span class="article-no">Article 5</span><span class="article-name">Number of Licenses and Users</span><a class="anchor-link" href="#art-5" aria-label="Link to Article 5">#</a></h3>
+            <p class="clause">The Mod is free software, and the Licensor does not limit the number of installations, copies and redistributions made by the User. The User may deploy the Mod on any number of devices or servers under its own management, provided that each deployment complies with this Agreement.</p><p class="clause">Where the User installs the Mod on a multiplayer server, the User shall itself inform the server members of the existence of this Agreement and shall itself bear the management responsibilities of the server operator. The User shall not in any way claim to server members or third parties that the Licensor provides technical support or guarantees for them.</p><p class="clause">The Licensor does not grant the User any exclusive license, sole license or other exclusive rights. This Agreement does not create a partnership, agency, employment or joint venture relationship between the Licensor and the User.</p><p class="clause">The User may include unmodified Mod files in a modpack, provided that all copyright and license notices are retained and the source is indicated. Modpack authors shall not use the inclusion of the Mod as a reason to charge fees and shall not charge fees for the Mod separately; where the Mod&#x27;s self-made Art Assets are involved, the non-commercial use requirements of <a class="xref" href="#art-7">Article 7</a>, paragraph 3 shall also be observed.</p>
+          </section>
+<section class="article" id="art-6">
+            <h3 class="article-title"><span class="article-no">Article 6</span><span class="article-name">Restrictions on Use and Prohibited Conduct</span><a class="anchor-link" href="#art-6" aria-label="Link to Article 6">#</a></h3>
+            <p class="clause">Except as expressly permitted by the applicable Open-Source Licenses, the User shall not, without the Licensor&#x27;s written authorization:</p><p class="clause">(1) sell, rent or lend the Mod, or commercially distribute the Mod itself as a commodity or paid content;</p><p class="clause">(2) modify, remove or obscure author attributions, copyright notices or license notices in the Mod;</p><p class="clause">(3) rename or repackage the Mod, pass it off as an official version or another mod, or claim the Mod as the User&#x27;s own original work;</p><p class="clause">(4) use the Mod or its resources to create redistributable products that directly compete with the Mod;</p><p class="clause">(5) use the Mod to violate laws and regulations, infringe others&#x27; lawful rights and interests, or undermine network and server security;</p><p class="clause">(6) circumvent or crack licensing or technical protection measures that the Mod may contain;</p><p class="clause">(7) use the Mod to circumvent or disrupt official Minecraft services, account systems or anti-cheat mechanisms;</p><p class="clause">(8) automatically scrape or mirror, in bulk, the content of the Project Repository and claim such content as the User&#x27;s own original work;</p><p class="clause">(9) engage in any other conduct that harms the Licensor, third-party rights holders or the public interest.</p><p class="clause">The User may modify configurations or make technical adaptations for compatibility or server operation needs, but shall not thereby remove attributions or change the licensing status.</p><p class="clause">This Article does not restrict the rights exercised by the User under <a class="xref" href="#art-7">Article 7</a> and the applicable Open-Source Licenses; Third-Party Components and Third-Party Resources are governed by their respective licenses.</p>
+          </section>
+<section class="article" id="art-7">
+            <h3 class="article-title"><span class="article-no">Article 7</span><span class="article-name">Intellectual Property Ownership and Open-Source Licensing</span><a class="anchor-link" href="#art-7" aria-label="Link to Article 7">#</a></h3>
+            <p class="clause">The copyright, rights of attribution and other intellectual property rights in the Mod belong to the Licensor and the respective rights holders; the rights in Third-Party Components belong to their respective rights holders, as detailed in <a class="xref" href="#att-2">Appendix 2</a>.</p><p class="clause">The Mod&#x27;s source code is licensed under the MIT License, the text of which is set out in the LICENSE file of the Project Repository. Copying, modification, merging, publication, distribution and sublicensing expressly permitted by the MIT License are not subject to the restrictions of <a class="xref" href="#art-4">Article 4</a> or <a class="xref" href="#art-6">Article 6</a> of this Agreement, provided that the User retains the MIT License text and copyright notices.</p><p class="clause">The relationship between the licensing of Art Assets and the MIT License is as follows:</p><p class="clause">(1) The Mod&#x27;s source code is licensed under the MIT License (paragraph 2 of this Article).</p><p class="clause">(2) Art Assets self-made by the Mod&#x27;s authors (image files under assets/use/, including block and item textures, icons and interface assets) are licensed under CC BY-NC-SA 4.0 (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International). When using such assets, the User shall also comply with: attribution (retaining the author attributions __YouNing__ and 厦航在拍车的无名机长 (kigurumiLTY) and indicating the source and license link), non-commercial use, and share-alike (adapted works shall be distributed under the same license with an indication of whether modifications were made). The license text is available at https://creativecommons.org/licenses/by-nc-sa/4.0/.</p><p class="clause">(3) “Non-commercial use” in subparagraph (2) of this paragraph means that the Art Assets shall not be sold, licensed or commercially redistributed, alone or as part of other works. Where the User runs such assets with the Mod on a server it manages, including charging players server entry fees, the Licensor, as the rights holder of the Art Assets, agrees not to treat this as commercial redistribution of the Art Assets; however, this arrangement does not apply to separately extracting or copying the Art Assets into other works or using them for other commercial purposes, nor does it affect the respective licenses of Third-Party Resources.</p><p class="clause">(4) Models, textures, icons and accompanying fonts originating from third parties (including MTR) are not subject to the CC BY-NC-SA 4.0 license for the Mod&#x27;s self-made Art Assets; their rights and licenses are governed by the statements of their respective rights holders (<a class="xref" href="#att-2">Appendix 2</a>). Where the Mod adapts or references MTR models, block states, textures or icons, they are used under the MIT License of the MTR project, and the User shall retain the MTR project&#x27;s copyright notice and MIT License text when redistributing.</p><p class="clause">Content created by the User in the game (saves, lines, stations, sign faces, timetable data, screenshots, etc.) belongs to the User, and the Licensor makes no claim thereto.</p><p class="clause">The names and logos of Minecraft, Mojang, Microsoft, Minecraft Transit Railway and the like are trademarks or registered trademarks of their respective rights holders. The Mod is an unofficial third-party work and has no affiliation, cooperation or endorsement relationship with the foregoing rights holders.</p>
+          </section>
+<section class="article" id="art-8">
+            <h3 class="article-title"><span class="article-no">Article 8</span><span class="article-name">Third-Party Components and Open-Source Licenses</span><a class="anchor-link" href="#art-8" aria-label="Link to Article 8">#</a></h3>
+            <p class="clause">The Mod requires the User to install and comply with the licenses of the following third-party components: Minecraft (genuine copy required, subject to the Minecraft EULA), MTR, Architectury API, Fabric Loader / Fabric API or Forge, and Cloth Config. The list and licenses of Third-Party Components are set out in <a class="xref" href="#att-2">Appendix 2</a>.</p><p class="clause">The Mod does not contain or distribute Minecraft itself or its original resources; the User shall purchase and install a genuine copy of Minecraft itself.</p><p class="clause">When redistributing the Mod (if Third-Party Components or Third-Party Resources are included), the User shall comply with the obligations of each third-party license regarding attribution, notices, retention of license texts and source-code provision, and shall retain the copyright notices and license texts listed in <a class="xref" href="#att-2">Appendix 2</a>.</p><p class="clause">The Licensor is not liable for the functionality, stability, license changes or availability of Third-Party Components; if the Mod references or is accompanied by Third-Party Resources, their rights and licenses are governed by the third party&#x27;s statements.</p>
+          </section>
+      </article>
+      <article class="chapter-card" id="ch-3">
+        <header class="chapter-header">
+          <div>
+            <div class="chapter-kicker">CHAPTER 03</div>
+            <h2>Chapter 3 — Delivery, Quality and Runtime Environment</h2>
+          </div>
+          <span class="chapter-ghost" aria-hidden="true">03</span>
+        </header>
+<section class="article" id="art-9">
+            <h3 class="article-title"><span class="article-no">Article 9</span><span class="article-name">Delivery and Acquisition Channels</span><a class="anchor-link" href="#art-9" aria-label="Link to Article 9">#</a></h3>
+            <p class="clause">The Mod is delivered electronically. The User shall obtain official build artifacts of the Mod through the Project Repository or other channels designated by the Licensor.</p><p class="clause">The Licensor does not distribute the Mod through any paid channel, third-party purchasing agent or cloud-storage re-upload channel. If the User obtains the Mod from a source other than the foregoing official channels, the Licensor assumes no liability for the integrity, security or legality of that source.</p><p class="clause">If the User compiles the Mod by itself, the compiled artifact may differ in functionality from the official build artifact. The Licensor does not provide support for artifacts compiled by the User.</p>
+          </section>
+<section class="article" id="art-10">
+            <h3 class="article-title"><span class="article-no">Article 10</span><span class="article-name">Quality Standards and Delivery on an “As Is” Basis</span><a class="anchor-link" href="#art-10" aria-label="Link to Article 10">#</a></h3>
+            <p class="clause clause-key"><strong>The Mod is provided on an “AS IS” and “AS AVAILABLE” basis. To the maximum extent permitted by applicable law, the Licensor makes no express or implied warranties as to the merchantability, fitness for a particular purpose, non-infringement, uninterrupted operation, freedom from defects or compatibility with third-party software of the Mod.</strong></p><p class="clause">The Minecraft versions and loaders supported by the Mod are set out in <a class="xref" href="#att-1">Appendix 1</a>. The Licensor makes no warranty as to the results of running the Mod outside that scope.</p><p class="clause clause-key"><strong>The Licensor may modify, suspend, stop updating or stop distributing the Mod without prior notice and shall not be liable to the User for doing so, except in cases of the Licensor&#x27;s intentional misconduct or gross negligence.</strong></p><p class="clause">The User shall back up its game saves, server data and configuration files before installing the Mod. The Licensor does not provide save-repair services.</p>
+          </section>
+<section class="article" id="art-11">
+            <h3 class="article-title"><span class="article-no">Article 11</span><span class="article-name">Runtime Environment, Dependencies and Compatibility</span><a class="anchor-link" href="#art-11" aria-label="Link to Article 11">#</a></h3>
+            <p class="clause">The Mod supports Minecraft Java Edition 1.20.1 (Fabric / Forge), as set out in <a class="xref" href="#att-1">Appendix 1</a>; the Mod relies on third-party software such as MTR, Architectury API, Fabric API or Forge to run normally. The Licensor does not control the development or release of such dependencies and assumes no liability for their availability, stability or security.</p><p class="clause">After the foregoing third-party software is updated, the Mod may fail to run normally and may cause game crashes or save corruption. The Licensor is not obliged to fix such compatibility issues but may release compatibility updates when it deems necessary.</p><p class="clause">To the extent permitted by applicable law, the Licensor is not liable for conflicts, crashes, data loss or performance degradation arising from the User&#x27;s own combination of the Mod with other mods, plugins, resource packs or modpacks.</p>
+          </section>
+<section class="article" id="art-12">
+            <h3 class="article-title"><span class="article-no">Article 12</span><span class="article-name">Data, Save and Configuration Risks</span><a class="anchor-link" href="#art-12" aria-label="Link to Article 12">#</a></h3>
+            <p class="clause">The Mod creates and writes configuration files, cache files and block entity data in the game configuration directory and the User&#x27;s local saves to store parameters required for the Mod&#x27;s operation. The User may restore default settings by deleting such configuration files.</p><p class="clause">The Mod stores block states and custom data in game saves. Upgrading, downgrading or uninstalling the Mod, or opening a save that has used the Mod on a client without the Mod installed, may cause blocks to disappear, data to display abnormally or the save to become unreadable.</p><p class="clause clause-key"><strong>The User shall complete its own save backups before upgrading, downgrading, uninstalling or migrating the Mod across versions or loaders. The Licensor assumes no liability for save corruption, data loss or inability to load the world arising from the User&#x27;s failure to back up.</strong></p>
+          </section>
+<section class="article" id="art-13">
+            <h3 class="article-title"><span class="article-no">Article 13</span><span class="article-name">Network Behavior and Personal Information</span><a class="anchor-link" href="#art-13" aria-label="Link to Article 13">#</a></h3>
+            <p class="clause">The current version of the Mod does not collect, upload or analyze any personal information, does not contain automatic update checks, telemetry, statistical reporting, crash reporting or advertising modules, and does not proactively initiate network requests to the Licensor or any third-party server (except for in-game communications with the connected server).</p><p class="clause">All network communications of the Mod are limited to in-game data synchronization between the User&#x27;s client and the Minecraft server to which it connects; such communications are handled by Minecraft itself and the connected server, and their respective privacy policies apply.</p><p class="clause">Resources such as display advertising configurations and scrolling-marquee configurations read by the Mod come from resource packs and mod files installed locally by the User. The providers of such resources are responsible for their content; the Licensor does not review, control or accept liability for such content. Where the User uses third-party resource packs, modpacks or servers, the respective operators are responsible for their handling of the User&#x27;s personal information, and the Licensor assumes no liability.</p><p class="clause">During operation, the Mod writes runtime logs to the User&#x27;s local log files; such logs are not uploaded to the Licensor. Where the User voluntarily submits logs, screenshots or saves to the Licensor for troubleshooting, the Licensor will use them solely for fault diagnosis and improvement and will delete them within 30 days after the issue is resolved, except as otherwise required by laws and regulations or agreed by the User; the User shall delete personal information therefrom before submission. Where submissions are made through the Project Repository, the platform&#x27;s handling of information is governed by its own privacy policy.</p><p class="clause">If a future version introduces networking features (such as loading external images), the Licensor will state this in the release notes, provide a way to disable them, and amend this Agreement accordingly where necessary.</p>
+          </section>
+      </article>
+      <article class="chapter-card" id="ch-4">
+        <header class="chapter-header">
+          <div>
+            <div class="chapter-kicker">CHAPTER 04</div>
+            <h2>Chapter 4 — Fees</h2>
+          </div>
+          <span class="chapter-ghost" aria-hidden="true">04</span>
+        </header>
+<section class="article" id="art-14">
+            <h3 class="article-title"><span class="article-no">Article 14</span><span class="article-name">License Fees</span><a class="anchor-link" href="#art-14" aria-label="Link to Article 14">#</a></h3>
+            <p class="clause">The license fee for the Mod is zero. The Licensor does not charge the User any license fee, subscription fee, maintenance fee or any other fee.</p><p class="clause">The Licensor does not authorize any third party to distribute, sell or rent the Mod or its derivatives for a fee. If the User discovers any such conduct, the User may report it to the Licensor; the Licensor will take clarification or rights-protection measures as appropriate but assumes no liability arising therefrom.</p><p class="clause clause-key"><strong>The User&#x27;s Commercial Use does not constitute a breach of this Agreement, provided that the User shall not sell the Mod itself as a standalone charged item or provide paid download services for the Mod; Commercial Use involving Art Assets shall also comply with the non-commercial use requirements of <a class="xref" href="#art-7">Article 7</a>, paragraph 3. Disputes, claims or administrative penalties arising from the User&#x27;s Commercial Use shall be borne by the User itself; to the extent permitted by applicable law, the Licensor assumes no liability.</strong></p>
+          </section>
+      </article>
+      <article class="chapter-card" id="ch-5">
+        <header class="chapter-header">
+          <div>
+            <div class="chapter-kicker">CHAPTER 05</div>
+            <h2>Chapter 5 — Trademarks and Logos</h2>
+          </div>
+          <span class="chapter-ghost" aria-hidden="true">05</span>
+        </header>
+<section class="article" id="art-15">
+            <h3 class="article-title"><span class="article-no">Article 15</span><span class="article-name">Use of Third-Party Trademarks and Logos</span><a class="anchor-link" href="#art-15" aria-label="Link to Article 15">#</a></h3>
+            <p class="clause clause-key"><strong>The names and logos of Minecraft, Mojang, Microsoft, Minecraft Transit Railway (MTR) and the like are trademarks or registered trademarks of their respective rights holders. The Mod is an unofficial third-party work and has no affiliation, cooperation or endorsement relationship with Mojang AB, Microsoft Corporation or the MTR project, and has not obtained their authorization, sponsorship or endorsement.</strong></p><p class="clause">The rights in third-party names, logos, models, textures and fonts (if any) appearing in the Mod belong to their respective rights holders and are not covered by the license of this Agreement. The User shall not separately extract, copy, modify or redistribute the foregoing content, nor use it to imply that the Licensor or the Mod has obtained third-party authorization, sponsorship or endorsement.</p><p class="clause">Any rights holder who believes that content in the Mod infringes its copyright, trademark rights or other lawful rights and interests may submit a notice to the Licensor through the Issue tracker of the Project Repository or the contact details published by the Licensor, attaching: (i) proof of the rights holder&#x27;s identity and proof of rights; (ii) the specific name and location of the allegedly infringing content; and (iii) a statement that the notice is true and that the notifier is willing to bear liability for an erroneous notice.</p><p class="clause">The Licensor will verify the notice within a reasonable period; if infringement is found to be likely, the relevant content will be removed or replaced and announced in the release notes. A notifier who causes losses to the Licensor or others through a malicious erroneous notice shall be liable for compensation in accordance with law.</p><p class="clause">When using the Mod, the User shall also comply with Minecraft&#x27;s official end-user license agreement and terms of use.</p>
+          </section>
+      </article>
+      <article class="chapter-card" id="ch-6">
+        <header class="chapter-header">
+          <div>
+            <div class="chapter-kicker">CHAPTER 06</div>
+            <h2>Chapter 6 — Liability and Termination</h2>
+          </div>
+          <span class="chapter-ghost" aria-hidden="true">06</span>
+        </header>
+<section class="article" id="art-16">
+            <h3 class="article-title"><span class="article-no">Article 16</span><span class="article-name">Disclaimer and Limitation of Liability</span><a class="anchor-link" href="#art-16" aria-label="Link to Article 16">#</a></h3>
+            <p class="clause clause-key"><strong>The Mod is provided on an “as is” basis. To the maximum extent permitted by applicable law, the Licensor and its Contributors make no warranties with respect to the Mod, including but not limited to any implied warranties of merchantability, fitness for a particular purpose, title, non-infringement and freedom from defects.</strong></p><p class="clause clause-key"><strong>The User bears all risks arising from its use of the Mod. To the maximum extent permitted by applicable law, the Licensor and its Contributors shall not be liable for the following losses: corruption of game saves or loss of data, server downtime or loss of revenue, incompatibility with other software, claims brought by third-party rights holders against the User, and any indirect, incidental, punitive or consequential losses.</strong></p><p class="clause clause-key"><strong>To the maximum extent permitted by applicable law, the aggregate liability of the Licensor and its Contributors in connection with the Mod shall not exceed the amount actually paid by the User to obtain the Mod. The Mod is free software, and such amount is zero.</strong></p><p class="clause clause-key"><strong>The foregoing disclaimers and limitations of liability do not apply to: (i) loss of the User&#x27;s property caused by the intentional misconduct or gross negligence of the Licensor or its responsible personnel; (ii) personal injury to the User caused by the acts of the Licensor or its responsible personnel; or (iii) circumstances where mandatory provisions of law prohibit such exclusion or limitation.</strong></p><p class="clause clause-key"><strong>The User confirms that it has paid sufficient attention to and understands all of this Article and agrees that such terms are a precondition for the Licensor&#x27;s provision of the Mod.</strong></p>
+          </section>
+<section class="article" id="art-17">
+            <h3 class="article-title"><span class="article-no">Article 17</span><span class="article-name">Liability for Breach</span><a class="anchor-link" href="#art-17" aria-label="Link to Article 17">#</a></h3>
+            <p class="clause clause-key"><strong>If the User breaches <a class="xref" href="#art-6">Article 6</a>, <a class="xref" href="#art-7">Article 7</a> or <a class="xref" href="#art-15">Article 15</a> by removing attributions, passing itself off as official, misappropriating third-party trademarks or logos, using Art Assets beyond the permitted scope, or similar conduct, the User shall immediately cease the infringement, eliminate the adverse effects, and compensate the Licensor for the direct losses suffered thereby and the reasonable expenses incurred by the Licensor to stop the breach and safeguard its rights (including but not limited to attorneys&#x27; fees, notarization fees, litigation costs and travel expenses).</strong></p><p class="clause clause-key"><strong>If the User&#x27;s breach of this Agreement causes damage to a third-party rights holder, the User shall bear sole responsibility; if the Licensor is thereby claimed against or sued by a third party, the Licensor has the right to recover from the User the compensation, settlement amounts, attorneys&#x27; fees, notarization fees and other reasonable defense expenses incurred.</strong></p><p class="clause clause-key"><strong>As the Mod is provided free of charge on an “as is” basis, the Licensor&#x27;s failure to release updates, upgrades or technical support does not constitute a breach, except in cases of the Licensor&#x27;s intentional misconduct or gross negligence.</strong></p><p class="clause clause-key"><strong>If the User breaches this Agreement, the Licensor has the right to require the User to cease the infringement, eliminate the adverse effects, compensate for losses and assume other civil liabilities; matters not provided for herein shall be handled in accordance with the relevant laws of the People&#x27;s Republic of China.</strong></p>
+          </section>
+<section class="article" id="art-18">
+            <h3 class="article-title"><span class="article-no">Article 18</span><span class="article-name">Force Majeure and Upstream Changes</span><a class="anchor-link" href="#art-18" aria-label="Link to Article 18">#</a></h3>
+            <p class="clause clause-key"><strong>If this Agreement cannot be performed due to objective circumstances that are unforeseeable, unavoidable and insurmountable, such as earthquakes, floods, war, epidemics, government actions, network attacks or power outages, the party affected by force majeure shall not be liable for breach, but shall notify the other party within 5 days after the obstacle is removed and provide corresponding evidence within 15 days from the date of notice.</strong></p><p class="clause clause-key"><strong>Updates, discontinuation of maintenance or interface changes by upstream software such as Minecraft, MTR, Architectury API, Fabric API, Forge or Cloth Config that prevent the Mod from running normally or require refactoring do not constitute force majeure; the Licensor shall not be liable for breach on such grounds but shall explain the situation through the Project Repository within a reasonable period.</strong></p><p class="clause clause-key"><strong>If the Mod cannot continue to be distributed because the project hosting platform terminates its services or the repository is blocked or deleted, the Licensor shall not be liable for breach.</strong></p>
+          </section>
+<section class="article" id="art-19">
+            <h3 class="article-title"><span class="article-no">Article 19</span><span class="article-name">Rescission and Termination of the Agreement</span><a class="anchor-link" href="#art-19" aria-label="Link to Article 19">#</a></h3>
+            <p class="clause">The User may stop using and uninstall the Mod at any time. This Agreement terminates on the date the User stops using the Mod and deletes all copies under its control, provided that <a class="xref" href="#art-5">Article 5</a>, <a class="xref" href="#art-7">Article 7</a>, <a class="xref" href="#art-8">Article 8</a>, <a class="xref" href="#art-15">Article 15</a>, <a class="xref" href="#art-16">Article 16</a>, <a class="xref" href="#art-17">Article 17</a> and <a class="xref" href="#art-20">Article 20</a> survive termination.</p><p class="clause clause-key"><strong>If the User breaches this Agreement and fails to cure the breach within 15 days after notice from the Licensor in the manner set out in <a class="xref" href="#art-21">Article 21</a>, the Licensor has the right to terminate this Agreement by notice and terminate the license granted to the User hereunder. Upon termination, the User shall stop using and delete all copies of the Mod under its control, provided that rights the User has lawfully acquired under the MIT License or the CC BY-NC-SA 4.0 license are unaffected.</strong></p><p class="clause clause-key"><strong>If the Licensor stops maintaining or distributing the Mod, this Agreement shall not affect the licenses already obtained by the User, and the User may continue to use the copies it has lawfully obtained under the respective Open-Source Licenses.</strong></p>
+          </section>
+      </article>
+      <article class="chapter-card" id="ch-7">
+        <header class="chapter-header">
+          <div>
+            <div class="chapter-kicker">CHAPTER 07</div>
+            <h2>Chapter 7 — Dispute Resolution and Miscellaneous</h2>
+          </div>
+          <span class="chapter-ghost" aria-hidden="true">07</span>
+        </header>
+<section class="article" id="art-20">
+            <h3 class="article-title"><span class="article-no">Article 20</span><span class="article-name">Governing Law and Dispute Resolution</span><a class="anchor-link" href="#art-20" aria-label="Link to Article 20">#</a></h3>
+            <p class="clause">The formation, validity, interpretation, performance and dispute resolution of this Agreement shall be governed by the laws of the People&#x27;s Republic of China (excluding its conflict-of-laws rules).</p><p class="clause clause-key"><strong>Any dispute arising from or in connection with this Agreement shall first be resolved through friendly negotiation; if negotiation fails, either party has the right to bring a lawsuit before the competent people&#x27;s court at the defendant&#x27;s domicile.</strong></p><p class="clause">The provisions of this Agreement on dispute resolution do not affect the litigation rights enjoyed by the User under the mandatory provisions of the laws of its jurisdiction.</p>
+          </section>
+<section class="article" id="art-21">
+            <h3 class="article-title"><span class="article-no">Article 21</span><span class="article-name">Notices and Service</span><a class="anchor-link" href="#art-21" aria-label="Link to Article 21">#</a></h3>
+            <p class="clause clause-key"><strong>Where the Licensor gives notice to the User through the announcement section, release page or version release notes of the Project Repository, the notice is deemed served on the date of publication, without the need to send paper documents to the User.</strong></p><p class="clause clause-key"><strong>Where the User gives notice to the Licensor, it shall submit the notice through the issue feedback channel of the Project Repository; the date the Licensor receives such feedback is deemed the date of service. Contact details provided by the User in the feedback are used solely for this communication and do not constitute confirmation of a service address.</strong></p>
+          </section>
+<section class="article" id="art-22">
+            <h3 class="article-title"><span class="article-no">Article 22</span><span class="article-name">Effectiveness, Counterparts and Miscellaneous</span><a class="anchor-link" href="#art-22" aria-label="Link to Article 22">#</a></h3>
+            <p class="clause">This Agreement takes effect on the date the User downloads, installs, runs or uses the Mod and remains in effect until the User stops using the Mod and deletes all copies under its control, except for the surviving provisions set out in <a class="xref" href="#art-19">Article 19</a>.</p><p class="clause">This Agreement is concluded in electronic form, and the version published by the Licensor in the Project Repository is the official text. If a copy printed or saved by the User is inconsistent with the version published in the Project Repository, the version published in the Project Repository prevails.</p><p class="clause">If any provision of this Agreement is held invalid or unenforceable by a people&#x27;s court or arbitral institution, the validity of the remaining provisions shall not be affected; such provision shall be modified to the extent necessary to give effect to its original intent.</p><p class="clause">This Agreement (including the Appendices) constitutes the entire agreement between the parties concerning the use of the Mod and supersedes all prior oral or written statements on the same subject matter; provided that the licenses granted by the Open-Source Licenses with respect to the source code, Art Assets and Third-Party Components are unaffected.</p><p class="clause">Matters not provided for in this Agreement shall be handled in accordance with the relevant laws of the People&#x27;s Republic of China; if supplementary explanations published by the Licensor in the Project Repository are inconsistent with this Agreement, this Agreement prevails.</p><p class="clause">This Agreement is concluded and interpreted in Chinese; any translation into other languages is for reference only, and the Chinese text prevails in case of inconsistency.</p><p class="clause">The headings of the provisions of this Agreement are for convenience of reading only and shall not affect their interpretation.</p>
+          </section>
+      </article>
+      </div>
+      <div class="appendices-head" id="attachments">
+        <div>
+          <div class="kicker">APPENDICES</div>
+          <h2>Appendices</h2>
+        </div>
+        <span class="sub">2 items · Having the same effect as the main text</span>
+      </div>
+
+      <article class="attachment-card" id="att-1">
+        <div class="attachment-head">
+          <span class="attachment-badge">Appendix 1</span>
+          <h2>Runtime Environment and Support Scope</h2>
+        </div>
+        <p class="clause">The Minecraft versions and loader combinations supported by the Mod are set out below. The Licensor makes no warranty as to the results of running the Mod outside this table.</p>
+        <div class="table-wrap"><table><thead><tr><th>Minecraft Version</th><th>Fabric</th><th>Forge</th><th>Build Artifact</th></tr></thead><tbody><tr><td>1.20.1</td><td>Supported</td><td>Supported</td><td>Official build</td></tr></tbody></table></div>
+        <div class="att-note">The Mod runs on Minecraft Java Edition 1.20.1. The minimum Java version required to run the Mod is subject to the official Minecraft 1.20.1 requirements; the version ranges of dependency components are governed by the mod metadata files accompanying the Mod.</div>
+      </article>
+      <article class="attachment-card" id="att-2">
+        <div class="attachment-head">
+          <span class="attachment-badge">Appendix 2</span>
+          <h2>Third-Party Components and Resources</h2>
+        </div>
+        <p class="clause">The Mod contains, depends on or references the following third-party components and resources. When redistributing the Mod, the User shall retain the copyright notices and license texts of each component and comply with the corresponding obligations of each license.</p>
+        <div class="table-wrap"><table><thead><tr><th>Component / Resource</th><th>Rights Holder</th><th>License</th><th>Purpose and Notes</th></tr></thead><tbody><tr><td>Mod source code</td><td>Licensor (__YouNing__)</td><td>MIT (see the LICENSE in the Project Repository)</td><td>Mod program</td></tr><tr><td>Self-made Art Assets (image files under assets/use/)</td><td>__YouNing__, 厦航在拍车的无名机长 (kigurumiLTY)</td><td>CC BY-NC-SA 4.0 (<a class="xref" href="#art-7">Article 7</a>, paragraph 3)</td><td>Textures, icons and interface assets</td></tr><tr><td>Minecraft</td><td>Mojang AB / Microsoft</td><td>Minecraft EULA</td><td>Runtime platform, not distributed as part of the Mod</td></tr><tr><td>MTR (Minecraft Transit Railway)</td><td>Jonathan Ho, Yomi_307 and other MTR Project contributors</td><td>MIT (MTR Project License)</td><td>Dependency mod; models, block states, textures and icons adapted or referenced by the Mod are used under the MIT License</td></tr><tr><td>Architectury API</td><td>Architectury Project contributors</td><td>Subject to its official statements</td><td>Cross-platform build and runtime dependency</td></tr><tr><td>Fabric Loader / Fabric API</td><td>Fabric Project contributors</td><td>Subject to its official statements</td><td>Loader / runtime dependency</td></tr><tr><td>Forge</td><td>MinecraftForge Project contributors</td><td>Subject to its official statements</td><td>Loader</td></tr><tr><td>Cloth Config</td><td>shedaniel and others</td><td>Subject to its official statements</td><td>Optional dependency (config screen)</td></tr><tr><td>Zhi Mang Xing (钟齐志莽行书)</td><td>Zhong Qi</td><td>SIL Open Font License 1.1 (see assets/use/font/ofl-zhimangxing.txt)</td><td>Accompanying font</td></tr></tbody></table></div>
+        <div class="att-note">Note 1: The rights in the third-party components and resources listed above belong to their respective rights holders. This Agreement grants no license beyond their respective licenses. The Mod&#x27;s interface fonts are implemented by calling runtime or system fonts, and no system font files such as DengXian or HYWenHei are included in the distribution; accompanying open-source fonts are used under their license texts.</div>
+      </article>
+    </main>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand-col">
+        <div class="footer-brand">
+          <span class="brand-mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="5" y="4" width="22" height="20" rx="6" stroke="currentColor" stroke-width="2.2"/><path d="M5 13h22" stroke="currentColor" stroke-width="2.2"/><circle cx="11" cy="18.5" r="1.8" fill="currentColor"/><circle cx="21" cy="18.5" r="1.8" fill="currentColor"/><path d="M10 24l-2.5 4M22 24l2.5 4M11 8.5h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+          <strong>USE User Agreement</strong>
+        </div>
+        <p class="footer-about">This page is the web reading edition of the USE User Agreement. The official text published in the Project Repository prevails. This Mod is an unofficial third-party work and is not affiliated with, endorsed by or sponsored by Mojang AB, Microsoft Corporation or the Minecraft Transit Railway project.</p>
+      </div>
+      <div class="footer-col">
+        <h4>This Agreement</h4>
+        <a href="#chapters">Agreement Text</a>
+        <a href="#attachments">Appendices</a>
+        <a href="index-en.html">Agreement Center</a>
+        <a href="use.html" hreflang="zh-CN" lang="zh-CN">简体中文版</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project Links</h4>
+        <a href="https://github.com/YouNing2233/YouNing-s-Urban-Transport-Expansion" target="_blank" rel="noopener noreferrer">Project Home</a>
+        <a href="https://github.com/YouNing2233/YouNing-s-Urban-Transport-Expansion/issues" target="_blank" rel="noopener noreferrer">Issue Tracker</a>
+      </div>
+      <div class="footer-col">
+        <h4>Document Info</h4>
+        <span>Version v1.1</span>
+        <span>Effective December 20, 2026</span>
+        <span>Main text: 7 chapters · 22 articles</span>
+        <span>Appendices: 2 items</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 USE Project Maintainers · This Agreement is an electronic text; the version published in the Project Repository prevails</span>
+      <a href="#top">Back to top</a>
+    </div>
+  </div>
+</footer>
+<button class="back-to-top" id="backToTop" type="button" aria-label="返回顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg></button>
+<script>
+(function () {
+  "use strict";
+
+  var progress = document.getElementById("scrollProgress");
+  var backToTop = document.getElementById("backToTop");
+  var header = document.getElementById("siteHeader");
+  var pctEls = Array.prototype.slice.call(document.querySelectorAll("[data-reading-pct]"));
+  var tocCard = document.getElementById("tocCard");
+  var tocToggle = document.getElementById("tocToggle");
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".toc a[href^='#']"));
+  var tocItems = tocLinks.map(function (link) {
+    return { link: link, target: document.querySelector(link.getAttribute("href")) };
+  }).filter(function (item) { return !!item.target; });
+
+  function throttle(fn) {
+    var ticking = false;
+    return function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          fn();
+          ticking = false;
+        });
+      }
+    };
+  }
+
+  function updateReadingState() {
+    var top = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = docH > 0 ? Math.min(100, Math.max(0, (top / docH) * 100)) : 0;
+
+    if (progress) progress.style.width = pct.toFixed(1) + "%";
+    pctEls.forEach(function (el) { el.textContent = Math.round(pct) + "%"; });
+    if (backToTop) backToTop.classList.toggle("is-visible", top > 520);
+    if (header) header.classList.toggle("is-scrolled", top > 8);
+
+    if (!tocItems.length) return;
+    var active = null;
+    for (var i = 0; i < tocItems.length; i++) {
+      var rect = tocItems[i].target.getBoundingClientRect();
+      if (rect.top <= 140) active = tocItems[i].link;
+      else break;
+    }
+    if (!active && top < 120) active = tocItems[0].link;
+    if (!active && top + window.innerHeight >= document.documentElement.scrollHeight - 4) {
+      active = tocItems[tocItems.length - 1].link;
+    }
+
+    tocLinks.forEach(function (link) { link.classList.remove("is-active"); });
+    var parents = document.querySelectorAll(".toc-chapter.is-parent");
+    for (var j = 0; j < parents.length; j++) parents[j].classList.remove("is-parent");
+
+    if (active) {
+      active.classList.add("is-active");
+      var chapterId = active.getAttribute("data-chapter");
+      if (chapterId) {
+        var parentLink = document.querySelector(".toc-chapter[data-target='" + chapterId + "']");
+        if (parentLink) parentLink.classList.add("is-parent");
+      }
+    }
+  }
+
+  var onScroll = throttle(updateReadingState);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+
+  if (tocToggle && tocCard) {
+    var mobileQuery = window.matchMedia("(max-width: 1024px)");
+    function closeToc() {
+      tocCard.classList.remove("is-open");
+      tocToggle.setAttribute("aria-expanded", "false");
+    }
+    function openToc() {
+      tocCard.classList.add("is-open");
+      tocToggle.setAttribute("aria-expanded", "true");
+    }
+    if (mobileQuery.matches) closeToc(); else tocCard.classList.add("is-open");
+
+    tocToggle.addEventListener("click", function () {
+      if (tocCard.classList.contains("is-open")) closeToc(); else openToc();
+    });
+
+    tocLinks.forEach(function (link) {
+      link.addEventListener("click", function () {
+        if (mobileQuery.matches) closeToc();
+      });
+    });
+
+    var onViewportChange = function () {
+      if (!mobileQuery.matches) tocCard.classList.add("is-open"); else closeToc();
+      updateReadingState();
+    };
+    if (mobileQuery.addEventListener) mobileQuery.addEventListener("change", onViewportChange);
+    else if (mobileQuery.addListener) mobileQuery.addListener(onViewportChange);
+  }
+
+  var printBtn = document.getElementById("printBtn");
+  if (printBtn) printBtn.addEventListener("click", function () { window.print(); });
+
+  if (backToTop) {
+    backToTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  updateReadingState();
+})();
+
+</script>
+</body>
+</html>

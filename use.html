@@ -377,6 +377,13 @@ td:first-child{color:#192e4f;font-weight:500}
 
 .hero-panel-row span{white-space:nowrap;flex-shrink:0}
 .hero-panel-row b{line-height:1.55;max-width:230px}
+
+/* ---------- language switch ---------- */
+.lang-switch{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 13px;border-radius:10px;border:1px solid var(--line-strong);background:#fff;color:#27446d;font-size:12.5px;font-weight:650;letter-spacing:.02em;white-space:nowrap;transition:border-color .2s,color .2s,background .2s;text-decoration:none}
+.lang-switch:hover{border-color:var(--brand);color:var(--brand);background:#f4f8ff}
+@media (max-width:760px){.lang-switch{height:36px;padding:0 10px;font-size:12px;border-radius:9px}}
+
+@media (max-width:760px){.nav-actions .btn-primary{display:none}}
 </style>
 </head>
 <body>
@@ -399,7 +406,7 @@ td:first-child{color:#192e4f;font-weight:500}
       <span class="brand-text"><strong>USE</strong><small>URBAN TRANSPORT EXPANSION</small></span>
     </a>
     <nav class="main-nav" aria-label="主导航"><a class="nav-link active" href="#top">用户协议</a><a class="nav-link" href="#chapters">协议正文</a><a class="nav-link" href="#attachments">附件</a><a class="nav-link" href="index.html">协议中心</a></nav>
-    <div class="nav-actions"><button class="btn btn-ghost" id="printBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V4h12v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 15h10v5H7z"/></svg>打印协议</button><a class="btn btn-primary" href="https://github.com/YouNing2233/YouNing-s-Urban-Transport-Expansion" target="_blank" rel="noopener noreferrer">项目仓库<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M10 6H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg></a></div>
+    <div class="nav-actions"><a class="lang-switch" href="use-en.html" hreflang="en" lang="en">EN</a><button class="btn btn-ghost" id="printBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V4h12v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 15h10v5H7z"/></svg>打印协议</button><a class="btn btn-primary" href="https://github.com/YouNing2233/YouNing-s-Urban-Transport-Expansion" target="_blank" rel="noopener noreferrer">项目仓库<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M10 6H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg></a></div>
   </div>
 </header>
 
