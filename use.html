@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="YouNing's Urban Transport Expansion (USE) 用户协议 · 网页阅读版">
+<title>YouNing's Urban Transport Expansion (USE) 用户协议 · USE</title>
+<style>
+:root{
+  --brand:#0b57d0;
+  --brand-2:#1677ff;
+  --brand-ink:#072a66;
+  --cyan:#00a6ff;
+  --ink:#0d1b33;
+  --text:#33435a;
+  --muted:#6b7c93;
+  --line:#e4ebf4;
+  --line-strong:#d7e2ef;
+  --surface:#ffffff;
+  --page:#f3f6fb;
+  --soft:#f7faff;
+  --radius:20px;
+  --header-h:72px;
+  --max:1240px;
+  --shadow:0 18px 50px rgba(10,44,102,.08);
+  --shadow-sm:0 8px 24px rgba(10,44,102,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--page);
+  font-size:16px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+a{color:var(--brand);text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid rgba(22,119,255,.38);outline-offset:2px;border-radius:8px}
+::selection{background:#cfe6ff;color:#062b6f}
+
+/* ---------- top utility bar ---------- */
+.utility-bar{background:#06152e;color:rgba(255,255,255,.72);font-size:12.5px;letter-spacing:.02em}
+.utility-inner{max-width:var(--max);margin:0 auto;padding:0 28px;height:36px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.utility-left{display:inline-flex;align-items:center;white-space:nowrap}
+.utility-dot{width:6px;height:6px;border-radius:50%;background:#39c6ff;display:inline-block;margin-right:9px;box-shadow:0 0 0 4px rgba(57,198,255,.14)}
+.utility-right{display:flex;align-items:center;gap:18px;white-space:nowrap}
+.utility-right a{color:rgba(255,255,255,.7)}
+.utility-right a:hover{color:#fff}
+.utility-right .u-sep{width:1px;height:11px;background:rgba(255,255,255,.18)}
+
+/* ---------- sticky header ---------- */
+.site-header{position:sticky;top:0;z-index:80;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(220,230,243,.9);transition:box-shadow .25s ease}
+.site-header.is-scrolled{box-shadow:0 8px 30px rgba(10,44,102,.08)}
+.nav-inner{max-width:var(--max);margin:0 auto;padding:0 28px;height:var(--header-h);display:flex;align-items:center;gap:30px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);flex-shrink:0}
+.brand-mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#073582 0%,#0b57d0 52%,#22a7ff 100%);box-shadow:0 8px 20px rgba(11,87,208,.28);flex-shrink:0}
+.brand-mark svg{width:25px;height:25px}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-text strong{font-size:19px;font-weight:750;letter-spacing:.02em;color:#0b1f3f}
+.brand-text small{font-size:10px;letter-spacing:.14em;color:var(--muted);font-weight:650;margin-top:3px;white-space:nowrap}
+.main-nav{display:flex;align-items:center;gap:28px;margin-left:14px;height:100%}
+.nav-link{position:relative;height:100%;display:flex;align-items:center;color:#34465f;font-size:14.5px;font-weight:500;white-space:nowrap}
+.nav-link:hover{color:var(--brand)}
+.nav-link.active{color:var(--brand);font-weight:650}
+.nav-link.active::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#0b57d0,#1aa7ff)}
+.nav-actions{margin-left:auto;display:flex;align-items:center;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;font-size:13.5px;font-weight:650;font-family:inherit;cursor:pointer;border:1px solid transparent;transition:all .2s ease;white-space:nowrap;line-height:1}
+.btn svg{width:15px;height:15px;flex-shrink:0}
+.btn-ghost{background:#fff;border-color:var(--line-strong);color:#253753}
+.btn-ghost:hover{border-color:#9fc2ff;color:var(--brand);background:#f7fbff}
+.btn-primary{background:linear-gradient(135deg,#0b57d0,#1178ff);color:#fff;box-shadow:0 8px 18px rgba(11,87,208,.22)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(11,87,208,.3)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 500px at 85% 10%,rgba(65,190,255,.36),transparent 60%),linear-gradient(120deg,#04143a 0%,#072b6b 42%,#0b57d0 100%);color:#fff;padding:54px 0 132px}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.75),transparent 88%);mask-image:linear-gradient(to bottom,rgba(0,0,0,.75),transparent 88%);pointer-events:none}
+.hero::after{content:"";position:absolute;width:560px;height:560px;right:-140px;top:-220px;border-radius:50%;background:radial-gradient(circle,rgba(0,166,255,.25),rgba(0,166,255,0) 68%);pointer-events:none}
+.hero-watermark{position:absolute;right:-10px;bottom:-80px;font-size:clamp(160px,24vw,340px);font-weight:800;letter-spacing:-.04em;line-height:1;color:rgba(255,255,255,.045);pointer-events:none;user-select:none;font-family:Arial,Helvetica,sans-serif}
+.hero-inner{position:relative;max-width:var(--max);margin:0 auto;padding:0 28px;z-index:2}
+.breadcrumb{display:flex;align-items:center;gap:8px;font-size:12.5px;color:rgba(255,255,255,.68);margin-bottom:38px;flex-wrap:wrap}
+.breadcrumb a{color:rgba(255,255,255,.78)}
+.breadcrumb a:hover{color:#fff}
+.breadcrumb .sep{opacity:.42}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:60px;align-items:end}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);border-radius:999px;font-size:11.5px;letter-spacing:.16em;font-weight:650;color:#cfe7ff;text-transform:uppercase}
+.eyebrow-dot{width:6px;height:6px;border-radius:50%;background:#4bd0ff;box-shadow:0 0 12px #4bd0ff}
+.hero h1{margin:20px 0 16px;font-size:clamp(34px,4.1vw,54px);line-height:1.22;font-weight:760;letter-spacing:.01em;text-wrap:balance}
+.hero h1 .h1-sub{display:block;font-size:.62em;font-weight:560;color:rgba(255,255,255,.84);margin-top:8px;letter-spacing:.03em}
+.hero-lead{max-width:720px;margin:0;color:rgba(235,245,255,.8);font-size:15.5px;line-height:1.9}
+.meta-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chip{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.9);font-size:12.8px;backdrop-filter:blur(8px);white-space:nowrap}
+.chip svg{width:14px;height:14px;opacity:.8;flex-shrink:0}
+.hero-panel{position:relative;padding:24px;border-radius:22px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);box-shadow:0 24px 60px rgba(0,10,40,.28);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.hero-panel-kicker{font-size:10.5px;letter-spacing:.16em;color:#9fd0ff;font-weight:650;margin-bottom:16px}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hero-stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 10px;text-align:center}
+.hero-stat strong{display:block;font-size:28px;font-weight:750;line-height:1.1;color:#fff}
+.hero-stat span{font-size:11.5px;color:rgba(255,255,255,.65);letter-spacing:.06em}
+.hero-panel-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);margin:18px 0}
+.hero-panel-row{display:flex;justify-content:space-between;gap:14px;font-size:12.4px;color:rgba(255,255,255,.66);padding:5px 0}
+.hero-panel-row b{font-weight:600;color:rgba(255,255,255,.92);text-align:right}
+.hero-panel-tag{margin-top:16px;display:flex;align-items:center;gap:8px;font-size:10.5px;letter-spacing:.12em;color:#a9d8ff}
+.hero-panel-tag i{width:6px;height:6px;border-radius:50%;background:#4bd0ff;display:inline-block;box-shadow:0 0 10px #4bd0ff}
+
+/* ---------- layout ---------- */
+.page-shell{max-width:var(--max);margin:-64px auto 0;padding:0 28px 84px;position:relative;z-index:5}
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}
+.sidebar{position:relative;min-width:0}
+.sidebar-sticky{position:sticky;top:96px;max-height:calc(100vh - 112px);overflow:auto;padding:2px 2px 12px;scrollbar-width:thin;scrollbar-color:#c9d8ee transparent}
+.sidebar-sticky::-webkit-scrollbar{width:6px}
+.sidebar-sticky::-webkit-scrollbar-thumb{background:#c9d8ee;border-radius:99px}
+.toc-card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);padding:10px 12px 14px;margin-bottom:16px}
+.mobile-toc-btn{display:none}
+.toc-head{display:flex;justify-content:space-between;align-items:center;padding:10px 8px 12px;font-size:12px;letter-spacing:.12em;color:var(--muted);font-weight:650}
+.toc-progress-inline{color:var(--brand);letter-spacing:0;font-variant-numeric:tabular-nums}
+.toc{display:flex;flex-direction:column;gap:2px}
+.toc-chapter{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;font-size:13.5px;font-weight:650;color:#1a2e4c;line-height:1.45;transition:all .18s}
+.toc-chapter:hover{background:#f3f8ff;color:var(--brand)}
+.toc-chapter.is-active,.toc-chapter.is-parent{color:var(--brand);background:#edf5ff}
+.toc-cnum{font-size:10.5px;font-weight:700;color:#92a6c2;font-variant-numeric:tabular-nums;width:20px;flex-shrink:0}
+.toc-chapter.is-active .toc-cnum,.toc-chapter.is-parent .toc-cnum{color:var(--brand)}
+.toc-articles{margin:1px 0 7px 19px;padding-left:11px;border-left:1px solid #e6edf7;display:flex;flex-direction:column;gap:1px}
+.toc-article{display:block;padding:6px 8px;border-radius:7px;font-size:12.4px;line-height:1.5;color:#65758c;transition:all .16s}
+.toc-article:hover{color:var(--brand);background:#f6faff}
+.toc-article.is-active{color:var(--brand);background:#edf5ff;font-weight:600}
+.toc-divider{margin:12px 8px 8px;padding-top:14px;border-top:1px dashed #dfe8f4;font-size:11px;letter-spacing:.14em;color:#8a9ab0;font-weight:650}
+.toc-att{display:block;padding:7px 10px;border-radius:8px;font-size:12.5px;color:#51647e}
+.toc-att:hover,.toc-att.is-active{color:var(--brand);background:#f3f8ff}
+.side-help{background:linear-gradient(150deg,#07255d,#0b57d0);color:#fff;border-radius:18px;padding:20px;box-shadow:0 14px 30px rgba(11,87,208,.18)}
+.side-help .sh-kicker{font-size:10.5px;letter-spacing:.14em;color:#9fd0ff;font-weight:650;margin-bottom:8px}
+.side-help h4{margin:0 0 6px;font-size:15px;font-weight:650}
+.side-help p{margin:0 0 14px;font-size:12.5px;line-height:1.75;color:rgba(255,255,255,.75)}
+.side-help a{display:inline-flex;align-items:center;gap:6px;color:#fff;font-size:12.5px;font-weight:650;background:rgba(255,255,255,.12);padding:8px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.14)}
+.side-help a:hover{background:rgba(255,255,255,.2)}
+
+/* ---------- content ---------- */
+.content{min-width:0;display:flex;flex-direction:column;gap:20px}
+.reading-notice{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid #dbe8fb;border-radius:18px;padding:18px 22px;box-shadow:var(--shadow-sm);border-left:4px solid var(--brand)}
+.notice-icon{width:36px;height:36px;border-radius:11px;background:#eaf3ff;color:var(--brand);display:grid;place-items:center;flex-shrink:0}
+.notice-icon svg{width:18px;height:18px}
+.reading-notice strong{display:block;font-size:14.5px;color:#0d2f6b;margin-bottom:2px}
+.reading-notice p{margin:0;font-size:13.5px;line-height:1.8;color:#54667f}
+.chapter-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:34px 40px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden;scroll-margin-top:96px}
+.chapter-card::before{content:"";position:absolute;left:0;top:0;width:100%;height:4px;background:linear-gradient(90deg,#0b57d0,#1e88ff 45%,#57d0ff)}
+.chapter-header{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding-bottom:20px;border-bottom:1px solid #eaf0f8;margin-bottom:4px}
+.chapter-kicker{font-size:10.5px;letter-spacing:.18em;color:#7b91ae;font-weight:700;margin-bottom:5px}
+.chapter-header h2{margin:0;font-size:25px;line-height:1.35;font-weight:750;color:#0b1f3f;letter-spacing:.01em}
+.chapter-ghost{font-size:62px;line-height:1;font-weight:800;color:#edf3fb;letter-spacing:-.04em;user-select:none}
+.article{padding:27px 0 21px;border-bottom:1px dashed #e7eef7;scroll-margin-top:100px}
+.article:last-child{border-bottom:none;padding-bottom:10px}
+.article-title{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;font-size:17.5px;line-height:1.5;font-weight:700;color:#10264a;position:relative;flex-wrap:wrap}
+.article-no{color:var(--brand);font-weight:700;flex-shrink:0}
+.article-name{font-weight:700}
+.anchor-link{margin-left:4px;font-size:13px;color:#b3c3d9;opacity:0;transition:opacity .18s;font-weight:500;align-self:center}
+.article-title:hover .anchor-link{opacity:1}
+.anchor-link:hover{color:var(--brand)}
+.clause{margin:0 0 12px;color:#36475e;font-size:15.5px;line-height:1.95;text-align:justify;letter-spacing:.005em;word-break:break-word}
+.clause:last-child{margin-bottom:0}
+.clause-key{margin:13px 0;padding:12px 16px 12px 18px;color:#0a2c63;background:linear-gradient(90deg,#f0f6ff 0%,rgba(240,246,255,0) 100%);border-left:3px solid #1c74f5;border-radius:0 10px 10px 0;font-weight:600}
+.clause-key strong{font-weight:700}
+.xref{color:#0b57d0;border-bottom:1px dashed rgba(11,87,208,.42);font-weight:inherit;white-space:nowrap}
+.xref:hover{border-bottom-style:solid;background:#eef5ff}
+.url-link{color:#0b57d0;word-break:break-all;border-bottom:1px solid rgba(11,87,208,.25)}
+.url-link:hover{border-bottom-color:var(--brand)}
+
+/* ---------- appendices ---------- */
+.appendices-head{margin:26px 4px 2px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.appendices-head .kicker{font-size:10.5px;letter-spacing:.18em;color:var(--brand);font-weight:700;margin-bottom:4px}
+.appendices-head h2{margin:0;font-size:26px;font-weight:760;color:#0b1f3f}
+.appendices-head .sub{font-size:12.5px;color:var(--muted)}
+.attachment-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 38px 30px;box-shadow:var(--shadow);scroll-margin-top:100px}
+.attachment-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:18px;border-bottom:1px solid #eaf0f8}
+.attachment-badge{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:7px;background:#eaf3ff;color:var(--brand);font-size:12px;font-weight:700;letter-spacing:.03em}
+.attachment-head h2{margin:0;font-size:20px;line-height:1.45;font-weight:720;color:#0b1f3f}
+.table-wrap{margin:18px 0 16px;border:1px solid #e1eaf5;border-radius:13px;overflow-x:auto;background:#fff}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th{background:linear-gradient(180deg,#f4f8ff,#edf4ff);color:#123d83;font-size:13px;font-weight:650;text-align:left;padding:13px 16px;border-bottom:1px solid #dbe7f6;white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid #edf2f9;font-size:13.2px;line-height:1.7;color:#3c4e66;vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even) td{background:#fafcff}
+td:first-child{color:#192e4f;font-weight:500}
+.att-note{margin-top:12px;padding:13px 16px;border-radius:11px;background:#f7faff;border:1px solid #e3edf9;color:#5c6f87;font-size:13px;line-height:1.85}
+
+/* ---------- preamble / parties ---------- */
+.preamble-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 38px 28px;box-shadow:var(--shadow);scroll-margin-top:100px}
+.preamble-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid #eaf0f8;margin-bottom:20px}
+.preamble-head .kicker{font-size:10.5px;letter-spacing:.18em;color:var(--brand);font-weight:700;margin-bottom:2px}
+.preamble-head h2{margin:0;font-size:20px;font-weight:740;color:#0b1f3f}
+.preamble-badge{font-size:11.5px;color:#4e6a91;background:#f2f7ff;border:1px solid #e1edfd;padding:5px 10px;border-radius:8px;white-space:nowrap}
+.party-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.party-block{border:1px solid #e6eef8;border-radius:14px;padding:18px 18px 14px;background:linear-gradient(180deg,#fbfdff,#f8fbff)}
+.party-label{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--brand);background:#eaf3ff;border-radius:7px;padding:4px 9px;margin-bottom:10px}
+.party-value{margin:0 0 12px;font-size:14px;line-height:1.8;color:#182f52;font-weight:600}
+.party-details{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.party-details li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;font-size:12.5px;line-height:1.7}
+.party-key{color:#8394aa}
+.party-val{color:#43566f;word-break:break-word}
+.recital{margin-top:20px;padding:16px 18px;border-radius:12px;background:#f7faff;border:1px solid #e4eefb;display:flex;gap:12px;align-items:flex-start}
+.recital-tag{flex-shrink:0;font-size:11px;font-weight:700;color:var(--brand);background:#e8f2ff;padding:3px 8px;border-radius:6px;margin-top:2px}
+.recital p{margin:0;font-size:13.5px;line-height:1.9;color:#53677f}
+
+/* ---------- footer ---------- */
+.site-footer{background:#06142b;color:rgba(255,255,255,.66);padding:56px 0 0;margin-top:20px}
+.footer-inner{max-width:var(--max);margin:0 auto;padding:0 28px}
+.footer-grid{display:grid;grid-template-columns:1.7fr 1fr 1fr 1.1fr;gap:38px;padding-bottom:40px}
+.footer-brand{display:flex;align-items:center;gap:11px;color:#fff;margin-bottom:14px}
+.footer-brand .brand-mark{width:36px;height:36px;border-radius:11px}
+.footer-brand strong{font-size:17px;font-weight:700}
+.footer-about{font-size:12.8px;line-height:1.9;color:rgba(255,255,255,.54);max-width:340px;margin:0}
+.footer-col h4{margin:0 0 14px;font-size:12px;letter-spacing:.12em;color:rgba(255,255,255,.86);font-weight:650}
+.footer-col a,.footer-col span{display:block;font-size:12.8px;color:rgba(255,255,255,.56);margin-bottom:10px;line-height:1.6}
+.footer-col a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:12px;color:rgba(255,255,255,.42)}
+.footer-bottom a{color:rgba(255,255,255,.64)}
+
+/* ---------- floating controls ---------- */
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;background:linear-gradient(90deg,#2a8cff,#56d5ff);box-shadow:0 0 12px rgba(42,140,255,.5);transition:width .08s linear}
+.back-to-top{position:fixed;right:26px;bottom:28px;width:46px;height:46px;border-radius:14px;border:1px solid #d9e6f8;background:#fff;color:var(--brand);display:grid;place-items:center;box-shadow:0 10px 28px rgba(10,44,102,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:all .22s;z-index:70;padding:0}
+.back-to-top.is-visible{opacity:1;visibility:visible;transform:none}
+.back-to-top:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+.back-to-top svg{width:19px;height:19px}
+
+/* ---------- portal (index page) ---------- */
+.portal-hero{padding:58px 0 132px}
+.portal-hero h1{max-width:900px}
+.portal-strip{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.portal-content{display:flex;flex-direction:column;gap:30px;padding-top:84px}
+.portal-section-head{margin:0 4px 18px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.portal-section-head .kicker{font-size:10.5px;letter-spacing:.18em;color:var(--brand);font-weight:700;margin-bottom:4px}
+.portal-section-head h2{margin:0;font-size:26px;font-weight:760;color:#0b1f3f}
+.portal-section-head .sub{font-size:12.5px;color:var(--muted)}
+.portal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.portal-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px 32px 28px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+.portal-card:hover{transform:translateY(-4px);box-shadow:0 24px 60px rgba(10,44,102,.13)}
+.portal-card::before{content:"";position:absolute;right:-60px;top:-60px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(22,119,255,.12),transparent 70%);pointer-events:none}
+.portal-card-top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:18px;position:relative}
+.portal-logo{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,#0a3a8c,#0b57d0 55%,#20a2ff);box-shadow:0 10px 24px rgba(11,87,208,.22)}
+.portal-logo svg{width:29px;height:29px}
+.portal-tag{font-size:10.5px;letter-spacing:.14em;color:#7a90ad;font-weight:650}
+.portal-card h2{margin:0 0 8px;font-size:21px;line-height:1.45;font-weight:740;color:#0b1f3f;position:relative}
+.portal-card h2 .portal-doc-type{display:inline-block;margin-top:2px;font-size:.86em;font-weight:640;color:#415d85;letter-spacing:.02em}
+.portal-card p.desc{margin:0 0 18px;font-size:13.8px;line-height:1.85;color:#566980;position:relative;min-height:52px}
+.portal-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;position:relative}
+.portal-meta span{font-size:12px;color:#415a7b;background:#f2f7ff;border:1px solid #e1edfd;padding:5px 10px;border-radius:8px}
+.portal-actions{display:flex;gap:10px;flex-wrap:wrap;position:relative}
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.feature-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 24px 22px;box-shadow:var(--shadow-sm)}
+.feature-icon{width:40px;height:40px;border-radius:11px;background:#edf5ff;color:var(--brand);display:grid;place-items:center;margin-bottom:14px}
+.feature-icon svg{width:20px;height:20px}
+.feature-card h3{margin:0 0 6px;font-size:15.5px;font-weight:680;color:#10264a}
+.feature-card p{margin:0;font-size:13px;line-height:1.8;color:#61748c}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .hero-grid{grid-template-columns:minmax(0,1fr) 320px;gap:36px}
+  .layout{grid-template-columns:272px minmax(0,1fr);gap:22px}
+  .chapter-card{padding:32px 32px 14px}
+}
+@media (max-width:1024px){
+  .main-nav{display:none}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-panel{display:none}
+  .layout{grid-template-columns:1fr}
+  .sidebar-sticky{position:static;max-height:none;overflow:visible;padding:0}
+  .side-help{display:none}
+  .mobile-toc-btn{display:flex;align-items:center;justify-content:space-between;width:100%;gap:10px;background:transparent;border:0;font-family:inherit;font-size:13.5px;font-weight:650;color:#13315d;padding:11px 10px;cursor:pointer;text-align:left}
+  .mobile-toc-btn .mtb-left{display:inline-flex;align-items:center;gap:9px}
+  .mobile-toc-btn svg{width:16px;height:16px;color:#8aa0bd;transition:transform .2s}
+  .mobile-toc-btn .mtb-pct{font-size:11.5px;color:var(--brand);font-weight:600;margin-left:auto;margin-right:6px;font-variant-numeric:tabular-nums}
+  .mobile-toc-btn[aria-expanded="true"] .mtb-chevron{transform:rotate(180deg)}
+  .toc-card{padding:6px 10px 10px;margin-bottom:14px}
+  .toc-card:not(.is-open) .toc-panel{display:none}
+  .toc-card.is-open .toc-panel{display:block;border-top:1px solid #edf2f9;padding-top:6px;max-height:62vh;overflow:auto}
+  .toc-head{display:none}
+  .portal-grid{grid-template-columns:1fr}
+  .feature-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1.5fr 1fr 1fr}
+  .footer-col:last-child{grid-column:span 3}
+}
+@media (max-width:760px){
+  .utility-bar{display:none}
+  .nav-inner{padding:0 18px;height:64px;gap:14px}
+  .brand-mark{width:38px;height:38px;border-radius:11px}
+  .brand-mark svg{width:22px;height:22px}
+  .brand-text strong{font-size:17px}
+  .brand-text small{display:none}
+  .nav-actions{gap:8px}
+  .btn{height:36px;padding:0 12px;font-size:12.5px;border-radius:9px}
+  .btn-ghost{display:none}
+  .hero{padding:36px 0 106px}
+  .hero-inner{padding:0 18px}
+  .breadcrumb{margin-bottom:26px}
+  .hero h1{font-size:31px;line-height:1.3;margin:16px 0 12px}
+  .hero-lead{font-size:14px;line-height:1.85}
+  .meta-chips{margin-top:22px;gap:8px}
+  .chip{height:31px;padding:0 11px;font-size:12px}
+  .page-shell{padding:0 16px 56px;margin-top:-50px}
+  .portal-content{padding-top:70px;gap:24px}
+  .chapter-card{padding:24px 20px 10px;border-radius:16px}
+  .preamble-card{padding:24px 20px;border-radius:16px}
+  .party-grid{grid-template-columns:1fr;gap:14px}
+  .chapter-header{padding-bottom:16px}
+  .chapter-header h2{font-size:21px}
+  .chapter-ghost{display:none}
+  .article{padding:22px 0 16px}
+  .article-title{font-size:16.5px;gap:7px}
+  .clause{font-size:15px;line-height:1.9}
+  .clause-key{padding:11px 13px;margin:11px 0}
+  .attachment-card{padding:24px 20px;border-radius:16px}
+  .attachment-head h2{font-size:18px}
+  .appendices-head{margin:22px 2px 2px;flex-direction:column;align-items:flex-start;gap:4px}
+  .appendices-head h2{font-size:22px}
+  .portal-card{padding:24px 22px;border-radius:18px}
+  .portal-section-head{flex-direction:column;align-items:flex-start;gap:4px}
+  .portal-section-head h2{font-size:22px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
+  .footer-col:last-child{grid-column:span 2}
+  .footer-inner{padding:0 18px}
+  .back-to-top{right:16px;bottom:18px;width:42px;height:42px;border-radius:12px}
+  .reading-notice{padding:15px 16px;gap:12px}
+}
+@media (max-width:420px){
+  .footer-grid{grid-template-columns:1fr}
+  .footer-col:last-child{grid-column:span 1}
+}
+
+/* ---------- print ---------- */
+@media print{
+  @page{margin:16mm 15mm}
+  body{background:#fff;color:#000;font-size:11pt}
+  .utility-bar,.site-header,.hero-panel,.sidebar,.back-to-top,.scroll-progress,.site-footer,.anchor-link,.hero-watermark{display:none!important}
+  .hero{background:#fff!important;color:#000;padding:0 0 10px;overflow:visible}
+  .hero::before,.hero::after{display:none}
+  .hero-inner{padding:0;max-width:none}
+  .breadcrumb,.eyebrow{display:none}
+  .hero h1,.hero h1 .h1-sub,.hero-lead{color:#000!important;margin-left:0}
+  .hero h1{font-size:22pt;line-height:1.35}
+  .hero-lead{font-size:10pt;color:#333!important}
+  .meta-chips{margin-top:10px;gap:6px}
+  .chip{background:#fff;border:1px solid #999;color:#000;height:auto;padding:3px 8px;font-size:9pt}
+  .page-shell{max-width:none;margin:0;padding:0}
+  .layout{display:block}
+  .content{gap:10px}
+  .reading-notice{box-shadow:none;border:1px solid #bbb;padding:8px 12px;break-inside:avoid}
+  .chapter-card,.attachment-card{box-shadow:none;border:none;padding:0;margin:0;border-radius:0;overflow:visible}
+  .preamble-card{box-shadow:none;border:1px solid #bbb;padding:9px 12px;border-radius:0}
+  .party-grid{gap:8px}
+  .party-block{border:1px solid #ddd;background:#fff;padding:8px 10px}
+  .party-details li{font-size:9pt}
+  .recital{margin-top:8px;padding:7px 9px;background:#f7f7f7}
+  .chapter-card::before{display:none}
+  .chapter-header{padding-bottom:8px;margin-bottom:2px}
+  .chapter-header h2{font-size:16pt}
+  .chapter-kicker,.chapter-ghost{display:none}
+  .article{padding:10px 0 6px;border-bottom:1px solid #ddd}
+  .article-title{font-size:12pt;margin-bottom:4px;break-after:avoid}
+  .clause{font-size:10.5pt;line-height:1.75;margin-bottom:5px;color:#000;text-align:justify}
+  .clause-key{background:#f4f4f4!important;border-left:2px solid #333;color:#000;padding:6px 9px;margin:6px 0}
+  .xref,.url-link{color:#000;border:0}
+  .appendices-head{margin-top:16px}
+  .appendices-head h2{font-size:16pt}
+  .attachment-head{padding-bottom:8px}
+  .attachment-head h2{font-size:13pt}
+  .table-wrap{overflow:visible;margin:8px 0;border-radius:0}
+  table{min-width:0}
+  th{background:#eee!important;color:#000;font-size:9.5pt;padding:6px 8px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  td{font-size:9pt;padding:6px 8px;color:#000}
+  .att-note{font-size:9pt;background:#fff;border:1px solid #ccc;padding:6px 9px}
+  a{color:#000;text-decoration:none}
+  .article,.attachment-card,.table-wrap tr{break-inside:avoid}
+}
+
+
+.hero-panel-row span{white-space:nowrap;flex-shrink:0}
+.hero-panel-row b{line-height:1.55;max-width:230px}
+</style>
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="utility-bar">
+    <div class="utility-inner">
+      <span class="utility-left"><span class="utility-dot"></span>USE 项目 · 法律与协议</span>
+      <div class="utility-right">
+        <a href="index.html">协议中心</a>
+        <span class="u-sep"></span>
+        <span>简体中文</span>
+      </div>
+    </div>
+  </div>
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="返回协议中心">
+      <span class="brand-mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="5" y="4" width="22" height="20" rx="6" stroke="currentColor" stroke-width="2.2"/><path d="M5 13h22" stroke="currentColor" stroke-width="2.2"/><circle cx="11" cy="18.5" r="1.8" fill="currentColor"/><circle cx="21" cy="18.5" r="1.8" fill="currentColor"/><path d="M10 24l-2.5 4M22 24l2.5 4M11 8.5h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+      <span class="brand-text"><strong>USE</strong><small>URBAN TRANSPORT EXPANSION</small></span>
+    </a>
+    <nav class="main-nav" aria-label="主导航"><a class="nav-link active" href="#top">用户协议</a><a class="nav-link" href="#chapters">协议正文</a><a class="nav-link" href="#attachments">附件</a><a class="nav-link" href="index.html">协议中心</a></nav>
+    <div class="nav-actions"><button class="btn btn-ghost" id="printBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V4h12v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 15h10v5H7z"/></svg>打印协议</button><a class="btn btn-primary" href="https://github.com/YouNing2233/YouNing-s-Urban-Transport-Expansion" target="_blank" rel="noopener noreferrer">项目仓库<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M10 6H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg></a></div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-watermark" aria-hidden="true">USE</div>
+  <div class="hero-inner">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="index.html">协议中心</a><span class="sep">/</span>
+      <span>法律与协议</span><span class="sep">/</span>
+      <span>USE 用户协议</span>
+    </nav>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span>LEGAL · 用户协议</span>
+        <h1>YouNing's Urban Transport Expansion (USE)<span class="h1-sub">用户协议</span></h1>
+        <p class="hero-lead">规范 YouNing's Urban Transport Expansion（模组标识符 use）之源代码与美术资源许可、使用限制、隐私保护、免责声明与争议解决方式的完整用户协议。</p>
+        <div class="meta-chips">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13l-7 7-9-9V4h7z"/><circle cx="8" cy="8" r="1.3" fill="currentColor" stroke="none"/></svg>版本 v1.1</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>生效日期 2026 年 12 月 20 日</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>模组标识符 use</span>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-label="协议摘要">
+        <div class="hero-panel-kicker">AGREEMENT OVERVIEW</div>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>7</strong><span>章</span></div>
+          <div class="hero-stat"><strong>22</strong><span>条</span></div>
+          <div class="hero-stat"><strong>2</strong><span>附件</span></div>
+        </div>
+        <div class="hero-panel-divider"></div>
+        <div class="hero-panel-row"><span>适用平台</span><b>Minecraft Java 版 1.20.1 · Fabric / Forge</b></div>
+        <div class="hero-panel-row"><span>开源许可</span><b>MIT · CC BY-NC-SA 4.0</b></div>
+        <div class="hero-panel-row"><span>正文结构</span><b>七章 · 22 条</b></div>
+        <div class="hero-panel-row"><span>文档语言</span><b>简体中文</b></div>
+        <div class="hero-panel-tag"><i></i>OFFICIAL AGREEMENT · v1.1</div>
+      </aside>
+    </div>
+  </div>
+</section>
+<div class="page-shell">
+  <div class="layout">
+    <aside class="sidebar" aria-label="协议目录与帮助">
+      <div class="sidebar-sticky">
+
+        <div class="toc-card is-open" id="tocCard">
+          <button class="mobile-toc-btn" id="tocToggle" type="button" aria-expanded="true" aria-controls="tocPanel">
+            <span class="mtb-left">协议目录</span>
+            <span class="mtb-pct" data-reading-pct>0%</span>
+            <svg class="mtb-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="toc-panel" id="tocPanel">
+            <div class="toc-head"><span>协议目录</span><span class="toc-progress-inline">阅读进度 <span data-reading-pct>0%</span></span></div>
+            <nav class="toc" aria-label="协议目录">
+<div class="toc-divider">正文</div>
+<a class="toc-chapter" href="#ch-1" data-target="ch-1"><span class="toc-cnum">01</span><span>第一章　总则</span></a>
+<div class="toc-articles">
+<a class="toc-article" href="#art-1" data-chapter="ch-1">第一条　定义与解释</a>
+<a class="toc-article" href="#art-2" data-chapter="ch-1">第二条　协议的接受、变更与适用</a>
+<a class="toc-article" href="#art-3" data-chapter="ch-1">第三条　用户资格</a>
+</div>
+<a class="toc-chapter" href="#ch-2" data-target="ch-2"><span class="toc-cnum">02</span><span>第二章　许可范围与限制</span></a>
+<div class="toc-articles">
+<a class="toc-article" href="#art-4" data-chapter="ch-2">第四条　许可标的与授权范围</a>
+<a class="toc-article" href="#art-5" data-chapter="ch-2">第五条　授权数量与使用主体</a>
+<a class="toc-article" href="#art-6" data-chapter="ch-2">第六条　使用限制与禁止行为</a>
+<a class="toc-article" href="#art-7" data-chapter="ch-2">第七条　知识产权归属与开源许可</a>
+<a class="toc-article" href="#art-8" data-chapter="ch-2">第八条　第三方组件与开源许可</a>
+</div>
+<a class="toc-chapter" href="#ch-3" data-target="ch-3"><span class="toc-cnum">03</span><span>第三章　交付、质量与运行环境</span></a>
+<div class="toc-articles">
+<a class="toc-article" href="#art-9" data-chapter="ch-3">第九条　交付方式与获取途径</a>
+<a class="toc-article" href="#art-10" data-chapter="ch-3">第十条　质量标准与现状交付</a>
+<a class="toc-article" href="#art-11" data-chapter="ch-3">第十一条　运行环境、依赖与兼容性</a>
+<a class="toc-article" href="#art-12" data-chapter="ch-3">第十二条　数据、存档与配置风险</a>
+<a class="toc-article" href="#art-13" data-chapter="ch-3">第十三条　联网行为与个人信息</a>
+</div>
+<a class="toc-chapter" href="#ch-4" data-target="ch-4"><span class="toc-cnum">04</span><span>第四章　费用</span></a>
+<div class="toc-articles">
+<a class="toc-article" href="#art-14" data-chapter="ch-4">第十四条　许可费用</a>
+</div>
+<a class="toc-chapter" href="#ch-5" data-target="ch-5"><span class="toc-cnum">05</span><span>第五章　商标与标识</span></a>
+<div class="toc-articles">
+<a class="toc-article" href="#art-15" data-chapter="ch-5">第十五条　第三方商标与标识的使用</a>
+</div>
+<a class="toc-chapter" href="#ch-6" data-target="ch-6"><span class="toc-cnum">06</span><span>第六章　责任与终止</span></a>
+<div class="toc-articles">
+<a class="toc-article" href="#art-16" data-chapter="ch-6">第十六条　免责声明与责任限制</a>
+<a class="toc-article" href="#art-17" data-chapter="ch-6">第十七条　违约责任</a>
+<a class="toc-article" href="#art-18" data-chapter="ch-6">第十八条　不可抗力与上游变更</a>
+<a class="toc-article" href="#art-19" data-chapter="ch-6">第十九条　协议的解除与终止</a>
+</div>
+<a class="toc-chapter" href="#ch-7" data-target="ch-7"><span class="toc-cnum">07</span><span>第七章　争议解决与其他</span></a>
+<div class="toc-articles">
+<a class="toc-article" href="#art-20" data-chapter="ch-7">第二十条　适用法律与争议解决</a>
+<a class="toc-article" href="#art-21" data-chapter="ch-7">第二十一条　通知与送达</a>
+<a class="toc-article" href="#art-22" data-chapter="ch-7">第二十二条　生效、份数与其他</a>
+</div>
+<div class="toc-divider">附件</div>
+<a class="toc-att" href="#att-1">附件一　运行环境与支持范围</a>
+<a class="toc-att" href="#att-2">附件二　第三方组件与资源清单</a>
+            </nav>
+          </div>
+        </div>
+        <div class="side-help">
+          <div class="sh-kicker">NEED HELP?</div>
+          <h4>对条款有疑问？</h4>
+          <p>可通过项目仓库的问题反馈渠道提交，或查阅仓库内的开源许可文本。</p>
+          <a href="https://github.com/YouNing2233/YouNing-s-Urban-Transport-Expansion/issues" target="_blank" rel="noopener noreferrer">提交问题反馈<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M10 6H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg></a>
+        </div>
+      </div>
+    </aside>
+    <main class="content">
+
+      
+      <div class="reading-notice">
+        <span class="notice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+        <div>
+          <strong>阅读提示</strong>
+          <p>本协议中免除或减轻甲方责任、加重乙方责任、限制乙方主要权利及涉及争议解决的条款，已以加粗方式提示。下载、安装或使用本模组前，请重点阅读加粗内容。</p>
+        </div>
+      </div>
+      <div id="chapters">
+
+      <article class="chapter-card" id="ch-1">
+        <header class="chapter-header">
+          <div>
+            <div class="chapter-kicker">CHAPTER 01</div>
+            <h2>第一章　总则</h2>
+          </div>
+          <span class="chapter-ghost" aria-hidden="true">01</span>
+        </header>
+        
+          <section class="article" id="art-1">
+            <h3 class="article-title"><span class="article-no">第一条</span><span class="article-name">定义与解释</span><a class="anchor-link" href="#art-1" aria-label="链接到第一条">#</a></h3>
+            <p class="clause">本协议中下列词语具有如下含义，除上下文另有要求外，全文含义一致：</p><p class="clause">（一）“本模组”：指 YouNing's Urban Transport Expansion（简称 USE，模组标识符为 use），包括甲方发布的用于 Minecraft Java 版 1.20.1（Fabric / Forge）的模组程序及其资源文件，包括但不限于 jar 包、源代码、文档，以及随附的美术、字体与配置文件，以及其后续版本、补丁与随附资源。</p><p class="clause">（二）“甲方”：指本模组的著作权人 __YouNing__、自制美术资源的共同著作权人厦航在拍车的无名机长（kigurumiLTY），以及经前述权利人书面授权的维护者；“贡献者”指对本模组作出实质性贡献并经甲方确认署名的人员。除经甲方书面授权外，贡献者不视为本协议的许可方。</p><p class="clause">（三）“乙方”：指下载、安装、运行、部署或以其他方式使用本模组的自然人、法人或其他组织。</p><p class="clause">（四）“源代码”：指本模组以 MIT 许可证授权的程序源代码。</p><p class="clause">（五）“美术资源”：指本模组作者自制并存放于 assets/use/ 目录下的图像类文件，包括方块与物品贴图、图标、界面素材等。</p><p class="clause">（六）“第三方组件”：指本模组所依赖或随附的、权利不属于甲方的作品与软件，包括但不限于 Minecraft、MTR（Minecraft Transit Railway）、Architectury API、Fabric Loader / Fabric API、Forge、Cloth Config 以及随附字体，详见<a class="xref" href="#att-2">附件二</a>。</p><p class="clause">（七）“第三方资源”：指来源于第三方、由本模组引用或随附的模型、贴图、图标、字体等资源，其权利归各自权利人所有。</p><p class="clause">（八）“项目仓库”：指 <a class="url-link" href="https://github.com/YouNing2233/YouNing-s-Urban-Transport-Expansion" target="_blank" rel="noopener noreferrer">https://github.com/YouNing2233/YouNing-s-Urban-Transport-Expansion</a> 。</p><p class="clause">（九）“商业使用”：指以直接或间接取得经济利益为目的使用本模组，包括但不限于向玩家收取服务器入场费、付费整合包、付费分发渠道、付费定制服务或广告推广。</p><p class="clause">（十）“整合包”：指将本模组与其他模组、资源或配置一并打包分发的游戏整合包。</p><p class="clause">（十一）“开源许可证”：指本协议<a class="xref" href="#art-7">第七条</a>所列的 MIT 许可证与 CC BY-NC-SA 4.0 许可证，以及<a class="xref" href="#att-2">附件二</a>所列第三方组件各自适用的许可证。</p>
+          </section>
+          <section class="article" id="art-2">
+            <h3 class="article-title"><span class="article-no">第二条</span><span class="article-name">协议的接受、变更与适用</span><a class="anchor-link" href="#art-2" aria-label="链接到第二条">#</a></h3>
+            <p class="clause">本协议是乙方与甲方之间关于使用本模组的民事约定，包含授权、限制、免责与争议解决条款。</p><p class="clause">乙方下载、安装、运行、部署或以其他方式使用本模组，即视为已完整阅读并同意接受本协议全部条款。本协议为甲方预先拟定、重复使用的格式条款。</p><p class="clause">本协议中免除或减轻甲方责任、加重乙方责任、限制乙方主要权利的条款，甲方已以加粗方式提示。乙方确认其已充分注意并理解该等条款的含义及法律后果。</p><p class="clause clause-key"><strong>甲方有权在项目仓库发布修订版本对本协议作出变更。变更内容自发布之日起 30 日后在项目仓库公告页生效，且不溯及既往。乙方在该生效日之后继续使用本模组的，视为接受变更后的协议；乙方不同意变更的，应当在该生效日前停止使用并卸载本模组。</strong></p><p class="clause">本协议与开源许可证的关系由<a class="xref" href="#art-7">第七条</a>约定。本模组源代码依 MIT 许可证授权，自制美术资源依 CC BY-NC-SA 4.0 许可证授权；本协议与上述许可证不一致的，就该等作品而言以相应许可证为准。</p><p class="clause">乙方不同意本协议任何条款的，应当立即停止使用并删除其持有的全部副本。</p>
+          </section>
+          <section class="article" id="art-3">
+            <h3 class="article-title"><span class="article-no">第三条</span><span class="article-name">用户资格</span><a class="anchor-link" href="#art-3" aria-label="链接到第三条">#</a></h3>
+            <p class="clause">乙方为自然人的，应当年满 18 周岁。不满 18 周岁的自然人使用本模组，应当事先取得其父母或其他监护人的同意，并由监护人代为阅读、同意本协议。</p><p class="clause">乙方为法人或非法人组织的，应当由其法定代表人、负责人或经授权的代表接受本协议。</p><p class="clause">乙方使用本模组还应当遵守其所在司法辖区关于计算机软件、网络信息与未成年人保护的强制性规定。乙方所在司法辖区禁止使用本模组的，乙方不得使用本模组。</p>
+          </section>
+      </article>
+      <article class="chapter-card" id="ch-2">
+        <header class="chapter-header">
+          <div>
+            <div class="chapter-kicker">CHAPTER 02</div>
+            <h2>第二章　许可范围与限制</h2>
+          </div>
+          <span class="chapter-ghost" aria-hidden="true">02</span>
+        </header>
+        
+          <section class="article" id="art-4">
+            <h3 class="article-title"><span class="article-no">第四条</span><span class="article-name">许可标的与授权范围</span><a class="anchor-link" href="#art-4" aria-label="链接到第四条">#</a></h3>
+            <p class="clause">在乙方遵守本协议的前提下，甲方授予乙方一项全球性、非排他、不可转让、免版税的许可，允许乙方在<a class="xref" href="#art-5">第五条</a>约定的范围内行使下列权利：</p><p class="clause">（一）在个人计算机或乙方管理的服务器上安装、运行本模组，用于个人使用、学习、研究或本协议允许的其他用途；</p><p class="clause">（二）为备份、迁移、故障恢复之目的复制本模组副本；</p><p class="clause">（三）在遵守<a class="xref" href="#art-7">第七条</a>及相应开源许可证的前提下，修改本模组的源代码与美术资源，制作衍生作品；</p><p class="clause">（四）在遵守<a class="xref" href="#art-7">第七条</a>及相应开源许可证的前提下，再分发本模组的原始版本或衍生版本。</p><p class="clause">除本协议及相应开源许可证明确授予的权利外，甲方保留本模组的全部其他权利。甲方未在本协议中授予的权利，不因乙方的使用行为而默示授予。</p><p class="clause">本条授予的许可不包括对第三方组件、第三方资源或第三方商标、标识的任何授权（<a class="xref" href="#art-6">第六条</a>、<a class="xref" href="#art-8">第八条</a>、<a class="xref" href="#art-15">第十五条</a>）。</p>
+          </section>
+          <section class="article" id="art-5">
+            <h3 class="article-title"><span class="article-no">第五条</span><span class="article-name">授权数量与使用主体</span><a class="anchor-link" href="#art-5" aria-label="链接到第五条">#</a></h3>
+            <p class="clause">本模组为免费软件，甲方不限制乙方安装、复制与再分发的份数。乙方可以在本人管理的任意数量设备或服务器上部署本模组，但每一份部署均应当遵守本协议。</p><p class="clause">乙方将本模组安装于多人服务器的，应当自行告知服务器成员本协议的存在，并自行承担服务器运营方的管理责任。乙方不得以任何方式向服务器成员或第三方声称甲方为其提供技术支持或担保。</p><p class="clause">甲方不向乙方提供任何形式的专属授权、独家授权或排他性授权。本协议不构成甲方与乙方之间的合伙、代理、雇佣或合资关系。</p><p class="clause">乙方可在整合包中收录未经修改的本模组文件，但应当保留全部版权与许可声明并注明来源。整合包作者不得以收录本模组作为收费理由，亦不得对本模组单独收费；涉及本模组自制美术资源的，还应当遵守<a class="xref" href="#art-7">第七条</a>第 3 款的非商业性使用要求。</p>
+          </section>
+          <section class="article" id="art-6">
+            <h3 class="article-title"><span class="article-no">第六条</span><span class="article-name">使用限制与禁止行为</span><a class="anchor-link" href="#art-6" aria-label="链接到第六条">#</a></h3>
+            <p class="clause">除相应开源许可证明确允许的范围外，未经甲方书面授权，乙方不得实施下列行为：</p><p class="clause">（一）出售、出租、出借本模组，或将本模组本体作为商品、付费内容进行商业分发；</p><p class="clause">（二）修改、删除或遮盖本模组中的作者署名、版权声明与许可声明；</p><p class="clause">（三）将本模组改名、重新打包，或伪装为官方版本、其他模组发布，或声称本模组为乙方原创；</p><p class="clause">（四）将本模组或其资源用于制作与本模组直接竞争的再分发产品；</p><p class="clause">（五）将本模组用于违反法律法规、侵害他人合法权益，或破坏网络与服务器安全的行为；</p><p class="clause">（六）规避、破解本模组可能包含的授权或技术保护措施；</p><p class="clause">（七）将本模组用于规避、破坏 Minecraft 官方服务、账户体系或反作弊机制；</p><p class="clause">（八）以自动化方式批量抓取、镜像项目仓库内容并声称该内容为其原创；</p><p class="clause">（九）实施其他损害甲方、第三方权利人或社会公共利益的行为。</p><p class="clause">乙方可为兼容性、服务器运行需要而修改配置或进行技术性适配，但不得因此移除署名或改变授权状态。</p><p class="clause">本条不限制乙方依<a class="xref" href="#art-7">第七条</a>及相应开源许可证行使的权利；涉及第三方组件或第三方资源的，适用其各自许可证。</p>
+          </section>
+          <section class="article" id="art-7">
+            <h3 class="article-title"><span class="article-no">第七条</span><span class="article-name">知识产权归属与开源许可</span><a class="anchor-link" href="#art-7" aria-label="链接到第七条">#</a></h3>
+            <p class="clause">本模组的著作权、署名权及其他知识产权归甲方及相应权利人所有；第三方组件的权利归其各自权利人所有，具体见<a class="xref" href="#att-2">附件二</a>。</p><p class="clause">本模组的源代码依 MIT 许可证授权，许可文本见项目仓库的 LICENSE 文件。MIT 许可证明确允许的复制、修改、合并、发布、分发与再许可行为，不受本协议<a class="xref" href="#art-4">第四条</a>、<a class="xref" href="#art-6">第六条</a>的限制，但乙方应当保留 MIT 许可证文本与版权声明。</p><p class="clause">美术资源的授权与 MIT 许可证的关系如下：</p><p class="clause">（一）本模组的源代码依 MIT 许可证授权（本条第 2 款）。</p><p class="clause">（二）本模组作者自制的美术资源（指 assets/use/ 下的图像类文件，包括方块与物品贴图、图标、界面素材等）依 CC BY-NC-SA 4.0（知识共享 署名—非商业性使用—相同方式共享 4.0 国际）授权。乙方使用该等资源应当同时遵守：署名（保留作者署名 __YouNing__、厦航在拍车的无名机长（kigurumiLTY）并注明来源及许可链接）、非商业性使用、相同方式共享（改编作品应当以相同许可证分发并注明是否修改）。许可文本见 <a class="url-link" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans</a> 。</p><p class="clause">（三）本款第（二）项所称“非商业性使用”，指不得将美术资源单独或作为其他作品的一部分进行销售、授权或商业性再分发。乙方在其管理的服务器中随本模组运行该等资源，包括向玩家收取服务器入场费的，甲方作为美术资源的权利人，同意不将其视为对美术资源的商业性再分发；但该等安排不适用于将美术资源单独提取、复制到其他作品或用于其他商业用途的情形，亦不影响第三方资源各自的许可。</p><p class="clause">（四）第三方资源（含来源于 MTR 的模型、贴图与图标，以及随附字体）不适用 MIT 与 CC BY-NC-SA，其权利与许可以各自权利人的声明为准（<a class="xref" href="#att-2">附件二</a>）。</p><p class="clause">乙方在游戏中创作的内容（存档、线路、车站、牌面与时刻表数据、截图等）归乙方所有，甲方不对其主张权利。</p><p class="clause">Minecraft、Mojang、Microsoft、Minecraft Transit Railway 等名称与标识为各自权利人的商标或注册商标。本模组为第三方非官方作品，与上述权利人无任何关联、合作或背书关系。</p>
+          </section>
+          <section class="article" id="art-8">
+            <h3 class="article-title"><span class="article-no">第八条</span><span class="article-name">第三方组件与开源许可</span><a class="anchor-link" href="#art-8" aria-label="链接到第八条">#</a></h3>
+            <p class="clause">本模组需要乙方自行安装并遵守下列第三方组件的许可：Minecraft（须为正版，并遵守 Minecraft EULA）、MTR、Architectury API、Fabric Loader / Fabric API 或 Forge、Cloth Config。第三方组件清单及许可见<a class="xref" href="#att-2">附件二</a>。</p><p class="clause">本模组不包含、不分发 Minecraft 本体及其原始资源；乙方须自行购买并安装正版 Minecraft。</p><p class="clause">本模组再分发时（如包含第三方组件或第三方资源），乙方应当遵守各第三方许可证关于署名、声明、许可证文本保留、源代码提供等义务，并保留<a class="xref" href="#att-2">附件二</a>所列的版权声明与许可证文本。</p><p class="clause">甲方不对第三方组件的功能、稳定性、许可变更或可用性承担责任；若本模组引用或随附了第三方资源，其权利与许可以该第三方声明为准。</p>
+          </section>
+      </article>
+      <article class="chapter-card" id="ch-3">
+        <header class="chapter-header">
+          <div>
+            <div class="chapter-kicker">CHAPTER 03</div>
+            <h2>第三章　交付、质量与运行环境</h2>
+          </div>
+          <span class="chapter-ghost" aria-hidden="true">03</span>
+        </header>
+        
+          <section class="article" id="art-9">
+            <h3 class="article-title"><span class="article-no">第九条</span><span class="article-name">交付方式与获取途径</span><a class="anchor-link" href="#art-9" aria-label="链接到第九条">#</a></h3>
+            <p class="clause">本模组以电子方式交付。乙方应当通过项目仓库或甲方另行指定的渠道获取本模组的官方构建产物。</p><p class="clause">甲方不通过任何付费渠道、第三方代购渠道或网盘转存渠道分发本模组。乙方自上述官方渠道之外的来源获取本模组的，甲方不对该来源的完整性、安全性或合法性承担任何责任。</p><p class="clause">乙方自行编译本模组的，编译产物与官方构建产物在功能上可能存在差异。甲方不对乙方自行编译的产物提供支持。</p>
+          </section>
+          <section class="article" id="art-10">
+            <h3 class="article-title"><span class="article-no">第十条</span><span class="article-name">质量标准与现状交付</span><a class="anchor-link" href="#art-10" aria-label="链接到第十条">#</a></h3>
+            <p class="clause clause-key"><strong>本模组按现状（AS IS）与现有（AS AVAILABLE）状态提供。在适用法律允许的最大范围内，甲方不对本模组的适销性、特定用途适用性、不侵权、不间断运行、无缺陷或与第三方软件的兼容性作出任何明示或暗示的保证。</strong></p><p class="clause">本模组支持的 Minecraft 版本与加载器范围以<a class="xref" href="#att-1">附件一</a>为准。超出该范围的运行结果，甲方不作任何保证。</p><p class="clause clause-key"><strong>甲方可以在不事先通知的情况下修改、暂停、停止更新或停止分发本模组，且不因此向乙方承担任何责任；但甲方存在故意或重大过失的除外。</strong></p><p class="clause">乙方在安装本模组前应当自行备份游戏存档、服务器数据与配置文件。甲方不提供存档修复服务。</p>
+          </section>
+          <section class="article" id="art-11">
+            <h3 class="article-title"><span class="article-no">第十一条</span><span class="article-name">运行环境、依赖与兼容性</span><a class="anchor-link" href="#art-11" aria-label="链接到第十一条">#</a></h3>
+            <p class="clause">本模组支持 Minecraft Java 版 1.20.1（Fabric / Forge），具体以<a class="xref" href="#att-1">附件一</a>为准；本模组依赖 MTR、Architectury API、Fabric API 或 Forge 等第三方软件正常运行。甲方不控制上述依赖软件的开发与发布，不对其可用性、稳定性或安全性承担任何责任。</p><p class="clause">上述第三方软件更新后，本模组可能无法正常运行、可能造成游戏崩溃或存档损坏。甲方不承担修复上述兼容性问题的义务，但可以在其认为必要时发布适配更新。</p><p class="clause">乙方自行组合本模组与其他模组、插件、资源包或整合包所产生的冲突、崩溃、数据丢失或性能下降，在适用法律允许的范围内，甲方不承担责任。</p>
+          </section>
+          <section class="article" id="art-12">
+            <h3 class="article-title"><span class="article-no">第十二条</span><span class="article-name">数据、存档与配置风险</span><a class="anchor-link" href="#art-12" aria-label="链接到第十二条">#</a></h3>
+            <p class="clause">本模组会在游戏配置目录与用户本地存档中创建、写入配置文件、缓存文件及方块实体数据，用于保存本模组运行所需的参数。乙方可以通过删除上述配置文件恢复默认设置。</p><p class="clause">本模组会将方块状态与自定义数据保存于游戏存档中。乙方升级、降级或卸载本模组，或在未安装本模组的客户端上打开已使用本模组的存档，可能导致方块消失、数据显示异常或存档无法读取。</p><p class="clause clause-key"><strong>乙方实施升级、降级、卸载、跨版本迁移或跨加载器迁移操作前，应当自行完成存档备份。因乙方未备份而产生的存档损坏、数据丢失或世界无法加载，甲方不承担任何责任。</strong></p>
+          </section>
+          <section class="article" id="art-13">
+            <h3 class="article-title"><span class="article-no">第十三条</span><span class="article-name">联网行为与个人信息</span><a class="anchor-link" href="#art-13" aria-label="链接到第十三条">#</a></h3>
+            <p class="clause">本模组当前版本不收集、不上传、不分析任何个人信息，不包含自动更新检查、遥测、统计上报、崩溃上报或广告模块，不会主动向甲方或任何第三方服务器发起网络请求（游戏内与所连接服务器之间的通信除外）。</p><p class="clause">本模组的全部网络通信仅限于乙方客户端与其所连接的 Minecraft 服务器之间的游戏内数据同步，该等通信由 Minecraft 本身及所连接的服务器处理，适用其各自的隐私政策。</p><p class="clause">本模组读取的显示屏广告配置、滚动字幕配置等资源来自乙方本地已安装的资源包与模组文件。该等资源的内容由其提供方负责，甲方不审核、不控制、不为其内容承担责任。乙方使用第三方资源包、整合包或服务器时，该等来源对乙方个人信息的处理由其各自运营方负责，甲方不承担责任。</p><p class="clause">本模组在运行过程中会将运行日志写入乙方本地日志文件，该等日志不会上传至甲方。乙方主动向甲方提交日志、截图或存档用于问题排查的，甲方仅将其用于故障诊断与改进，并在问题处理完毕后 30 日内删除，法律法规另有规定或乙方另行同意的除外；乙方提交前应自行删除其中的个人信息。通过项目仓库提交的，该平台对信息的处理适用其自身的隐私政策。</p><p class="clause">若未来版本引入联网功能（例如加载外部图片），甲方将在发布说明中明示，并提供关闭方式，并在必要时同步修订本协议。</p>
+          </section>
+      </article>
+      <article class="chapter-card" id="ch-4">
+        <header class="chapter-header">
+          <div>
+            <div class="chapter-kicker">CHAPTER 04</div>
+            <h2>第四章　费用</h2>
+          </div>
+          <span class="chapter-ghost" aria-hidden="true">04</span>
+        </header>
+        
+          <section class="article" id="art-14">
+            <h3 class="article-title"><span class="article-no">第十四条</span><span class="article-name">许可费用</span><a class="anchor-link" href="#art-14" aria-label="链接到第十四条">#</a></h3>
+            <p class="clause">本模组的许可费用为零元。甲方不向乙方收取许可费、订阅费、维护费或任何其他费用。</p><p class="clause">甲方不授权任何第三方以付费方式分发、出售或出租本模组或其衍生品。乙方发现前述情形的，可以向甲方举报，甲方将视情况采取澄清或维权措施，但不承担因此产生的任何责任。</p><p class="clause clause-key"><strong>乙方的商业使用不构成违约，但乙方不得将本模组本身作为收费标的单独出售，也不得以付费方式提供本模组的下载服务；涉及美术资源的商业使用，还应当遵守<a class="xref" href="#art-7">第七条</a>第 3 款的非商业性使用要求。乙方在商业使用中因本模组产生的纠纷、索赔或行政处罚，由乙方自行承担；在适用法律允许的范围内，甲方不承担责任。</strong></p>
+          </section>
+      </article>
+      <article class="chapter-card" id="ch-5">
+        <header class="chapter-header">
+          <div>
+            <div class="chapter-kicker">CHAPTER 05</div>
+            <h2>第五章　商标与标识</h2>
+          </div>
+          <span class="chapter-ghost" aria-hidden="true">05</span>
+        </header>
+        
+          <section class="article" id="art-15">
+            <h3 class="article-title"><span class="article-no">第十五条</span><span class="article-name">第三方商标与标识的使用</span><a class="anchor-link" href="#art-15" aria-label="链接到第十五条">#</a></h3>
+            <p class="clause clause-key"><strong>Minecraft、Mojang、Microsoft、Minecraft Transit Railway（MTR）等名称与标识为各自权利人的商标或注册商标。本模组为第三方非官方作品，与 Mojang AB、Microsoft Corporation 及 MTR 项目均无任何关联、合作或背书关系，未获其授权、赞助或认可。</strong></p><p class="clause">本模组中出现的第三方名称、标识、模型、贴图与字体（如有）的权利归其各自权利人所有，不适用本协议的授权。乙方不得单独提取、复制、修改或再分发前述内容，亦不得将其用于暗示甲方或本模组获得第三方授权、赞助或认可。</p><p class="clause">任何权利人认为本模组中的内容侵犯其著作权、商标权或其他合法权益的，可以通过项目仓库的 Issue 或甲方公布的联系方式向甲方提交通知，并附：（一）权利人的身份证明及权利证明；（二）涉嫌侵权内容的具体名称与位置；（三）通知内容真实性及愿意承担错误通知法律责任的声明。</p><p class="clause">甲方将在合理期限内核实；经核实确有侵权可能的，将移除或替换相关内容，并在更新说明中公告。恶意发出错误通知给甲方或他人造成损失的，通知人应当依法承担赔偿责任。</p><p class="clause">乙方使用本模组时应当同时遵守 Minecraft 官方最终用户许可协议及使用条款。</p>
+          </section>
+      </article>
+      <article class="chapter-card" id="ch-6">
+        <header class="chapter-header">
+          <div>
+            <div class="chapter-kicker">CHAPTER 06</div>
+            <h2>第六章　责任与终止</h2>
+          </div>
+          <span class="chapter-ghost" aria-hidden="true">06</span>
+        </header>
+        
+          <section class="article" id="art-16">
+            <h3 class="article-title"><span class="article-no">第十六条</span><span class="article-name">免责声明与责任限制</span><a class="anchor-link" href="#art-16" aria-label="链接到第十六条">#</a></h3>
+            <p class="clause clause-key"><strong>本模组按现状提供。在适用法律允许的最大范围内，甲方及其贡献者不对本模组作出任何保证，包括但不限于对适销性、特定用途适用性、权属、不侵权及无缺陷的暗示保证。</strong></p><p class="clause clause-key"><strong>乙方使用本模组所产生的一切风险由乙方自行承担。在适用法律允许的最大范围内，甲方及其贡献者不对下列损失承担责任：游戏存档损坏或数据丢失、服务器停机或收益损失、与其他软件的不兼容、第三方权利人针对乙方提出的索赔，以及任何间接的、附带的、惩罚性的或后果性的损失。</strong></p><p class="clause clause-key"><strong>在适用法律允许的最大范围内，甲方及其贡献者就本模组承担的累计赔偿责任总额，不超过乙方为取得本模组而实际支付的金额。本模组为免费软件，该金额为零元。</strong></p><p class="clause clause-key"><strong>前述免责与责任限制不适用于下列情形：（一）因甲方或其责任人员的故意或重大过失造成乙方财产损失的情形；（二）因甲方或其责任人员的行为造成乙方人身损害的情形；（三）法律另有强制性规定不得免除或限制的情形。</strong></p><p class="clause clause-key"><strong>乙方确认其已充分注意并理解本条全部内容，并同意该等条款是甲方提供本模组的前提条件。</strong></p>
+          </section>
+          <section class="article" id="art-17">
+            <h3 class="article-title"><span class="article-no">第十七条</span><span class="article-name">违约责任</span><a class="anchor-link" href="#art-17" aria-label="链接到第十七条">#</a></h3>
+            <p class="clause clause-key"><strong>乙方违反<a class="xref" href="#art-6">第六条</a>、<a class="xref" href="#art-7">第七条</a>或<a class="xref" href="#art-15">第十五条</a>的约定，实施删除署名、冒充官方、盗用第三方商标标识、超范围使用美术资源等行为的，应当立即停止侵害、消除影响，并赔偿甲方因此遭受的直接损失以及甲方为制止违约行为、维护自身权利而支出的合理费用（包括但不限于律师费、公证费、诉讼费、差旅费）。</strong></p><p class="clause clause-key"><strong>乙方违反本协议给第三方权利人造成损害的，由乙方自行承担全部责任；甲方因此被第三方索赔或起诉的，有权向乙方追偿其因此支出的赔偿款、和解款、律师费、公证费及其他合理维权开支。</strong></p><p class="clause clause-key"><strong>本模组按现状免费提供，甲方未发布更新、升级或技术支持的不构成违约；但甲方存在故意或重大过失的除外。</strong></p><p class="clause clause-key"><strong>乙方违反本协议约定的，甲方有权要求其承担停止侵害、消除影响、赔偿损失等民事责任；本协议未约定的，依照中华人民共和国有关法律规定处理。</strong></p>
+          </section>
+          <section class="article" id="art-18">
+            <h3 class="article-title"><span class="article-no">第十八条</span><span class="article-name">不可抗力与上游变更</span><a class="anchor-link" href="#art-18" aria-label="链接到第十八条">#</a></h3>
+            <p class="clause clause-key"><strong>因地震、洪水、战争、疫情、政府行为、网络攻击、电力中断等不能预见、不能避免且不能克服的客观情况，导致本协议无法履行的，遭受不可抗力的一方不承担违约责任，但应当在障碍消除后 5 日内通知对方，并在通知之日起 15 日内提供相应证明。</strong></p><p class="clause clause-key"><strong>Minecraft、MTR、Architectury API、Fabric API、Forge、Cloth Config 等上游软件发布更新、停止维护或改变接口，导致本模组无法正常运行或需要重构的，不属于不可抗力，甲方不因此承担违约责任，但应当在合理期限内通过项目仓库说明情况。</strong></p><p class="clause clause-key"><strong>因项目托管平台终止服务、仓库被封禁或删除，导致本模组无法继续分发的，甲方不承担违约责任。</strong></p>
+          </section>
+          <section class="article" id="art-19">
+            <h3 class="article-title"><span class="article-no">第十九条</span><span class="article-name">协议的解除与终止</span><a class="anchor-link" href="#art-19" aria-label="链接到第十九条">#</a></h3>
+            <p class="clause">乙方可以随时停止使用并卸载本模组，本协议自乙方停止使用并删除其控制的全部副本之日起终止，但<a class="xref" href="#art-5">第五条</a>、<a class="xref" href="#art-7">第七条</a>、<a class="xref" href="#art-8">第八条</a>、<a class="xref" href="#art-15">第十五条</a>、<a class="xref" href="#art-16">第十六条</a>、<a class="xref" href="#art-17">第十七条</a>与<a class="xref" href="#art-20">第二十条</a>的约定在协议终止后继续有效。</p><p class="clause clause-key"><strong>乙方违反本协议且在甲方通过<a class="xref" href="#art-21">第二十一条</a>约定的方式通知后 15 日内未改正的，甲方有权通知解除本协议并终止依本协议授予乙方的许可。协议解除后，乙方应当停止使用并删除其控制的全部本模组副本，但乙方依 MIT 许可证或 CC BY-NC-SA 4.0 许可证已合法取得的权利不受影响。</strong></p><p class="clause clause-key"><strong>甲方停止维护或停止分发本模组的，本协议对乙方已取得的许可不产生影响，乙方可以继续依相应开源许可证使用其已合法取得的副本。</strong></p>
+          </section>
+      </article>
+      <article class="chapter-card" id="ch-7">
+        <header class="chapter-header">
+          <div>
+            <div class="chapter-kicker">CHAPTER 07</div>
+            <h2>第七章　争议解决与其他</h2>
+          </div>
+          <span class="chapter-ghost" aria-hidden="true">07</span>
+        </header>
+        
+          <section class="article" id="art-20">
+            <h3 class="article-title"><span class="article-no">第二十条</span><span class="article-name">适用法律与争议解决</span><a class="anchor-link" href="#art-20" aria-label="链接到第二十条">#</a></h3>
+            <p class="clause">本协议的订立、效力、解释、履行及争议解决，适用中华人民共和国法律（不含其冲突法规则）。</p><p class="clause clause-key"><strong>因本协议引起的或与本协议有关的任何争议，双方应当首先友好协商解决；协商不成的，任何一方均有权向被告住所地有管辖权的人民法院提起诉讼。</strong></p><p class="clause">本协议中关于争议解决方式的约定，不影响乙方依据其所在司法辖区的强制性法律规定享有的诉讼权利。</p>
+          </section>
+          <section class="article" id="art-21">
+            <h3 class="article-title"><span class="article-no">第二十一条</span><span class="article-name">通知与送达</span><a class="anchor-link" href="#art-21" aria-label="链接到第二十一条">#</a></h3>
+            <p class="clause clause-key"><strong>甲方通过项目仓库公告栏、发布页或版本更新说明向乙方发出通知的，自发布之日起视为送达，无需另行向乙方寄送纸质文件。</strong></p><p class="clause clause-key"><strong>乙方向甲方发出通知的，应当通过项目仓库的问题反馈渠道提交；甲方收到该反馈之日视为送达。乙方在反馈中提供的联系方式仅用于本次沟通，不构成对送达地址的确认。</strong></p>
+          </section>
+          <section class="article" id="art-22">
+            <h3 class="article-title"><span class="article-no">第二十二条</span><span class="article-name">生效、份数与其他</span><a class="anchor-link" href="#art-22" aria-label="链接到第二十二条">#</a></h3>
+            <p class="clause">本协议自乙方下载、安装、运行或使用本模组之日起生效，至乙方停止使用本模组并删除其控制的全部副本之日终止，但<a class="xref" href="#art-19">第十九条</a>约定的继续有效条款除外。</p><p class="clause">本协议以电子文本形式订立，甲方在项目仓库公布的版本为正式文本。乙方自行打印或转存的副本与项目仓库公布的版本不一致的，以项目仓库公布的版本为准。</p><p class="clause">本协议任一条款被人民法院或仲裁机构认定为无效或不可执行的，不影响其余条款的效力；该条款应在必要范围内予以修改，以实现该条款的原本目的。</p><p class="clause">本协议（含附件）构成双方就本模组使用事宜达成的完整约定，取代此前双方就同一事项作出的口头或书面说明；但开源许可证对源代码、美术资源及第三方组件的授权不受影响。</p><p class="clause">本协议未尽事宜，依照中华人民共和国有关法律规定处理；甲方通过项目仓库发布的补充说明与本协议不一致的，以本协议为准。</p><p class="clause">本协议以中文文本订立和解释；如提供其他语言译本，仅供参考，不一致时以中文文本为准。</p><p class="clause">本协议各条款的标题仅为便于阅读，不影响条款的解释。</p>
+          </section>
+      </article>
+      </div>
+      <div class="appendices-head" id="attachments">
+        <div>
+          <div class="kicker">APPENDICES</div>
+          <h2>附件</h2>
+        </div>
+        <span class="sub">共 2 项 · 与正文具有同等效力</span>
+      </div>
+
+      <article class="attachment-card" id="att-1">
+        <div class="attachment-head">
+          <span class="attachment-badge">附件一</span>
+          <h2>运行环境与支持范围</h2>
+        </div>
+        <p class="clause">本模组支持的 Minecraft 版本与加载器组合如下。超出该表的运行结果，甲方不作任何保证。</p>
+        <div class="table-wrap"><table><thead><tr><th>Minecraft 版本</th><th>Fabric</th><th>Forge</th><th>构建产物说明</th></tr></thead><tbody><tr><td>1.20.1</td><td>支持</td><td>支持</td><td>官方构建</td></tr></tbody></table></div>
+        <div class="att-note">本模组运行于 Minecraft Java 版 1.20.1。运行本模组所需的最低 Java 版本以 Minecraft 1.20.1 官方要求为准；依赖组件的版本范围以本模组随附的模组元数据文件为准。</div>
+      </article>
+      <article class="attachment-card" id="att-2">
+        <div class="attachment-head">
+          <span class="attachment-badge">附件二</span>
+          <h2>第三方组件与资源清单</h2>
+        </div>
+        <p class="clause">本模组包含、依赖或引用了下列第三方组件与资源。乙方再分发本模组时，应当保留各组件的版权声明与许可证文本，并遵守各许可证的相应义务。</p>
+        <div class="table-wrap"><table><thead><tr><th>组件 / 资源</th><th>权利人</th><th>许可</th><th>用途与说明</th></tr></thead><tbody><tr><td>本模组源代码</td><td>甲方（__YouNing__）</td><td>MIT（见项目仓库 LICENSE）</td><td>模组程序</td></tr><tr><td>本模组自制美术资源（assets/use/ 下的图像类文件）</td><td>__YouNing__、厦航在拍车的无名机长（kigurumiLTY）</td><td>CC BY-NC-SA 4.0（第七条第 3 款）</td><td>贴图、图标、界面素材</td></tr><tr><td>Minecraft</td><td>Mojang AB / Microsoft</td><td>Minecraft EULA</td><td>运行平台，非本模组分发内容</td></tr><tr><td>MTR（Minecraft Transit Railway）</td><td>Jonathan Ho、Yomi_307 等 MTR 项目贡献者</td><td>以其官方声明为准（MTR 3.6.2.2 的 fabric.mod.json 标注为 All Rights Reserved）</td><td>依赖模组；本模组引用的模型、贴图与图标权利归其权利人</td></tr><tr><td>Architectury API</td><td>Architectury 项目贡献者</td><td>以其官方声明为准</td><td>跨平台构建与运行时依赖</td></tr><tr><td>Fabric Loader / Fabric API</td><td>Fabric 项目贡献者</td><td>以其官方声明为准</td><td>加载器 / 运行依赖</td></tr><tr><td>Forge</td><td>MinecraftForge 项目贡献者</td><td>以其官方声明为准</td><td>加载器</td></tr><tr><td>Cloth Config</td><td>shedaniel 等</td><td>以其官方声明为准</td><td>可选依赖（配置界面）</td></tr><tr><td>钟齐志莽行书（Zhi Mang Xing）</td><td>钟齐</td><td>SIL Open Font License 1.1（见 assets/use/font/ofl-zhimangxing.txt）</td><td>随附字体</td></tr><tr><td>等线（DengXian）</td><td>微软</td><td>专有字体，甲方未取得再分发授权</td><td>随附字体（如存在于分发构建中，不在本协议授权范围内）</td></tr><tr><td>汉仪文黑-85W（HYWenHei）</td><td>汉仪</td><td>商业字体，需单独授权；甲方未取得再分发授权</td><td>随附字体（如存在于分发构建中，不在本协议授权范围内）</td></tr></tbody></table></div>
+        <div class="att-note">说明一：上表所列第三方组件与资源的权利归其各自权利人所有。本协议不对其授予任何超出其各自许可证的许可。标注为“专有”“商业”或“未取得再分发授权”的字体不在本协议授权范围内，乙方不得单独提取、复制或再分发；甲方将在后续版本中以可自由分发的字体予以替换。</div><div class="att-note">说明二：本模组当前构建中包含与 MTR 完全一致的模型、方块状态与贴图文件。该等文件的权利归 MTR 权利人所有，不适用 MIT 与 CC BY-NC-SA；甲方正推动改为运行时引用 mtr: 命名空间或取得授权。乙方不得单独提取、复制或再分发该等文件。</div>
+      </article>
+    </main>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand-col">
+        <div class="footer-brand">
+          <span class="brand-mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="5" y="4" width="22" height="20" rx="6" stroke="currentColor" stroke-width="2.2"/><path d="M5 13h22" stroke="currentColor" stroke-width="2.2"/><circle cx="11" cy="18.5" r="1.8" fill="currentColor"/><circle cx="21" cy="18.5" r="1.8" fill="currentColor"/><path d="M10 24l-2.5 4M22 24l2.5 4M11 8.5h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+          <strong>USE 用户协议</strong>
+        </div>
+        <p class="footer-about">本页面为 USE 用户协议的网页阅读版，内容以项目仓库公布的正式文本为准。本模组为第三方非官方作品，与 Mojang AB、Microsoft Corporation 及 Minecraft Transit Railway 项目无任何关联、合作或背书关系。</p>
+      </div>
+      
+      <div class="footer-col">
+        <h4>本协议</h4>
+        <a href="#chapters">协议正文</a>
+        <a href="#attachments">附件</a>
+        <a href="index.html">协议中心</a>
+      </div>
+      <div class="footer-col">
+        <h4>项目链接</h4>
+        <a href="https://github.com/YouNing2233/YouNing-s-Urban-Transport-Expansion" target="_blank" rel="noopener noreferrer">项目主页</a>
+        <a href="https://github.com/YouNing2233/YouNing-s-Urban-Transport-Expansion/issues" target="_blank" rel="noopener noreferrer">问题反馈</a>
+      </div>
+      <div class="footer-col">
+        <h4>文档信息</h4>
+        <span>版本 v1.1</span>
+        <span>生效日期 2026 年 12 月 20 日</span>
+        <span>正文 七章 · 22 条</span>
+        <span>附件 2 项</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 USE 项目维护者 · 本协议为电子文本，以项目仓库公布的版本为准</span>
+      <a href="#top">返回顶部</a>
+    </div>
+  </div>
+</footer>
+<button class="back-to-top" id="backToTop" type="button" aria-label="返回顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg></button>
+<script>
+(function () {
+  "use strict";
+
+  var progress = document.getElementById("scrollProgress");
+  var backToTop = document.getElementById("backToTop");
+  var header = document.getElementById("siteHeader");
+  var pctEls = Array.prototype.slice.call(document.querySelectorAll("[data-reading-pct]"));
+  var tocCard = document.getElementById("tocCard");
+  var tocToggle = document.getElementById("tocToggle");
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".toc a[href^='#']"));
+  var tocItems = tocLinks.map(function (link) {
+    return { link: link, target: document.querySelector(link.getAttribute("href")) };
+  }).filter(function (item) { return !!item.target; });
+
+  function throttle(fn) {
+    var ticking = false;
+    return function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          fn();
+          ticking = false;
+        });
+      }
+    };
+  }
+
+  function updateReadingState() {
+    var top = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = docH > 0 ? Math.min(100, Math.max(0, (top / docH) * 100)) : 0;
+
+    if (progress) progress.style.width = pct.toFixed(1) + "%";
+    pctEls.forEach(function (el) { el.textContent = Math.round(pct) + "%"; });
+    if (backToTop) backToTop.classList.toggle("is-visible", top > 520);
+    if (header) header.classList.toggle("is-scrolled", top > 8);
+
+    if (!tocItems.length) return;
+    var active = null;
+    for (var i = 0; i < tocItems.length; i++) {
+      var rect = tocItems[i].target.getBoundingClientRect();
+      if (rect.top <= 140) active = tocItems[i].link;
+      else break;
+    }
+    if (!active && top < 120) active = tocItems[0].link;
+    if (!active && top + window.innerHeight >= document.documentElement.scrollHeight - 4) {
+      active = tocItems[tocItems.length - 1].link;
+    }
+
+    tocLinks.forEach(function (link) { link.classList.remove("is-active"); });
+    var parents = document.querySelectorAll(".toc-chapter.is-parent");
+    for (var j = 0; j < parents.length; j++) parents[j].classList.remove("is-parent");
+
+    if (active) {
+      active.classList.add("is-active");
+      var chapterId = active.getAttribute("data-chapter");
+      if (chapterId) {
+        var parentLink = document.querySelector(".toc-chapter[data-target='" + chapterId + "']");
+        if (parentLink) parentLink.classList.add("is-parent");
+      }
+    }
+  }
+
+  var onScroll = throttle(updateReadingState);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+
+  if (tocToggle && tocCard) {
+    var mobileQuery = window.matchMedia("(max-width: 1024px)");
+    function closeToc() {
+      tocCard.classList.remove("is-open");
+      tocToggle.setAttribute("aria-expanded", "false");
+    }
+    function openToc() {
+      tocCard.classList.add("is-open");
+      tocToggle.setAttribute("aria-expanded", "true");
+    }
+    if (mobileQuery.matches) closeToc(); else tocCard.classList.add("is-open");
+
+    tocToggle.addEventListener("click", function () {
+      if (tocCard.classList.contains("is-open")) closeToc(); else openToc();
+    });
+
+    tocLinks.forEach(function (link) {
+      link.addEventListener("click", function () {
+        if (mobileQuery.matches) closeToc();
+      });
+    });
+
+    var onViewportChange = function () {
+      if (!mobileQuery.matches) tocCard.classList.add("is-open"); else closeToc();
+      updateReadingState();
+    };
+    if (mobileQuery.addEventListener) mobileQuery.addEventListener("change", onViewportChange);
+    else if (mobileQuery.addListener) mobileQuery.addListener(onViewportChange);
+  }
+
+  var printBtn = document.getElementById("printBtn");
+  if (printBtn) printBtn.addEventListener("click", function () { window.print(); });
+
+  if (backToTop) {
+    backToTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  updateReadingState();
+})();
+
+</script>
+</body>
+</html>
