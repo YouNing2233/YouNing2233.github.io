@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tianjin Metro - MTR3 Adapted Edition 用户协议</title>
+<style>*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#ffffff;color:#0d0d0d;font-family:"Söhne","Inter","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:#b6b6c2}
+a:hover{text-decoration-color:#0d0d0d}
+a:focus-visible{outline:2px solid #0d0d0d;outline-offset:3px;border-radius:4px}
+::selection{background:#e8e8ec}
+
+/* ---------- sticky header ---------- */
+.site-header{position:sticky;top:0;z-index:50;height:64px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid #efefef}
+.header-inner{max-width:800px;height:64px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:inline-flex;align-items:center;gap:9px;color:#0d0d0d;text-decoration:none;font-size:15px;font-weight:600;letter-spacing:-0.01em}
+.brand:hover{text-decoration:none}
+.brand-mark{display:inline-flex;width:22px;height:22px;flex:0 0 22px}
+.brand-mark svg{display:block;width:100%;height:100%}
+.back-link{font-size:14px;line-height:1.4;color:#0d0d0d;text-decoration:none;white-space:nowrap}
+.back-link:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+
+/* ---------- page ---------- */
+main{max-width:800px;margin:0 auto;padding:56px 24px 72px}
+.doc-header{margin:0 0 8px}
+.eyebrow{margin:0;font-size:13px;line-height:1.5;color:#6e6e80}
+h1{margin:14px 0 16px;font-size:clamp(32px,4.4vw,44px);line-height:1.15;letter-spacing:-0.02em;font-weight:600;color:#0d0d0d;overflow-wrap:anywhere}
+.doc-meta{margin:0;font-size:15px;line-height:1.65;color:#6e6e80;overflow-wrap:anywhere}
+
+/* ---------- table of contents ---------- */
+.toc{margin:36px 0 8px;padding:18px 20px 16px;background:#f7f7f8;border-radius:12px}
+.toc-title{margin:0 0 10px;font-size:12.5px;line-height:1.5;font-weight:600;letter-spacing:.04em;color:#6e6e80}
+.toc-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 24px}
+.toc-list a,.toc-sub a{display:inline-block;padding:3px 0;font-size:14px;line-height:1.55;color:#0d0d0d;text-decoration:none}
+.toc-list a:hover,.toc-sub a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.toc-sub{margin-top:10px;padding-top:10px;border-top:1px solid #e5e5e5;display:flex;flex-wrap:wrap;gap:2px 22px}
+
+/* ---------- notice callout ---------- */
+.callout{margin:28px 0 0;padding:14px 16px;background:#f7f7f8;border-left:2px solid #c6c6d0;border-radius:8px}
+.callout-title{display:block;margin:0 0 4px;font-size:14px;line-height:1.5;font-weight:600;color:#0d0d0d}
+.callout p{margin:0;font-size:14.5px;line-height:1.65;color:#4c4c59}
+
+/* ---------- chapters & articles ---------- */
+.chapter,.article,.appendix{scroll-margin-top:88px}
+.chapter{margin-top:40px}
+.chapter > h2{margin:0;font-size:20px;line-height:1.4;font-weight:600;letter-spacing:-0.01em;color:#0d0d0d}
+.article{margin-top:20px}
+.article h3{margin:0 0 8px;font-size:16px;line-height:1.5;font-weight:600;color:#0d0d0d;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+.art-no{color:#6e6e80}
+.anchor{font-size:13px;font-weight:400;color:#9a9aa8;text-decoration:none;opacity:0;transition:opacity .15s}
+.article h3:hover .anchor,.anchor:focus-visible{opacity:1}
+
+.clause{margin:0 0 14px;font-size:16px;line-height:1.7;color:#0d0d0d;overflow-wrap:break-word}
+.clause:last-child{margin-bottom:0}
+.clause.key{margin:14px 0;padding:13px 16px;background:#f7f7f8;border-left:2px solid #c6c6d0;border-radius:8px}
+.clause.key + .clause.key{margin-top:10px}
+.clause.key strong{font-weight:600}
+
+/* ---------- appendices ---------- */
+.appendices{margin-top:68px;padding-top:2px;border-top:1px solid #e5e5e5}
+.appendices-title{margin:28px 0 4px;font-size:20px;line-height:1.4;font-weight:600;letter-spacing:-0.01em}
+.appendices-sub{margin:0;font-size:13px;line-height:1.6;color:#6e6e80}
+.appendix{margin-top:38px}
+.appendix-badge{margin:0 0 2px;font-size:12.5px;line-height:1.5;font-weight:600;letter-spacing:.03em;color:#6e6e80}
+.appendix h2{margin:0 0 10px;font-size:20px;line-height:1.4;font-weight:600;letter-spacing:-0.01em;color:#0d0d0d}
+.appendix h2 + .clause{margin-bottom:0}
+
+.table-wrap{margin:14px 0 0;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #e5e5e5;border-radius:8px;background:#ffffff}
+.table-wrap table{width:100%;min-width:560px;border-collapse:collapse;font-size:13.5px;line-height:1.55;color:#0d0d0d}
+.table-wrap th,.table-wrap td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #efefef}
+.table-wrap th + th,.table-wrap td + td{border-left:1px solid #efefef}
+.table-wrap th{background:#f7f7f8;font-weight:600;white-space:nowrap}
+.table-wrap tbody tr:last-child td{border-bottom:0}
+.att-note{margin:10px 0 0;font-size:13px;line-height:1.65;color:#6e6e80}
+
+/* ---------- footer ---------- */
+.site-footer{margin-top:72px;border-top:1px solid #efefef}
+.footer-inner{max-width:1120px;margin:0 auto;padding:24px 24px 40px;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px 24px;font-size:13px;line-height:1.6;color:#6e6e80}
+.footer-inner p{margin:0}
+.footer-meta{display:flex;flex-wrap:wrap;gap:4px 10px}
+.footer-inner a{color:#6e6e80;text-decoration:underline;text-decoration-color:#c9c9d3;text-underline-offset:2px}
+.footer-inner a:hover{color:#0d0d0d;text-decoration-color:#0d0d0d}
+
+/* ---------- responsive ---------- */
+@media (max-width:760px){
+  .header-inner{padding:0 20px}
+  main{padding:36px 20px 56px}
+  h1{font-size:30px;line-height:1.18}
+  .doc-meta{font-size:14px}
+  .toc{margin-top:28px;padding:16px}
+  .toc-list{grid-template-columns:1fr;gap:0}
+  .toc-sub{gap:0 20px}
+  .chapter{margin-top:32px}
+  .chapter > h2,.appendices-title,.appendix h2{font-size:18px}
+  .article{margin-top:20px}
+  .clause.key,.callout{padding:12px 14px}
+  .callout p{font-size:14px}
+  .appendices{margin-top:52px}
+  .table-wrap table{min-width:600px}
+  .footer-inner{padding:20px 20px 32px;flex-direction:column}
+}
+
+@media print{
+  .site-header{position:static}
+  main{padding-top:24px}
+  .toc{display:none}
+  a{text-decoration:none}
+  .clause.key,.callout,.appendix,.article{break-inside:avoid}
+}</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="TJM3">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 22 22" fill="none"><rect width="22" height="22" rx="5" fill="#0d0d0d"/><path d="M6 8h10M6 11h10M6 14h6" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+      <span class="brand-name">TJM3</span>
+    </a>
+    <a class="back-link" href="index.html">返回首页</a>
+  </div>
+</header>
+
+<main>
+  <header class="doc-header">
+    <p class="eyebrow">用户协议 / 最后更新：2026 年 12 月 20 日</p>
+    <h1>Tianjin Metro - MTR3 Adapted Edition 用户协议</h1>
+    <p class="doc-meta">生效日期：2026 年 12 月 20 日 · 版本 v1.1 · 适用范围：天津地铁模组 MTR3 适配版（模组标识符 tjmetro）· Minecraft Java 版 1.16.5 – 1.21.1，具体支持范围见附件一</p>
+  </header>
+
+  <nav class="toc" aria-label="目录">
+    <p class="toc-title">目录</p>
+    <ul class="toc-list"><li><a href="#ch-1">第一章　总则</a></li><li><a href="#ch-2">第二章　许可范围与限制</a></li><li><a href="#ch-3">第三章　交付、质量与运行环境</a></li><li><a href="#ch-4">第四章　费用</a></li><li><a href="#ch-5">第五章　商业使用与标识</a></li><li><a href="#ch-6">第六章　责任与终止</a></li><li><a href="#ch-7">第七章　争议解决与其他</a></li></ul>
+    <div class="toc-sub"><a href="#att-1">附件一　运行环境与支持范围</a><a href="#att-2">附件二　权利人、贡献者与致谢</a><a href="#att-3">附件三　许可分类与第三方组件</a></div>
+  </nav>
+
+  <aside class="callout" aria-label="阅读提示">
+    <p class="callout-title">阅读提示</p>
+    <p>本模组为复合许可项目：A 类文件适用 MIT，B、C 类文件及整体发行包适用 GPL-3.0-or-later 并保留 MIT 声明。本协议不限制开源许可证授予的权利；免除或减轻甲方责任、加重乙方责任及涉及争议解决的条款，已以加粗方式提示。</p>
+  </aside>
+
+  <section class="chapter" id="ch-1">
+<h2>第一章　总则</h2>
+<section class="article" id="art-1">
+  <h3><span class="art-no">第一条</span><span>定义与解释</span><a class="anchor" href="#art-1" aria-label="第一条">#</a></h3>
+  <p class="clause">本协议中下列词语具有如下含义，除上下文另有要求外，全文含义一致：</p>
+  <p class="clause">（一）“本模组”：指 Tianjin Metro - MTR3 Adapted Edition（中文名：天津地铁模组 · MTR3 适配版，模组标识符：tjmetro），即由甲方基于上游模组移植、重构并发布的 Minecraft Transit Railway 附属模组，包括其源代码、资源文件、构建产物及随附文档。</p>
+  <p class="clause">（二）“上游模组”：指子悦解说（ZiYueCommentary）发布的 Tianjin Metro 模组。</p>
+  <p class="clause">（三）“上游仓库”：指 https://github.com/ZiYueCommentary/Tianjin-Metro 及其各版本分支。</p>
+  <p class="clause">（四）“项目仓库”：指 https://github.com/YouNing2233/Tianjin-Metro-MTR3-Adapted-Edition 。</p>
+  <p class="clause">（五）“甲方”：指本移植版新增与修改部分的著作权人及许可方攸宁（__YouNing__）。上游模组的著作权人及贡献者不因本协议成为甲方；甲方就本移植版已取得上游模组作者的移植与发布授权，该授权不改变上游模组原有部分的权利归属与许可适用；“贡献者”指对本模组作出实质性贡献并经甲方确认署名的人员。贡献者在其贡献范围内保留相应权利，但除经甲方书面授权外，不视为本协议的许可方。</p>
+  <p class="clause">（六）“乙方”：指下载、安装、运行、修改或再分发本模组的任何自然人、法人或非法人组织。</p>
+  <p class="clause">（七）“开源许可证”：指本模组各组成部分分别适用的 MIT 许可证与 GNU General Public License version 3.0 or later（GNU 通用公共许可证第 3 版或其后版本，简称 GPL-3.0-or-later），以及本模组依赖的第三方组件各自适用的许可证。</p>
+  <p class="clause">（八）“A 类文件”“B 类文件”“C 类文件”：分别指<a class="xref" href="#att-3">附件三</a>所列的、与上游模组逐字节一致的上游文件，经本移植版修改的上游文件，以及本移植版新增的文件。</p>
+  <p class="clause">（九）“商业使用”：指以直接或间接取得经济利益为目的使用本模组，包括但不限于销售副本、付费分发、付费服务器、付费整合包、付费定制服务或广告推广。</p>
+  <p class="clause">（十）“依赖组件”：指本模组运行所需的第三方软件，包括 Minecraft、Minecraft Transit Railway（简称 MTR）及其兼容分支、Architectury API、Fabric API、Fabric Loader、Cloth Config、Mod Menu、Forge、NeoForge 等。</p>
+</section>
+<section class="article" id="art-2">
+  <h3><span class="art-no">第二条</span><span>协议的接受、变更与适用</span><a class="anchor" href="#art-2" aria-label="第二条">#</a></h3>
+  <p class="clause">本协议是甲方与乙方之间就本模组的非开源许可事项（包括名称与标识使用、免责声明、争议解决等）作出的民事约定。</p>
+  <p class="clause">本协议不构成对 MIT 或 GPL-3.0-or-later 许可证所授予权利的额外许可条件，亦不限制、不减损乙方依相应开源许可证享有的权利。乙方行使开源许可证项下的复制、修改、再分发与商业使用等权利时，无需另行取得甲方同意，但仍应当遵守本协议关于名称、标识与不实陈述的约定。</p>
+  <p class="clause">本协议与开源许可证不一致的，就开源许可证覆盖的组成部分而言，以相应开源许可证为准。</p>
+  <p class="clause key"><strong>甲方有权在项目仓库发布修订版本对本协议作出变更。变更内容自发布之日起 30 日后在项目仓库公告页生效，且不溯及既往；变更不得减损乙方依相应开源许可证已经取得的权利。乙方在该生效日之后继续使用本模组的，视为接受变更后的协议；乙方不同意变更的，应当在该生效日前停止使用并卸载本模组。</strong></p>
+  <p class="clause">乙方不同意本协议任何条款的，可以停止使用并删除其持有的全部副本；该等停止使用不影响其依开源许可证已经取得的权利。</p>
+</section>
+<section class="article" id="art-3">
+  <h3><span class="art-no">第三条</span><span>用户资格</span><a class="anchor" href="#art-3" aria-label="第三条">#</a></h3>
+  <p class="clause">乙方为自然人的，应当年满 18 周岁。不满 18 周岁的自然人使用本模组，应当事先取得其父母或其他监护人的同意，并由监护人代为阅读、同意本协议。</p>
+  <p class="clause">乙方为法人或非法人组织的，应当由其法定代表人、负责人或经授权的代表接受本协议。</p>
+  <p class="clause">乙方使用本模组还应当遵守其所在司法辖区关于计算机软件、网络信息与未成年人保护的强制性规定。乙方所在司法辖区禁止使用本模组的，乙方不得使用本模组。</p>
+</section>
+</section>
+<section class="chapter" id="ch-2">
+<h2>第二章　许可范围与限制</h2>
+<section class="article" id="art-4">
+  <h3><span class="art-no">第四条</span><span>复合许可与授权范围</span><a class="anchor" href="#art-4" aria-label="第四条">#</a></h3>
+  <p class="clause">本模组为复合许可（mixed-licence）作品，并非二选一的“双许可”作品。本模组不同组成部分分别适用不同许可证，具体分类以<a class="xref" href="#att-3">附件三</a>及项目仓库中的 LICENSING.md 与 licensing/file-map.txt 为准：</p>
+  <p class="clause">（一）A 类文件（直接取自上游且未修改的文件）依 MIT 许可证授权；</p>
+  <p class="clause">（二）B 类文件（经本移植版修改的上游文件）作为整体依 GPL-3.0-or-later 授权，其中来源于上游的部分仍保留 MIT 许可证及版权声明；</p>
+  <p class="clause">（三）C 类文件（本移植版新增的文件）依 GPL-3.0-or-later 授权；</p>
+  <p class="clause">（四）整个发行包（组合成果）按 GPL-3.0-or-later 分发，并保留上游部分的 MIT 版权声明与许可文本。</p>
+  <p class="clause">在遵守相应开源许可证的前提下，甲方授予乙方一项全球性、非排他、不可转让、免版税的许可，允许乙方：</p>
+  <p class="clause">（一）下载、安装并运行本模组，用于个人学习、游戏或服务器装饰用途；</p>
+  <p class="clause">（二）复制本模组，用于备份或在本人管理的设备与服务器上部署；</p>
+  <p class="clause">（三）修改本模组的源代码与资源文件，制作衍生作品；</p>
+  <p class="clause">（四）再分发本模组的原始版本或衍生版本。</p>
+  <p class="clause">上述许可的范围、条件与限制以相应开源许可证文本为准；本协议未另行扩大或限缩开源许可证授予的权利。</p>
+  <p class="clause">第三方组件、第三方商标与标识不在本条授权范围内，分别适用<a class="xref" href="#art-10">第十条</a>、<a class="xref" href="#art-15">第十五条</a>及<a class="xref" href="#att-3">附件三</a>。</p>
+</section>
+<section class="article" id="art-5">
+  <h3><span class="art-no">第五条</span><span>复合许可文件分类与许可文本</span><a class="anchor" href="#art-5" aria-label="第五条">#</a></h3>
+  <p class="clause">本模组随附 LICENSE、LICENSE-MIT、LICENSE-GPL-3.0-or-later 及 LICENSING.md 等许可文件；文件分类以项目仓库的许可清单为准。若个别文件的类别归属存在疑义，按 B 类文件处理，并保留上游 MIT 声明。</p>
+  <p class="clause">A 类文件依 MIT 许可证授权。乙方复制、修改或再分发 A 类文件时，应当保留其版权声明与许可文本。上游 MIT 许可证授予的权利不因本项目标注 GPL 许可证而被撤销或限制，乙方仍可自上游仓库获取 A 类文件并按 MIT 许可证使用。</p>
+  <p class="clause">B 类文件、C 类文件及整个发行包依 GPL-3.0-or-later 授权。乙方再分发时应当：</p>
+  <p class="clause">（一）随附 GPL-3.0-or-later 许可证全文及 MIT 许可证文本；</p>
+  <p class="clause">（二）保留原有的版权声明、作者署名与许可声明，不得删除或篡改；</p>
+  <p class="clause">（三）依照 GPL-3.0-or-later 第 5 条在修改文件中以显著方式标明修改事实与修改日期；</p>
+  <p class="clause">（四）使整个组合作品依 GPL-3.0-or-later 授权，不得对开源许可证授予的权利附加额外限制。</p>
+  <p class="clause">开源许可证以项目仓库随附的许可证文本及许可证官方发布文本为准；本协议的中文摘要与许可证正文不一致的，以许可证正文为准。</p>
+</section>
+<section class="article" id="art-6">
+  <h3><span class="art-no">第六条</span><span>源代码提供、修改标注与再分发</span><a class="anchor" href="#art-6" aria-label="第六条">#</a></h3>
+  <p class="clause">本模组的项目仓库即为 GPL-3.0-or-later 所指的对应源代码（Corresponding Source）。乙方以目标代码形式再分发本模组或其衍生版本时，应当依 GPL-3.0-or-later 第 6 条通过下列方式之一提供对应源代码：</p>
+  <p class="clause">（一）将对应源代码随目标代码一并包含在同一分发介质中；</p>
+  <p class="clause">（二）使对应源代码可通过同一网络服务器或按许可证规定的方式免费获取；</p>
+  <p class="clause">（三）其他符合 GPL-3.0-or-later 第 6 条规定的方式。</p>
+  <p class="clause key"><strong>乙方再分发修改后的版本时，应当以显著方式标明该版本已被修改、修改日期及修改者，不得使他人误认为该版本为甲方、上游作者或 MTR 项目发布的官方版本；并应当依 GPL-3.0-or-later 第 5 条提供完整的对应源代码。</strong></p>
+  <p class="clause">乙方再分发本模组的未修改副本时，应当保留全部版权声明、许可文本与免责声明，不得删除或遮蔽本模组中的作者署名与来源说明。</p>
+  <p class="clause">乙方不得以技术措施或附加条款限制接收者行使 GPL-3.0-or-later 或 MIT 许可证授予的权利；GPL-3.0-or-later 第 3 条关于防止规避技术措施的规定适用于本模组。</p>
+  <p class="clause">乙方自行编译本模组的，编译产物与官方构建产物在功能上可能存在差异。甲方不对乙方自行编译的产物提供支持。</p>
+</section>
+<section class="article" id="art-7">
+  <h3><span class="art-no">第七条</span><span>使用限制与禁止行为</span><a class="anchor" href="#art-7" aria-label="第七条">#</a></h3>
+  <p class="clause">乙方在行使本协议及开源许可证授予的权利时，不得实施下列行为：</p>
+  <p class="clause">（一）删除、遮蔽或篡改本模组中的作者署名、版权声明、许可证文本或来源说明；</p>
+  <p class="clause">（二）将本模组或其衍生版本冒充为甲方官方版本，或以甲方、上游作者名义对外发布、承诺或承担责任；</p>
+  <p class="clause">（三）将本模组的名称、模组标识符 tjmetro、图标或界面截图用于申请商标、域名、社交媒体账号或应用商店条目；</p>
+  <p class="clause">（四）违反 GPL-3.0-or-later 或 MIT 许可证的条款进行再分发，包括未保留许可文本、未提供对应源代码或附加额外限制；</p>
+  <p class="clause">（五）将本模组用于规避、破坏 Minecraft、MTR 官方服务、账户体系或反作弊机制；</p>
+  <p class="clause">（六）将本模组用于制作、传播违法信息，或用于违反中华人民共和国法律及乙方所在司法辖区法律的活动；</p>
+  <p class="clause">（七）实施其他损害甲方、上游作者、第三方权利人或社会公共利益的行为。</p>
+  <p class="clause">本条不限制乙方依开源许可证享有的复制、修改、再分发与商业使用权利；本条对署名、来源与不实陈述的约束，在开源许可证允许的范围内适用。</p>
+  <p class="clause key"><strong>乙方违反开源许可证的，其依相应开源许可证取得的授权依该许可证条款处理；开源许可证的终止与恢复依其自身条款执行。</strong></p>
+</section>
+</section>
+<section class="chapter" id="ch-3">
+<h2>第三章　交付、质量与运行环境</h2>
+<section class="article" id="art-8">
+  <h3><span class="art-no">第八条</span><span>交付方式与获取途径</span><a class="anchor" href="#art-8" aria-label="第八条">#</a></h3>
+  <p class="clause">本模组以电子方式交付。乙方应当通过项目仓库、项目仓库发布的构建产物或甲方另行指定的渠道获取本模组。</p>
+  <p class="clause">甲方不通过任何付费渠道、第三方代购渠道或网盘转存渠道分发本模组。乙方自上述官方渠道之外的来源获取本模组的，甲方不对该来源的完整性、安全性或合法性承担任何责任。</p>
+  <p class="clause">乙方自行编译本模组的，编译产物与官方构建产物在功能上可能存在差异。甲方不对乙方自行编译的产物提供支持。</p>
+</section>
+<section class="article" id="art-9">
+  <h3><span class="art-no">第九条</span><span>质量标准与现状交付</span><a class="anchor" href="#art-9" aria-label="第九条">#</a></h3>
+  <p class="clause key"><strong>本模组按现状（AS IS）与现有（AS AVAILABLE）状态提供。在适用法律允许的最大范围内，甲方不对本模组的适销性、特定用途适用性、不侵权、不间断运行、无缺陷或与第三方软件的兼容性作出任何明示或暗示的保证。</strong></p>
+  <p class="clause">本模组支持的 Minecraft 版本、加载器与 MTR 依赖范围以<a class="xref" href="#att-1">附件一</a>为准。超出该范围的运行结果，甲方不作任何保证。</p>
+  <p class="clause key"><strong>甲方可以在不事先通知的情况下修改、暂停、停止更新或停止分发本模组，且不因此向乙方承担任何责任；但甲方存在故意或重大过失的除外。</strong></p>
+  <p class="clause">本模组为粉丝向的轨道装饰性内容，包含以现实轨道交通设施为原型的方块、模型、标识与贴图。甲方不对该等内容的准确性、完整性或与现实设施的一致性作出保证。</p>
+  <p class="clause">乙方在安装本模组前应当自行备份游戏存档、服务器数据与配置文件。甲方不提供存档修复服务。</p>
+</section>
+<section class="article" id="art-10">
+  <h3><span class="art-no">第十条</span><span>运行环境、依赖与兼容性</span><a class="anchor" href="#art-10" aria-label="第十条">#</a></h3>
+  <p class="clause">本模组支持 Minecraft Java 版 1.16.5 至 1.21.1 的特定版本与加载器组合，具体以<a class="xref" href="#att-1">附件一</a>为准。本模组为客户端与服务端双重模组，安装于服务器的，客户端与服务端均需安装。</p>
+  <p class="clause">本模组依赖 MTR 及其兼容分支（如 YMTR、NeoMTR）、Architectury API、Fabric API、Fabric Loader、Forge 或 NeoForge 等第三方软件正常运行。上述依赖组件仅作为依赖声明，不随本模组分发；乙方应当自行获取并遵守其各自许可证，包括 Minecraft 官方最终用户许可协议。</p>
+  <p class="clause">第三方组件的许可与说明见<a class="xref" href="#att-3">附件三</a>。甲方不控制上述依赖软件的开发与发布，不对其可用性、稳定性或安全性承担任何责任。</p>
+  <p class="clause">本模组与其他模组、插件、资源包、整合包或依赖组件的特定版本组合使用时，可能产生冲突、崩溃、数据丢失或性能下降；在适用法律允许的范围内，甲方不承担责任。</p>
+</section>
+<section class="article" id="art-11">
+  <h3><span class="art-no">第十一条</span><span>数据、存档与配置风险</span><a class="anchor" href="#art-11" aria-label="第十一条">#</a></h3>
+  <p class="clause">本模组会在游戏配置目录与存档中创建、写入配置文件、缓存文件与方块实体数据，用于保存本模组运行所需的参数。乙方可以通过删除上述配置文件恢复默认设置。</p>
+  <p class="clause">本模组会将方块状态与自定义数据保存于游戏存档中。乙方升级、降级或卸载本模组，或在未安装本模组的客户端上打开已使用本模组的存档，可能导致方块消失、数据显示异常或存档无法读取。</p>
+  <p class="clause key"><strong>乙方实施升级、降级、卸载、跨版本迁移、跨加载器迁移或更换 MTR 版本前，应当自行完成存档备份。因乙方未备份而产生的存档损坏、数据丢失或世界无法加载，甲方不承担任何责任。</strong></p>
+  <p class="clause">因依赖组件版本更新导致的数据异常，适用<a class="xref" href="#art-10">第十条</a>及<a class="xref" href="#art-18">第十八条</a>的约定。</p>
+</section>
+<section class="article" id="art-12">
+  <h3><span class="art-no">第十二条</span><span>联网行为与个人信息</span><a class="anchor" href="#art-12" aria-label="第十二条">#</a></h3>
+  <p class="clause">除 Minecraft、MTR 及加载器自身功能外，甲方未在本模组中另行设置用于收集、上传或分析个人信息的遥测、统计或上报模块。</p>
+  <p class="clause">本模组的网络通信仅限于乙方客户端与其所连接的 Minecraft 服务器之间的游戏内数据同步，以及依赖组件自身功能产生的通信；该等通信由 Minecraft 本身、所连接的服务器及依赖组件处理，适用其各自的隐私政策。</p>
+  <p class="clause">本模组读取的显示内容、配置与其他资源来自乙方本地已安装的游戏文件、资源包与模组文件。该等资源的内容由其提供方负责，甲方不审核、不控制、不为其内容承担责任。</p>
+  <p class="clause">乙方通过项目仓库或问题反馈渠道向甲方提交日志、截图或存档用于问题排查的，甲方仅将其用于故障诊断与改进，并在问题处理完毕后 30 日内删除，法律法规另有规定或乙方另行同意的除外；乙方提交前应自行删除其中的个人信息。通过第三方平台提交的，该平台对信息的处理适用其自身的隐私政策。</p>
+</section>
+</section>
+<section class="chapter" id="ch-4">
+<h2>第四章　费用</h2>
+<section class="article" id="art-13">
+  <h3><span class="art-no">第十三条</span><span>许可费用</span><a class="anchor" href="#art-13" aria-label="第十三条">#</a></h3>
+  <p class="clause">本模组为免费软件，许可费用为零元。甲方不向乙方收取许可费、订阅费或维护费。</p>
+  <p class="clause">任何第三方均可依 GPL-3.0-or-later 与 MIT 许可证收费分发本模组或其衍生版本，甲方不予干涉；但该等分发应当遵守相应许可证的义务及本协议关于名称、标识与不实陈述的约定，不得使人误认为其为甲方官方发行或获得甲方授权。</p>
+  <p class="clause key"><strong>乙方依 GPL-3.0-or-later 或 MIT 许可证就本模组进行商业使用，不构成违约。乙方在商业使用中因本模组产生的纠纷、索赔或行政处罚，由乙方自行承担；在适用法律允许的范围内，甲方不承担责任。</strong></p>
+</section>
+</section>
+<section class="chapter" id="ch-5">
+<h2>第五章　商业使用与标识</h2>
+<section class="article" id="art-14">
+  <h3><span class="art-no">第十四条</span><span>商业使用</span><a class="anchor" href="#art-14" aria-label="第十四条">#</a></h3>
+  <p class="clause">本模组依 GPL-3.0-or-later 与 MIT 许可证授权，乙方可以将本模组用于商业用途，包括收费服务器、付费整合包、付费分发渠道、付费定制服务或广告推广。</p>
+  <p class="clause">乙方销售、出租或以其他方式收费分发本模组或其衍生版本的，应当自行确保已履行 GPL-3.0-or-later 与 MIT 许可证的全部义务，包括提供对应源代码、保留许可文本与版权声明、标注修改，并自行承担由此产生的税费、纠纷、索赔或行政处罚；在适用法律允许的范围内，甲方不承担责任。</p>
+  <p class="clause">乙方不得以收取费用为由删除署名、限制接收者获取对应源代码，或对开源许可证授予的权利附加额外限制。</p>
+  <p class="clause">甲方不向乙方收取任何许可费用，亦不从乙方的商业使用中分成。</p>
+</section>
+<section class="article" id="art-15">
+  <h3><span class="art-no">第十五条</span><span>第三方商标与标识的使用</span><a class="anchor" href="#art-15" aria-label="第十五条">#</a></h3>
+  <p class="clause key"><strong>Minecraft、Mojang、Microsoft、Minecraft Transit Railway（MTR）等名称与标识为各自权利人的商标或注册商标。本模组为第三方作品，与 Mojang AB、Microsoft Corporation、MTR 项目及天津市轨道交通运营单位均无任何关联、合作或背书关系，未获其授权、赞助或认可。</strong></p>
+  <p class="clause">本移植版已取得上游模组作者的移植与发布授权；该授权不使本移植版成为上游官方版本，不构成上游作者对本模组的担保，也不构成对乙方使用行为的承诺。上游模组原有部分的权利归属与许可仍按<a class="xref" href="#art-5">第五条</a>及<a class="xref" href="#att-3">附件三</a>处理。</p>
+  <p class="clause">本模组中出现的“Tianjin Metro”“天津地铁”等名称、标识、美术素材与品牌元素，其商标权及相关权益归各自权利人所有。MIT 与 GPL-3.0-or-later 仅授予著作权许可，不包含对任何商标、商号或品牌元素的使用授权。</p>
+  <p class="clause">乙方发布本模组的修改版本或衍生版本时，应当以显著方式标明其为修改版本，不得使用上游模组或甲方原有的名称、图标与品牌元素暗示获得原作者或甲方的认可，不得冒充官方版本。</p>
+  <p class="clause">本模组中出现的现实轨道交通运营方、线路、车站、车辆制造方等名称与标识，仅用于在游戏内还原现实设施外观的装饰目的，不构成对任何现实企业产品或服务的推荐、推广或背书。</p>
+  <p class="clause">本模组对前述名称与标识的使用属于说明性使用，仅用于指明所模拟或还原的现实线路、车站与设施；甲方不以任何现实运营方的名称、简称或标识作为模组名称、图标或宣传素材，并在显著位置注明本模组为独立第三方作品，以避免相关公众误认为本模组由该等运营方提供、许可或认可。</p>
+  <p class="clause key"><strong>任何权利人认为本模组中的内容侵犯其著作权、商标权或其他合法权益的，可以通过项目仓库的问题反馈渠道向甲方提交通知，并附权利人身份证明、权利证明及涉嫌侵权内容的具体指向。甲方核实后有权自行决定移除、替换或修改相关内容，且不因此向乙方承担任何责任；因恶意通知给甲方或他人造成损失的，通知人应当依法承担赔偿责任。</strong></p>
+  <p class="clause">乙方使用本模组时应当同时遵守 Minecraft 官方最终用户许可协议及使用条款；通过第三方平台（含境内平台）获取、下载或分发本模组的，还应当遵守该平台的服务条款、社区规则与内容审核要求。本模组面向 Minecraft Java 版开发，甲方不对其在其他版本或渠道下的兼容性作出保证。</p>
+</section>
+</section>
+<section class="chapter" id="ch-6">
+<h2>第六章　责任与终止</h2>
+<section class="article" id="art-16">
+  <h3><span class="art-no">第十六条</span><span>免责声明与责任限制</span><a class="anchor" href="#art-16" aria-label="第十六条">#</a></h3>
+  <p class="clause key"><strong>本模组按现状提供。在适用法律允许的最大范围内，甲方及其贡献者不对本模组作出任何保证，包括但不限于对适销性、特定用途适用性、权属、不侵权及无缺陷的暗示保证。</strong></p>
+  <p class="clause key"><strong>除本条另有约定外，乙方使用本模组所产生的风险由乙方承担。在适用法律允许的最大范围内，甲方及其贡献者不对下列损失承担责任：游戏存档损坏或数据丢失、服务器停机或收益损失、与其他软件的不兼容、第三方权利人针对乙方提出的索赔，以及任何间接的、附带的、惩罚性的或后果性的损失。</strong></p>
+  <p class="clause key"><strong>在适用法律允许的最大范围内，甲方及其贡献者就本模组承担的累计赔偿责任总额，不超过乙方为取得本模组而实际支付的金额。本模组为免费软件，该金额为零元。如前述限制被有管辖权的人民法院认定为不合理或不能执行，则就每一事件，甲方及其贡献者承担的赔偿责任以乙方因此遭受的直接损失为限，且累计不超过人民币五百元；该等限额不适用于本条所列的除外情形。</strong></p>
+  <p class="clause key"><strong>前述免责与责任限制不适用于下列情形：（一）因甲方或其责任人员的故意或重大过失造成乙方财产损失的情形；（二）因甲方或其责任人员的行为造成乙方人身损害的情形；（三）法律另有强制性规定不得免除或限制的情形。</strong></p>
+  <p class="clause key"><strong>乙方确认其已充分注意并理解本条全部内容，并同意该等条款是甲方提供本模组的前提条件；但本条不限制乙方依 GPL-3.0-or-later 或 MIT 许可证享有的权利，亦不免除甲方在开源许可证项下的义务。</strong></p>
+</section>
+<section class="article" id="art-17">
+  <h3><span class="art-no">第十七条</span><span>违约责任</span><a class="anchor" href="#art-17" aria-label="第十七条">#</a></h3>
+  <p class="clause key"><strong>乙方违反本协议<a class="xref" href="#art-7">第七条</a>或<a class="xref" href="#art-15">第十五条</a>的约定，实施删除署名、冒充官方、盗用名称或标识等行为的，应当立即停止侵害、消除影响，并赔偿甲方因此遭受的直接损失以及甲方为制止违约行为、维护自身权利而支出的合理费用（包括但不限于律师费、公证费、诉讼费、差旅费）。</strong></p>
+  <p class="clause key"><strong>乙方违反 GPL-3.0-or-later 或 MIT 许可证的约定再分发本模组的，其依该许可证取得的授权依该许可证条款处理；甲方有权要求其停止侵害、消除影响并赔偿损失。</strong></p>
+  <p class="clause key"><strong>乙方违反本协议给第三方权利人造成损害的，由乙方自行承担全部责任；甲方因此被第三方索赔或起诉的，有权向乙方追偿其因此支出的赔偿款、和解款、律师费、公证费及其他合理维权开支。</strong></p>
+  <p class="clause">乙方违反本协议约定的，甲方有权要求其承担停止侵害、消除影响、赔偿损失等民事责任；本协议未约定的，依照中华人民共和国有关法律规定处理。</p>
+</section>
+<section class="article" id="art-18">
+  <h3><span class="art-no">第十八条</span><span>不可抗力与上游变更</span><a class="anchor" href="#art-18" aria-label="第十八条">#</a></h3>
+  <p class="clause key"><strong>因地震、洪水、战争、疫情、政府行为、网络攻击、电力中断等不能预见、不能避免且不能克服的客观情况，导致本协议无法履行的，遭受不可抗力的一方不承担违约责任，但应当在障碍消除后 5 日内通知对方，并在通知之日起 15 日内提供相应证明。</strong></p>
+  <p class="clause key"><strong>Minecraft、MTR、Architectury API、Fabric API、Forge、NeoForge 或上游 Tianjin Metro 模组等上游软件发布更新、停止维护或改变接口，导致本模组无法正常运行或需要重构的，不属于不可抗力，甲方不因此承担违约责任，但应当在合理期限内通过项目仓库说明情况。</strong></p>
+  <p class="clause key"><strong>因项目托管平台终止服务、仓库被封禁或删除，导致本模组无法继续分发的，甲方不承担违约责任；但乙方仍可依开源许可证自其他合法渠道获取对应源代码。</strong></p>
+  <p class="clause">上游模组对其自身内容作出的许可变更或停止维护，不影响乙方依 MIT 许可证已经取得的对 A 类文件的权利。</p>
+</section>
+<section class="article" id="art-19">
+  <h3><span class="art-no">第十九条</span><span>协议的解除与终止</span><a class="anchor" href="#art-19" aria-label="第十九条">#</a></h3>
+  <p class="clause">乙方可以随时停止使用并卸载本模组，本协议自乙方停止使用并删除其控制的全部副本之日起终止，但<a class="xref" href="#art-5">第五条</a>、<a class="xref" href="#art-6">第六条</a>、<a class="xref" href="#art-7">第七条</a>、<a class="xref" href="#art-15">第十五条</a>、<a class="xref" href="#art-16">第十六条</a>、<a class="xref" href="#art-17">第十七条</a>与<a class="xref" href="#art-20">第二十条</a>的约定在协议终止后继续有效。</p>
+  <p class="clause key"><strong>乙方违反本协议且在甲方通过<a class="xref" href="#art-21">第二十一条</a>约定的方式通知后 15 日内未改正的，甲方有权通知解除本协议。协议解除后，乙方应当停止使用并删除其控制的全部本模组副本；但本协议解除不影响乙方依 MIT 许可证或 GPL-3.0-or-later 已经取得的权利，亦不终止其依该等许可证获得的授权。</strong></p>
+  <p class="clause">甲方停止维护或停止分发本模组的，本协议对乙方已取得的许可不产生影响，乙方可以继续依相应开源许可证使用其已合法取得的副本与源代码。</p>
+  <p class="clause">开源许可证的终止与恢复仅依该许可证自身条款处理，不因本协议的解除而自动终止或恢复。</p>
+</section>
+</section>
+<section class="chapter" id="ch-7">
+<h2>第七章　争议解决与其他</h2>
+<section class="article" id="art-20">
+  <h3><span class="art-no">第二十条</span><span>适用法律与争议解决</span><a class="anchor" href="#art-20" aria-label="第二十条">#</a></h3>
+  <p class="clause">本协议的订立、效力、解释、履行及争议解决，适用中华人民共和国法律（不含其冲突法规则）。</p>
+  <p class="clause key"><strong>因本协议引起的或与本协议有关的任何争议，双方应当首先友好协商解决；协商不成的，任何一方均有权向被告住所地有管辖权的人民法院提起诉讼。</strong></p>
+  <p class="clause">本协议中关于争议解决方式的约定，不影响乙方依据其所在司法辖区的强制性法律规定享有的诉讼权利，亦不影响乙方依开源许可证享有的权利。</p>
+</section>
+<section class="article" id="art-21">
+  <h3><span class="art-no">第二十一条</span><span>通知与送达</span><a class="anchor" href="#art-21" aria-label="第二十一条">#</a></h3>
+  <p class="clause key"><strong>甲方通过项目仓库公告栏、发布页或版本更新说明向乙方发出通知的，自发布之日起视为送达，无需另行向乙方寄送纸质文件。</strong></p>
+  <p class="clause key"><strong>乙方向甲方发出通知的，应当通过项目仓库的问题反馈渠道提交；甲方收到该反馈之日视为送达。乙方在反馈中提供的联系方式仅用于本次沟通，不构成对送达地址的确认。</strong></p>
+  <p class="clause">涉及开源许可证合规或侵权通知的，应当同时提供权利证明、涉嫌内容的具体指向及真实性声明。</p>
+</section>
+<section class="article" id="art-22">
+  <h3><span class="art-no">第二十二条</span><span>生效、份数与其他</span><a class="anchor" href="#art-22" aria-label="第二十二条">#</a></h3>
+  <p class="clause">本协议自乙方下载、安装、运行、修改或再分发本模组之日起生效，至乙方停止使用本模组并删除其控制的全部副本之日终止，但<a class="xref" href="#art-19">第十九条</a>约定的继续有效条款除外。</p>
+  <p class="clause">本协议以电子文本形式订立，甲方在项目仓库公布的版本为正式文本。乙方自行打印或转存的副本与项目仓库公布的版本不一致的，以项目仓库公布的版本为准。</p>
+  <p class="clause">本协议任一条款被人民法院或仲裁机构认定为无效或不可执行的，不影响其余条款的效力；该条款应在必要范围内予以修改，以实现该条款的原本目的。</p>
+  <p class="clause">本协议（含附件）构成双方就本协议约定事项达成的完整约定，取代此前双方就同一事项作出的口头或书面说明；但 GPL-3.0-or-later 与 MIT 许可证对源代码、资源文件及第三方组件的授权不受影响，且该等许可证的条款优先于本协议。</p>
+  <p class="clause">本协议未尽事宜，依照中华人民共和国有关法律规定处理；甲方通过项目仓库发布的补充说明与本协议不一致的，以本协议为准，但不得违反开源许可证。</p>
+  <p class="clause">本协议以中文文本订立和解释；如提供其他语言译本，仅供参考，不一致时以中文文本为准。开源许可证的正式文本以其官方发布文本为准。</p>
+  <p class="clause">本协议各条款的标题仅为便于阅读，不影响条款的解释。</p>
+</section>
+</section>
+
+  <section class="appendices" id="attachments">
+    <h2 class="appendices-title">附件</h2>
+    <p class="appendices-sub">共 3 项 · 与正文具有同等效力</p>
+    <section class="appendix" id="att-1">
+<p class="appendix-badge">附件一</p>
+<h2>运行环境与支持范围</h2>
+<p class="clause">本模组支持的 Minecraft 版本、加载器与依赖范围如下。本模组为客户端与服务端双重模组，安装于服务器时两端均需安装；超出下表的运行结果，甲方不作任何保证。</p>
+<div class="table-wrap"><table><thead><tr><th>Minecraft 版本</th><th>加载器</th><th>MTR 依赖</th><th>Java 要求</th></tr></thead><tbody><tr><td>1.16.5</td><td>Fabric / Forge</td><td>MTR 3.2.2</td><td>Java 16+</td></tr><tr><td>1.17.1</td><td>Fabric / Forge</td><td>MTR 3.2.2</td><td>Java 16+</td></tr><tr><td>1.18.2</td><td>Fabric / Forge</td><td>MTR 3.2.2</td><td>Java 16+</td></tr><tr><td>1.19.2</td><td>Fabric / Forge</td><td>MTR 3.2.2</td><td>Java 16+</td></tr><tr><td>1.19.4</td><td>Fabric / Forge</td><td>MTR 3.2.2</td><td>Java 16+</td></tr><tr><td>1.20.1</td><td>Fabric / Forge</td><td>MTR 3.x 兼容分支（如 YMTR）</td><td>Java 17+</td></tr><tr><td>1.21.1</td><td>Fabric / NeoForge</td><td>NeoMTR 300.x</td><td>Java 21+</td></tr></tbody></table></div>
+<p class="att-note">构建产物按加载器、Minecraft 版本与模组版本分别发布。依赖组件的版本范围以本模组随附的模组元数据文件为准；MTR 兼容分支的可用性可能随上游更新变化。</p>
+</section>
+<section class="appendix" id="att-2">
+<p class="appendix-badge">附件二</p>
+<h2>权利人、贡献者与致谢</h2>
+<p class="clause">本模组的权利归属与署名如下。贡献者与致谢人员在其贡献范围内保留相应权利，但不视为本协议许可方。</p>
+<div class="table-wrap"><table><thead><tr><th>角色</th><th>署名</th><th>说明</th></tr></thead><tbody><tr><td>上游模组作者</td><td>子悦解说（ZiYueCommentary）</td><td>原版 Tianjin Metro 模组作者；上游 MIT 许可证权利人；已授权本移植版的移植与发布</td></tr><tr><td>本移植版作者（甲方）</td><td>攸宁（__YouNing__）</td><td>本移植版新增与修改部分的著作权人；GPL-3.0-or-later</td></tr><tr><td>贡献者</td><td>厦航在拍车的无名机长</td><td>贡献者</td></tr><tr><td>特别致谢</td><td>江兴城、临岚工艺</td><td>提供问题反馈与测试支持，不构成权利主张</td></tr></tbody></table></div>
+<p class="att-note">本模组基于上游天津地铁模组移植与重构，已取得上游模组作者的移植与发布授权；该授权不使本模组成为上游官方版本，亦不表示 MTR 项目或天津市轨道交通运营单位对本模组的认可或背书。模组元数据中的作者字段同时列出上游署名与本移植版署名，具体权利归属与许可适用以<a class="xref" href="#att-3">附件三</a>及项目仓库许可文件为准。</p>
+</section>
+<section class="appendix" id="att-3">
+<p class="appendix-badge">附件三</p>
+<h2>许可分类与第三方组件</h2>
+<p class="clause">本模组为复合许可项目，不同类别文件适用不同许可证，SPDX-License-Identifier: MIT AND GPL-3.0-or-later。逐文件归属见项目仓库的 LICENSING.md 与 licensing/file-map.txt。</p>
+<div class="table-wrap"><table><thead><tr><th>类别</th><th>范围</th><th>数量（逻辑文件）</th><th>许可证</th><th>再分发要点</th></tr></thead><tbody><tr><td>A 类</td><td>直接取自上游且未修改的资源文件</td><td>245</td><td>MIT</td><td>保留版权声明与 MIT 许可文本</td></tr><tr><td>B 类</td><td>经本移植版修改的上游文件</td><td>729（Java 148、资源 581）</td><td>GPL-3.0-or-later（保留上游 MIT 声明）</td><td>提供对应源代码并保留 MIT 声明</td></tr><tr><td>C 类</td><td>本移植版新增文件</td><td>166（Java 59、资源 107）</td><td>GPL-3.0-or-later</td><td>提供对应源代码</td></tr><tr><td>整体</td><td>整个发行包（组合成果）</td><td>—</td><td>GPL-3.0-or-later（保留 MIT 声明）</td><td>随附 GPL 与 MIT 许可文本</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>依赖组件（不随本模组分发）</th><th>许可</th><th>说明</th></tr></thead><tbody><tr><td>Minecraft</td><td>Minecraft EULA</td><td>运行平台，须自行购买正版</td></tr><tr><td>Minecraft Transit Railway（MTR）</td><td>MIT</td><td>必需依赖；1.21.1 使用 NeoMTR 300.x，1.20.1 使用 MTR 3.x 兼容分支</td></tr><tr><td>Architectury API</td><td>LGPL-3.0（以其官方声明为准）</td><td>跨平台构建与运行时依赖</td></tr><tr><td>Fabric API / Fabric Loader</td><td>Apache-2.0（以其官方声明为准）</td><td>Fabric 平台依赖 / 加载器</td></tr><tr><td>Forge</td><td>LGPL-2.1（以其官方声明为准）</td><td>Forge 平台加载器</td></tr><tr><td>NeoForge</td><td>LGPL-2.1（以其官方声明为准）</td><td>NeoForge 平台加载器（1.21.1）</td></tr><tr><td>Cloth Config</td><td>LGPL-3.0（以其官方声明为准）</td><td>可选配置界面依赖</td></tr><tr><td>Mod Menu</td><td>MIT（以其官方声明为准）</td><td>可选模组菜单集成</td></tr></tbody></table></div>
+<p class="att-note">说明一：上表数量为项目仓库生成时的统计，随版本更新可能变化，以 LICENSING.md 与 licensing/file-map.txt 为准。A 类文件的 MIT 许可以及 B、C 类文件和整体发行包的 GPL-3.0-or-later 许可，均以项目仓库随附的许可证全文为准。</p>
+<p class="att-note">说明二：第三方依赖组件不随本模组分发，上表所列许可信息仅供参考，最终以各组件权利人的官方声明为准。MTR 项目依 MIT 许可证授权；Minecraft、Mojang、Microsoft、MTR 等名称与标识不因上述许可而授予商标使用权。</p>
+</section>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>© 2026 攸宁（__YouNing__） · 本协议为电子文本，以项目仓库公布的版本为准</p>
+    <p class="footer-meta">
+      <a href="https://github.com/YouNing2233/Tianjin-Metro-MTR3-Adapted-Edition/issues" target="_blank" rel="noopener noreferrer">问题反馈</a>
+      <span>·</span>
+      <span>最后更新：2026 年 12 月 20 日</span>
+      <span>·</span>
+      <a href="tjmetro-en.html" hreflang="en" lang="en">English</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>

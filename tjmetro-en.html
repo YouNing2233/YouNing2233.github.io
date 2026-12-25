@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tianjin Metro - MTR3 Adapted Edition User Agreement</title>
+<style>*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#ffffff;color:#0d0d0d;font-family:"Söhne","Inter","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:#b6b6c2}
+a:hover{text-decoration-color:#0d0d0d}
+a:focus-visible{outline:2px solid #0d0d0d;outline-offset:3px;border-radius:4px}
+::selection{background:#e8e8ec}
+
+/* ---------- sticky header ---------- */
+.site-header{position:sticky;top:0;z-index:50;height:64px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid #efefef}
+.header-inner{max-width:800px;height:64px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:inline-flex;align-items:center;gap:9px;color:#0d0d0d;text-decoration:none;font-size:15px;font-weight:600;letter-spacing:-0.01em}
+.brand:hover{text-decoration:none}
+.brand-mark{display:inline-flex;width:22px;height:22px;flex:0 0 22px}
+.brand-mark svg{display:block;width:100%;height:100%}
+.back-link{font-size:14px;line-height:1.4;color:#0d0d0d;text-decoration:none;white-space:nowrap}
+.back-link:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+
+/* ---------- page ---------- */
+main{max-width:800px;margin:0 auto;padding:56px 24px 72px}
+.doc-header{margin:0 0 8px}
+.eyebrow{margin:0;font-size:13px;line-height:1.5;color:#6e6e80}
+h1{margin:14px 0 16px;font-size:clamp(32px,4.4vw,44px);line-height:1.15;letter-spacing:-0.02em;font-weight:600;color:#0d0d0d;overflow-wrap:anywhere}
+.doc-meta{margin:0;font-size:15px;line-height:1.65;color:#6e6e80;overflow-wrap:anywhere}
+
+/* ---------- table of contents ---------- */
+.toc{margin:36px 0 8px;padding:18px 20px 16px;background:#f7f7f8;border-radius:12px}
+.toc-title{margin:0 0 10px;font-size:12.5px;line-height:1.5;font-weight:600;letter-spacing:.04em;color:#6e6e80}
+.toc-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 24px}
+.toc-list a,.toc-sub a{display:inline-block;padding:3px 0;font-size:14px;line-height:1.55;color:#0d0d0d;text-decoration:none}
+.toc-list a:hover,.toc-sub a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.toc-sub{margin-top:10px;padding-top:10px;border-top:1px solid #e5e5e5;display:flex;flex-wrap:wrap;gap:2px 22px}
+
+/* ---------- notice callout ---------- */
+.callout{margin:28px 0 0;padding:14px 16px;background:#f7f7f8;border-left:2px solid #c6c6d0;border-radius:8px}
+.callout-title{display:block;margin:0 0 4px;font-size:14px;line-height:1.5;font-weight:600;color:#0d0d0d}
+.callout p{margin:0;font-size:14.5px;line-height:1.65;color:#4c4c59}
+
+/* ---------- chapters & articles ---------- */
+.chapter,.article,.appendix{scroll-margin-top:88px}
+.chapter{margin-top:40px}
+.chapter > h2{margin:0;font-size:20px;line-height:1.4;font-weight:600;letter-spacing:-0.01em;color:#0d0d0d}
+.article{margin-top:20px}
+.article h3{margin:0 0 8px;font-size:16px;line-height:1.5;font-weight:600;color:#0d0d0d;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+.art-no{color:#6e6e80}
+.anchor{font-size:13px;font-weight:400;color:#9a9aa8;text-decoration:none;opacity:0;transition:opacity .15s}
+.article h3:hover .anchor,.anchor:focus-visible{opacity:1}
+
+.clause{margin:0 0 14px;font-size:16px;line-height:1.7;color:#0d0d0d;overflow-wrap:break-word}
+.clause:last-child{margin-bottom:0}
+.clause.key{margin:14px 0;padding:13px 16px;background:#f7f7f8;border-left:2px solid #c6c6d0;border-radius:8px}
+.clause.key + .clause.key{margin-top:10px}
+.clause.key strong{font-weight:600}
+
+/* ---------- appendices ---------- */
+.appendices{margin-top:68px;padding-top:2px;border-top:1px solid #e5e5e5}
+.appendices-title{margin:28px 0 4px;font-size:20px;line-height:1.4;font-weight:600;letter-spacing:-0.01em}
+.appendices-sub{margin:0;font-size:13px;line-height:1.6;color:#6e6e80}
+.appendix{margin-top:38px}
+.appendix-badge{margin:0 0 2px;font-size:12.5px;line-height:1.5;font-weight:600;letter-spacing:.03em;color:#6e6e80}
+.appendix h2{margin:0 0 10px;font-size:20px;line-height:1.4;font-weight:600;letter-spacing:-0.01em;color:#0d0d0d}
+.appendix h2 + .clause{margin-bottom:0}
+
+.table-wrap{margin:14px 0 0;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #e5e5e5;border-radius:8px;background:#ffffff}
+.table-wrap table{width:100%;min-width:560px;border-collapse:collapse;font-size:13.5px;line-height:1.55;color:#0d0d0d}
+.table-wrap th,.table-wrap td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #efefef}
+.table-wrap th + th,.table-wrap td + td{border-left:1px solid #efefef}
+.table-wrap th{background:#f7f7f8;font-weight:600;white-space:nowrap}
+.table-wrap tbody tr:last-child td{border-bottom:0}
+.att-note{margin:10px 0 0;font-size:13px;line-height:1.65;color:#6e6e80}
+
+/* ---------- footer ---------- */
+.site-footer{margin-top:72px;border-top:1px solid #efefef}
+.footer-inner{max-width:1120px;margin:0 auto;padding:24px 24px 40px;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px 24px;font-size:13px;line-height:1.6;color:#6e6e80}
+.footer-inner p{margin:0}
+.footer-meta{display:flex;flex-wrap:wrap;gap:4px 10px}
+.footer-inner a{color:#6e6e80;text-decoration:underline;text-decoration-color:#c9c9d3;text-underline-offset:2px}
+.footer-inner a:hover{color:#0d0d0d;text-decoration-color:#0d0d0d}
+
+/* ---------- responsive ---------- */
+@media (max-width:760px){
+  .header-inner{padding:0 20px}
+  main{padding:36px 20px 56px}
+  h1{font-size:30px;line-height:1.18}
+  .doc-meta{font-size:14px}
+  .toc{margin-top:28px;padding:16px}
+  .toc-list{grid-template-columns:1fr;gap:0}
+  .toc-sub{gap:0 20px}
+  .chapter{margin-top:32px}
+  .chapter > h2,.appendices-title,.appendix h2{font-size:18px}
+  .article{margin-top:20px}
+  .clause.key,.callout{padding:12px 14px}
+  .callout p{font-size:14px}
+  .appendices{margin-top:52px}
+  .table-wrap table{min-width:600px}
+  .footer-inner{padding:20px 20px 32px;flex-direction:column}
+}
+
+@media print{
+  .site-header{position:static}
+  main{padding-top:24px}
+  .toc{display:none}
+  a{text-decoration:none}
+  .clause.key,.callout,.appendix,.article{break-inside:avoid}
+}</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index-en.html" aria-label="TJM3">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 22 22" fill="none"><rect width="22" height="22" rx="5" fill="#0d0d0d"/><path d="M6 8h10M6 11h10M6 14h6" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+      <span class="brand-name">TJM3</span>
+    </a>
+    <a class="back-link" href="index-en.html">Back to Home</a>
+  </div>
+</header>
+
+<main>
+  <header class="doc-header">
+    <p class="eyebrow">User Agreement / Last updated: December 20, 2026</p>
+    <h1>Tianjin Metro - MTR3 Adapted Edition User Agreement</h1>
+    <p class="doc-meta">Effective December 20, 2026 · Version v1.1 · Scope: Tianjin Metro MTR3 Adapted Edition (mod ID tjmetro) · Minecraft Java Edition 1.16.5 – 1.21.1; see Appendix 1 for the supported matrix</p>
+  </header>
+
+  <nav class="toc" aria-label="Contents">
+    <p class="toc-title">Contents</p>
+    <ul class="toc-list"><li><a href="#ch-1">Chapter 1 — General Provisions</a></li><li><a href="#ch-2">Chapter 2 — License Scope and Restrictions</a></li><li><a href="#ch-3">Chapter 3 — Delivery, Quality and Runtime Environment</a></li><li><a href="#ch-4">Chapter 4 — Fees</a></li><li><a href="#ch-5">Chapter 5 — Commercial Use and Logos</a></li><li><a href="#ch-6">Chapter 6 — Liability and Termination</a></li><li><a href="#ch-7">Chapter 7 — Dispute Resolution and Miscellaneous</a></li></ul>
+    <div class="toc-sub"><a href="#att-1">Appendix 1 — Runtime Environment and Support Scope</a><a href="#att-2">Appendix 2 — Rights Holders, Contributors and Acknowledgements</a><a href="#att-3">Appendix 3 — License Classification and Third-Party Components</a></div>
+  </nav>
+
+  <aside class="callout" aria-label="Reading Notice">
+    <p class="callout-title">Reading Notice</p>
+    <p>This Mod is a mixed-licence project: Class A Files are under the MIT License, while Class B and C Files and the distribution as a whole are under GPL-3.0-or-later with the MIT notices retained. This Agreement does not restrict the rights granted by the Open-Source Licenses; clauses that exempt or limit the Licensor's liability, increase the User's liability, or concern dispute resolution are highlighted in bold.</p>
+  </aside>
+
+  <section class="chapter" id="ch-1">
+<h2>Chapter 1 — General Provisions</h2>
+<section class="article" id="art-1">
+  <h3><span class="art-no">Article 1</span><span>Definitions and Interpretation</span><a class="anchor" href="#art-1" aria-label="Article 1">#</a></h3>
+  <p class="clause">The following terms in this Agreement have the meanings set out below and, unless the context requires otherwise, shall have the same meaning throughout this Agreement:</p>
+  <p class="clause">(1) “Mod”: Tianjin Metro - MTR3 Adapted Edition (Chinese name: 天津地铁模组 · MTR3 适配版, mod ID: tjmetro), i.e. the Minecraft Transit Railway add-on ported, refactored and published by the Licensor on the basis of the Upstream Mod, including its source code, resource files, build artifacts and accompanying documentation.</p>
+  <p class="clause">(2) “Upstream Mod”: the Tianjin Metro mod published by ZiYueCommentary (子悦解说).</p>
+  <p class="clause">(3) “Upstream Repository”: https://github.com/ZiYueCommentary/Tianjin-Metro and its version branches.</p>
+  <p class="clause">(4) “Project Repository”: https://github.com/YouNing2233/Tianjin-Metro-MTR3-Adapted-Edition.</p>
+  <p class="clause">(5) “Licensor”: the copyright owner and licensor of the additions and modifications made in this port, 攸宁 (__YouNing__). The copyright owners and contributors of the Upstream Mod do not become the Licensor by virtue of this Agreement; the Licensor has obtained the Upstream Mod author&#x27;s authorization for the porting and publication of this port, and such authorization does not change the ownership of, or the licenses applicable to, the pre-existing parts of the Upstream Mod. “Contributors” means persons who have made substantive contributions to the Mod and whose attribution has been confirmed by the Licensor. Contributors retain their respective rights within the scope of their contributions but, unless authorized in writing by the Licensor, are not deemed licensors under this Agreement.</p>
+  <p class="clause">(6) “User”: any natural person, legal person or unincorporated organization that downloads, installs, runs, modifies or redistributes the Mod.</p>
+  <p class="clause">(7) “Open-Source Licenses”: the MIT License and the GNU General Public License version 3.0 or later (“GPL-3.0-or-later”) applicable to the respective components of the Mod, and the respective licenses applicable to the third-party components on which the Mod depends.</p>
+  <p class="clause">(8) “Class A Files”, “Class B Files” and “Class C Files”: respectively the upstream files listed in <a class="xref" href="#att-3">Appendix 3</a> that are byte-for-byte identical to those in the Upstream Mod, the upstream files modified by this port, and the files newly added by this port.</p>
+  <p class="clause">(9) “Commercial Use”: use of the Mod for the purpose of directly or indirectly obtaining economic benefit, including but not limited to selling copies, paid distribution, paid servers, paid modpacks, paid customization services, or advertising and promotion.</p>
+  <p class="clause">(10) “Dependency Components”: third-party software required for the Mod to run, including Minecraft, Minecraft Transit Railway (“MTR”) and its compatible forks, Architectury API, Fabric API, Fabric Loader, Cloth Config, Mod Menu, Forge, NeoForge and the like.</p>
+</section>
+<section class="article" id="art-2">
+  <h3><span class="art-no">Article 2</span><span>Acceptance, Amendment and Application of the Agreement</span><a class="anchor" href="#art-2" aria-label="Article 2">#</a></h3>
+  <p class="clause">This Agreement is a civil-law agreement between the Licensor and the User concerning non-open-source matters of the Mod (including the use of names and logos, disclaimers and dispute resolution).</p>
+  <p class="clause">This Agreement does not constitute an additional licensing condition on rights granted by the MIT License or GPL-3.0-or-later, nor does it restrict or diminish the rights enjoyed by the User under the applicable Open-Source Licenses. When exercising rights under the Open-Source Licenses, including copying, modifying, redistributing and Commercial Use, the User need not obtain separate consent from the Licensor, but shall still comply with this Agreement&#x27;s provisions on names, logos and misrepresentation.</p>
+  <p class="clause">Where this Agreement is inconsistent with an Open-Source License, the applicable Open-Source License prevails with respect to the components covered by it.</p>
+  <p class="clause key"><strong>The Licensor has the right to publish revised versions of this Agreement in the Project Repository to amend it. Amendments take effect on the announcement page of the Project Repository 30 days after publication and do not apply retroactively; amendments shall not diminish rights already acquired by the User under the applicable Open-Source Licenses. Continued use of the Mod after the effective date is deemed acceptance of the amended Agreement; a User who does not agree to the amendment shall cease using and uninstall the Mod before that effective date.</strong></p>
+  <p class="clause">If the User does not agree to any term of this Agreement, the User may stop using the Mod and delete all copies in its possession; such cessation does not affect rights already acquired by the User under the Open-Source Licenses.</p>
+</section>
+<section class="article" id="art-3">
+  <h3><span class="art-no">Article 3</span><span>User Eligibility</span><a class="anchor" href="#art-3" aria-label="Article 3">#</a></h3>
+  <p class="clause">Where the User is a natural person, the User shall be at least 18 years old. A natural person under 18 who uses the Mod shall obtain prior consent from their parent or other guardian, and the guardian shall read and accept this Agreement on their behalf.</p>
+  <p class="clause">Where the User is a legal person or an unincorporated organization, this Agreement shall be accepted by its legal representative, responsible person or duly authorized representative.</p>
+  <p class="clause">The User shall also comply with the mandatory provisions of the laws of its jurisdiction concerning computer software, network information and the protection of minors. Where the use of the Mod is prohibited in the User&#x27;s jurisdiction, the User shall not use the Mod.</p>
+</section>
+</section>
+<section class="chapter" id="ch-2">
+<h2>Chapter 2 — License Scope and Restrictions</h2>
+<section class="article" id="art-4">
+  <h3><span class="art-no">Article 4</span><span>Mixed Licensing and Scope of Authorization</span><a class="anchor" href="#art-4" aria-label="Article 4">#</a></h3>
+  <p class="clause">The Mod is a mixed-licence work, not a dual-licensed work under which one may choose either licence. Different components of the Mod are subject to different licenses; the specific classification is governed by <a class="xref" href="#att-3">Appendix 3</a> and by LICENSING.md and licensing/file-map.txt in the Project Repository:</p>
+  <p class="clause">(1) Class A Files (upstream files taken directly and unmodified) are licensed under the MIT License;</p>
+  <p class="clause">(2) Class B Files (upstream files modified by this port) are, as a whole, licensed under GPL-3.0-or-later, while the upstream portions thereof retain the MIT License and copyright notices;</p>
+  <p class="clause">(3) Class C Files (files newly added by this port) are licensed under GPL-3.0-or-later;</p>
+  <p class="clause">(4) the distribution as a whole (the combined work) is distributed under GPL-3.0-or-later, with the MIT copyright notices and license texts of the upstream portions retained.</p>
+  <p class="clause">Subject to compliance with the applicable Open-Source Licenses, the Licensor grants the User a worldwide, non-exclusive, non-transferable, royalty-free license to:</p>
+  <p class="clause">(1) download, install and run the Mod for personal study, gaming or server decoration purposes;</p>
+  <p class="clause">(2) copy the Mod for backup or deployment on devices and servers under the User&#x27;s own management;</p>
+  <p class="clause">(3) modify the Mod&#x27;s source code and resource files to create derivative works;</p>
+  <p class="clause">(4) redistribute the original or derivative versions of the Mod.</p>
+  <p class="clause">The scope, conditions and limitations of the foregoing license are governed by the text of the applicable Open-Source Licenses; this Agreement neither expands nor narrows the rights granted by the Open-Source Licenses.</p>
+  <p class="clause">Third-Party Components and third-party trademarks and logos are not covered by the authorization of this Article and are governed by <a class="xref" href="#art-10">Article 10</a>, <a class="xref" href="#art-15">Article 15</a> and <a class="xref" href="#att-3">Appendix 3</a> respectively.</p>
+</section>
+<section class="article" id="art-5">
+  <h3><span class="art-no">Article 5</span><span>File Classification and License Texts under the Mixed Licence</span><a class="anchor" href="#art-5" aria-label="Article 5">#</a></h3>
+  <p class="clause">The Mod is accompanied by LICENSE, LICENSE-MIT, LICENSE-GPL-3.0-or-later, LICENSING.md and other license files; the file classification is governed by the license inventory in the Project Repository. If the classification of any individual file is doubtful, it shall be treated as a Class B File and the upstream MIT notices retained.</p>
+  <p class="clause">Class A Files are licensed under the MIT License. When copying, modifying or redistributing Class A Files, the User shall retain their copyright notices and license texts. The rights granted by the upstream MIT License are not revoked or restricted because this project marks itself with the GPL License; the User may still obtain Class A Files from the Upstream Repository and use them under the MIT License.</p>
+  <p class="clause">Class B Files, Class C Files and the distribution as a whole are licensed under GPL-3.0-or-later. When redistributing, the User shall:</p>
+  <p class="clause">(1) include the full text of GPL-3.0-or-later and the MIT License text;</p>
+  <p class="clause">(2) retain all original copyright notices, author attributions and license notices, and not remove or alter them;</p>
+  <p class="clause">(3) mark modified files with prominent notices stating that they have been modified and the date of modification, in accordance with section 5 of GPL-3.0-or-later;</p>
+  <p class="clause">(4) license the combined work as a whole under GPL-3.0-or-later and not impose additional restrictions on the rights granted by the Open-Source Licenses.</p>
+  <p class="clause">The Open-Source Licenses are governed by the license texts accompanying the Project Repository and the official texts published by the license stewards; if the Chinese summary in this Agreement is inconsistent with the license text, the license text prevails.</p>
+</section>
+<section class="article" id="art-6">
+  <h3><span class="art-no">Article 6</span><span>Source Code Provision, Modification Notices and Redistribution</span><a class="anchor" href="#art-6" aria-label="Article 6">#</a></h3>
+  <p class="clause">The Project Repository of the Mod is the Corresponding Source referred to in GPL-3.0-or-later. When redistributing the Mod or its derivative versions in object-code form, the User shall provide the Corresponding Source in one of the following ways in accordance with section 6 of GPL-3.0-or-later:</p>
+  <p class="clause">(1) include the Corresponding Source together with the object code in the same distribution medium;</p>
+  <p class="clause">(2) make the Corresponding Source available free of charge through the same network server or otherwise as specified in the license;</p>
+  <p class="clause">(3) any other manner complying with section 6 of GPL-3.0-or-later.</p>
+  <p class="clause key"><strong>When redistributing a modified version, the User shall prominently mark that the version has been modified, the date of modification and the modifier, shall not lead others to mistake it for an official version released by the Licensor, the upstream author or the MTR project, and shall provide the complete Corresponding Source in accordance with section 5 of GPL-3.0-or-later.</strong></p>
+  <p class="clause">When redistributing an unmodified copy of the Mod, the User shall retain all copyright notices, license texts and disclaimers, and shall not remove or obscure author attributions and source statements in the Mod.</p>
+  <p class="clause">The User shall not use technical measures or additional terms to restrict recipients from exercising the rights granted by GPL-3.0-or-later or the MIT License; section 3 of GPL-3.0-or-later concerning protection against circumvention of technical measures applies to the Mod.</p>
+  <p class="clause">If the User compiles the Mod by itself, the compiled artifact may differ in functionality from the official build artifact. The Licensor does not provide support for artifacts compiled by the User.</p>
+</section>
+<section class="article" id="art-7">
+  <h3><span class="art-no">Article 7</span><span>Restrictions on Use and Prohibited Conduct</span><a class="anchor" href="#art-7" aria-label="Article 7">#</a></h3>
+  <p class="clause">When exercising the rights granted by this Agreement and the Open-Source Licenses, the User shall not:</p>
+  <p class="clause">(1) remove, obscure or tamper with author attributions, copyright notices, license texts or source statements in the Mod;</p>
+  <p class="clause">(2) pass off the Mod or its derivative versions as an official version of the Licensor, or publish, make commitments to or incur liabilities toward third parties in the name of the Licensor or the upstream author;</p>
+  <p class="clause">(3) use the Mod&#x27;s name, mod ID tjmetro, icon or interface screenshots to apply for trademarks, domain names, social media accounts or app-store listings;</p>
+  <p class="clause">(4) redistribute in breach of GPL-3.0-or-later or the MIT License, including failing to retain license texts, failing to provide the Corresponding Source, or imposing additional restrictions;</p>
+  <p class="clause">(5) use the Mod to circumvent or disrupt official Minecraft or MTR services, account systems or anti-cheat mechanisms;</p>
+  <p class="clause">(6) use the Mod to create or disseminate unlawful information, or for activities violating the laws of the People&#x27;s Republic of China or the laws of the User&#x27;s jurisdiction;</p>
+  <p class="clause">(7) engage in any other conduct that harms the Licensor, the upstream author, third-party rights holders or the public interest.</p>
+  <p class="clause">This Article does not restrict the User&#x27;s rights to copy, modify, redistribute and make Commercial Use under the Open-Source Licenses; the constraints of this Article on attributions, source and misrepresentation apply to the extent permitted by the Open-Source Licenses.</p>
+  <p class="clause key"><strong>If the User breaches an Open-Source License, the authorization obtained by the User under that Open-Source License shall be handled in accordance with the terms of that license; termination and reinstatement of an Open-Source License shall be governed by its own terms.</strong></p>
+</section>
+</section>
+<section class="chapter" id="ch-3">
+<h2>Chapter 3 — Delivery, Quality and Runtime Environment</h2>
+<section class="article" id="art-8">
+  <h3><span class="art-no">Article 8</span><span>Delivery and Acquisition Channels</span><a class="anchor" href="#art-8" aria-label="Article 8">#</a></h3>
+  <p class="clause">The Mod is delivered electronically. The User shall obtain the Mod through the Project Repository, build artifacts released in the Project Repository, or other channels designated by the Licensor.</p>
+  <p class="clause">The Licensor does not distribute the Mod through any paid channel, third-party purchasing agent or cloud-storage re-upload channel. If the User obtains the Mod from a source other than the foregoing official channels, the Licensor assumes no liability for the integrity, security or legality of that source.</p>
+  <p class="clause">If the User compiles the Mod by itself, the compiled artifact may differ in functionality from the official build artifact. The Licensor does not provide support for artifacts compiled by the User.</p>
+</section>
+<section class="article" id="art-9">
+  <h3><span class="art-no">Article 9</span><span>Quality Standards and Delivery on an “As Is” Basis</span><a class="anchor" href="#art-9" aria-label="Article 9">#</a></h3>
+  <p class="clause key"><strong>The Mod is provided on an “AS IS” and “AS AVAILABLE” basis. To the maximum extent permitted by applicable law, the Licensor makes no express or implied warranties as to the merchantability, fitness for a particular purpose, non-infringement, uninterrupted operation, freedom from defects or compatibility with third-party software of the Mod.</strong></p>
+  <p class="clause">The Minecraft versions, loaders and MTR dependency ranges supported by the Mod are set out in <a class="xref" href="#att-1">Appendix 1</a>. The Licensor makes no warranty as to the results of running the Mod outside that scope.</p>
+  <p class="clause key"><strong>The Licensor may modify, suspend, stop updating or stop distributing the Mod without prior notice and shall not be liable to the User for doing so, except in cases of the Licensor&#x27;s intentional misconduct or gross negligence.</strong></p>
+  <p class="clause">The Mod is fan-oriented railway decorative content containing blocks, models, logos and textures modeled after real-world rail transit facilities. The Licensor makes no warranty as to the accuracy, completeness or consistency of such content with real-world facilities.</p>
+  <p class="clause">The User shall back up its game saves, server data and configuration files before installing the Mod. The Licensor does not provide save-repair services.</p>
+</section>
+<section class="article" id="art-10">
+  <h3><span class="art-no">Article 10</span><span>Runtime Environment, Dependencies and Compatibility</span><a class="anchor" href="#art-10" aria-label="Article 10">#</a></h3>
+  <p class="clause">The Mod supports specific versions and loader combinations of Minecraft Java Edition 1.16.5 to 1.21.1, as set out in <a class="xref" href="#att-1">Appendix 1</a>. The Mod is a client-and-server mod; where installed on a server, it must be installed on both the client and the server.</p>
+  <p class="clause">The Mod relies on third-party software such as MTR and its compatible forks (e.g. YMTR, NeoMTR), Architectury API, Fabric API, Fabric Loader, Forge or NeoForge to run normally. The foregoing Dependency Components are declared as dependencies only and are not distributed with the Mod; the User shall obtain them separately and comply with their respective licenses, including Minecraft&#x27;s official end-user license agreement.</p>
+  <p class="clause">The licenses and descriptions of third-party components are set out in <a class="xref" href="#att-3">Appendix 3</a>. The Licensor does not control the development or release of such dependencies and assumes no liability for their availability, stability or security.</p>
+  <p class="clause">When used in combination with other mods, plugins, resource packs, modpacks or specific versions of Dependency Components, the Mod may suffer conflicts, crashes, data loss or performance degradation; to the extent permitted by applicable law, the Licensor assumes no liability.</p>
+</section>
+<section class="article" id="art-11">
+  <h3><span class="art-no">Article 11</span><span>Data, Save and Configuration Risks</span><a class="anchor" href="#art-11" aria-label="Article 11">#</a></h3>
+  <p class="clause">The Mod creates and writes configuration files, cache files and block entity data in the game configuration directory and saves to store parameters required for its operation. The User may restore default settings by deleting such configuration files.</p>
+  <p class="clause">The Mod stores block states and custom data in game saves. Upgrading, downgrading or uninstalling the Mod, or opening a save that has used the Mod on a client without the Mod installed, may cause blocks to disappear, data to display abnormally or the save to become unreadable.</p>
+  <p class="clause key"><strong>The User shall complete its own save backups before upgrading, downgrading, uninstalling, migrating across versions or loaders, or changing the MTR version. The Licensor assumes no liability for save corruption, data loss or inability to load the world arising from the User&#x27;s failure to back up.</strong></p>
+  <p class="clause">Data anomalies caused by updates to Dependency Components are governed by <a class="xref" href="#art-10">Article 10</a> and <a class="xref" href="#art-18">Article 18</a>.</p>
+</section>
+<section class="article" id="art-12">
+  <h3><span class="art-no">Article 12</span><span>Network Behavior and Personal Information</span><a class="anchor" href="#art-12" aria-label="Article 12">#</a></h3>
+  <p class="clause">Other than the functions of Minecraft, MTR and the loaders themselves, the Licensor has not separately installed in the Mod any telemetry, statistical or reporting module that collects, uploads or analyzes personal information.</p>
+  <p class="clause">Network communications of the Mod are limited to in-game data synchronization between the User&#x27;s client and the Minecraft server to which it connects, and to communications generated by the functions of Dependency Components themselves; such communications are handled by Minecraft itself, the connected server and Dependency Components, and their respective privacy policies apply.</p>
+  <p class="clause">Display content, configurations and other resources read by the Mod come from game files, resource packs and mod files installed locally by the User. The providers of such resources are responsible for their content; the Licensor does not review, control or accept liability for such content.</p>
+  <p class="clause">Where the User submits logs, screenshots or saves to the Licensor through the Project Repository or issue feedback channel for troubleshooting, the Licensor will use them solely for fault diagnosis and improvement and will delete them within 30 days after the issue is resolved, except as otherwise required by laws and regulations or agreed by the User; the User shall delete personal information therefrom before submission. Where submissions are made through a third-party platform, the platform&#x27;s handling of information is governed by its own privacy policy.</p>
+</section>
+</section>
+<section class="chapter" id="ch-4">
+<h2>Chapter 4 — Fees</h2>
+<section class="article" id="art-13">
+  <h3><span class="art-no">Article 13</span><span>License Fees</span><a class="anchor" href="#art-13" aria-label="Article 13">#</a></h3>
+  <p class="clause">The Mod is free software, and the license fee is zero. The Licensor does not charge the User any license fee, subscription fee or maintenance fee.</p>
+  <p class="clause">Any third party may distribute the Mod or its derivative versions for a fee under GPL-3.0-or-later and the MIT License, and the Licensor will not interfere; however, such distribution shall comply with the obligations of the applicable licenses and this Agreement&#x27;s provisions on names, logos and misrepresentation, and shall not lead others to mistake it for an official release by the Licensor or as authorized by the Licensor.</p>
+  <p class="clause key"><strong>The User&#x27;s Commercial Use of the Mod under GPL-3.0-or-later or the MIT License does not constitute a breach of this Agreement. Disputes, claims or administrative penalties arising from the User&#x27;s Commercial Use of the Mod shall be borne by the User itself; to the extent permitted by applicable law, the Licensor assumes no liability.</strong></p>
+</section>
+</section>
+<section class="chapter" id="ch-5">
+<h2>Chapter 5 — Commercial Use and Logos</h2>
+<section class="article" id="art-14">
+  <h3><span class="art-no">Article 14</span><span>Commercial Use</span><a class="anchor" href="#art-14" aria-label="Article 14">#</a></h3>
+  <p class="clause">The Mod is licensed under GPL-3.0-or-later and the MIT License, and the User may make Commercial Use of the Mod, including paid servers, paid modpacks, paid distribution channels, paid customization services, or advertising and promotion.</p>
+  <p class="clause">Where the User sells, rents or otherwise redistributes the Mod or its derivative versions for a fee, the User shall itself ensure that it has fulfilled all obligations under GPL-3.0-or-later and the MIT License, including providing the Corresponding Source, retaining license texts and copyright notices, and marking modifications, and shall itself bear any taxes, disputes, claims or administrative penalties arising therefrom; to the extent permitted by applicable law, the Licensor assumes no liability.</p>
+  <p class="clause">The User shall not remove attributions, restrict recipients&#x27; access to the Corresponding Source, or impose additional restrictions on the rights granted by the Open-Source Licenses on the grounds of charging a fee.</p>
+  <p class="clause">The Licensor does not charge the User any license fee and does not share in the User&#x27;s Commercial Use.</p>
+</section>
+<section class="article" id="art-15">
+  <h3><span class="art-no">Article 15</span><span>Use of Third-Party Trademarks and Logos</span><a class="anchor" href="#art-15" aria-label="Article 15">#</a></h3>
+  <p class="clause key"><strong>The names and logos of Minecraft, Mojang, Microsoft, Minecraft Transit Railway (MTR) and the like are trademarks or registered trademarks of their respective rights holders. The Mod is a third-party work and has no affiliation, cooperation or endorsement relationship with Mojang AB, Microsoft Corporation, the MTR project or the rail transit operators of Tianjin, and has not obtained their authorization, sponsorship or endorsement.</strong></p>
+  <p class="clause">This port has obtained the authorization of the Upstream Mod author for porting and publication; such authorization does not make this port an official upstream version, does not constitute a guarantee of the Mod by the upstream author, and does not constitute a commitment in respect of the User&#x27;s acts of use. The ownership and licensing of the pre-existing parts of the Upstream Mod shall continue to be governed by <a class="xref" href="#art-5">Article 5</a> and <a class="xref" href="#att-3">Appendix 3</a>.</p>
+  <p class="clause">The trademark rights and related rights in the names, logos, art assets and brand elements such as “Tianjin Metro” and “天津地铁” appearing in the Mod belong to their respective rights holders. The MIT License and GPL-3.0-or-later grant copyright permissions only and do not include any authorization to use any trademark, trade name or brand element.</p>
+  <p class="clause">When publishing modified or derivative versions of the Mod, the User shall prominently mark them as modified versions, shall not use the original names, icons or brand elements of the Upstream Mod or the Licensor to imply endorsement by the original author or the Licensor, and shall not pass them off as official versions.</p>
+  <p class="clause">The names and logos of real-world rail transit operators, lines, stations and rolling-stock manufacturers appearing in the Mod are used solely for the decorative purpose of reproducing the appearance of real-world facilities in-game and do not constitute any recommendation, promotion or endorsement of any real enterprise&#x27;s products or services.</p>
+  <p class="clause">The use of such names and logos is descriptive only and serves to identify the real-world lines, stations and facilities being simulated or reproduced. The Licensor does not use any real-world operator&#x27;s name, abbreviation or logo as the Mod&#x27;s name, icon or promotional material, and marks in a prominent place that the Mod is an independent third-party work, so as to avoid the relevant public mistaking the Mod as provided, licensed or endorsed by such operator.</p>
+  <p class="clause key"><strong>Any rights holder who believes that content in the Mod infringes its copyright, trademark rights or other lawful rights and interests may submit a notice to the Licensor through the issue feedback channel of the Project Repository, attaching proof of the rights holder&#x27;s identity, proof of rights and the specific location of the allegedly infringing content. After verification, the Licensor has the right to decide at its discretion to remove, replace or modify the relevant content and shall not be liable to the User therefor; a notifier who causes losses to the Licensor or others through malicious notice shall be liable for compensation in accordance with law.</strong></p>
+  <p class="clause">When using the Mod, the User shall also comply with Minecraft&#x27;s official end-user license agreement and terms of use; where the User obtains, downloads or distributes the Mod through a third-party platform (including platforms in mainland China), the User shall also comply with that platform&#x27;s terms of service, community rules and content review requirements. The Mod is developed for Minecraft Java Edition, and the Licensor makes no warranty as to its compatibility with other editions or channels.</p>
+</section>
+</section>
+<section class="chapter" id="ch-6">
+<h2>Chapter 6 — Liability and Termination</h2>
+<section class="article" id="art-16">
+  <h3><span class="art-no">Article 16</span><span>Disclaimer and Limitation of Liability</span><a class="anchor" href="#art-16" aria-label="Article 16">#</a></h3>
+  <p class="clause key"><strong>The Mod is provided on an “as is” basis. To the maximum extent permitted by applicable law, the Licensor and its Contributors make no warranties with respect to the Mod, including but not limited to any implied warranties of merchantability, fitness for a particular purpose, title, non-infringement and freedom from defects.</strong></p>
+  <p class="clause key"><strong>Except as otherwise provided in this Article, the User bears the risks arising from its use of the Mod. To the maximum extent permitted by applicable law, the Licensor and its Contributors shall not be liable for the following losses: corruption of game saves or loss of data, server downtime or loss of revenue, incompatibility with other software, claims brought by third-party rights holders against the User, and any indirect, incidental, punitive or consequential losses.</strong></p>
+  <p class="clause key"><strong>To the maximum extent permitted by applicable law, the aggregate liability of the Licensor and its Contributors in connection with the Mod shall not exceed the amount actually paid by the User to obtain the Mod. The Mod is free software, and such amount is zero. If the foregoing limitation is held unreasonable or unenforceable by a competent people&#x27;s court, then, for each event, the liability of the Licensor and its Contributors shall be limited to the direct losses actually suffered by the User as a result, and shall not exceed RMB 500 in aggregate; this cap does not apply to the excepted circumstances set out in this Article.</strong></p>
+  <p class="clause key"><strong>The foregoing disclaimers and limitations of liability do not apply to: (i) loss of the User&#x27;s property caused by the intentional misconduct or gross negligence of the Licensor or its responsible personnel; (ii) personal injury to the User caused by the acts of the Licensor or its responsible personnel; or (iii) circumstances where mandatory provisions of law prohibit such exclusion or limitation.</strong></p>
+  <p class="clause key"><strong>The User confirms that it has paid sufficient attention to and understands all of this Article and agrees that such terms are a precondition for the Licensor&#x27;s provision of the Mod; provided that this Article does not limit the User&#x27;s rights under GPL-3.0-or-later or the MIT License, nor exempt the Licensor from its obligations under the Open-Source Licenses.</strong></p>
+</section>
+<section class="article" id="art-17">
+  <h3><span class="art-no">Article 17</span><span>Liability for Breach</span><a class="anchor" href="#art-17" aria-label="Article 17">#</a></h3>
+  <p class="clause key"><strong>If the User breaches <a class="xref" href="#art-7">Article 7</a> or <a class="xref" href="#art-15">Article 15</a> of this Agreement by removing attributions, passing itself off as official, misappropriating names or logos, or similar conduct, the User shall immediately cease the infringement, eliminate the adverse effects, and compensate the Licensor for the direct losses suffered thereby and the reasonable expenses incurred by the Licensor to stop the breach and safeguard its rights (including but not limited to attorneys&#x27; fees, notarization fees, litigation costs and travel expenses).</strong></p>
+  <p class="clause key"><strong>If the User redistributes the Mod in breach of GPL-3.0-or-later or the MIT License, the authorization obtained by the User under that license shall be handled in accordance with its terms; the Licensor has the right to require the User to cease the infringement, eliminate the adverse effects and compensate for losses.</strong></p>
+  <p class="clause key"><strong>If the User&#x27;s breach of this Agreement causes damage to a third-party rights holder, the User shall bear sole responsibility; if the Licensor is thereby claimed against or sued by a third party, the Licensor has the right to recover from the User the compensation, settlement amounts, attorneys&#x27; fees, notarization fees and other reasonable defense expenses incurred.</strong></p>
+  <p class="clause">If the User breaches this Agreement, the Licensor has the right to require the User to cease the infringement, eliminate the adverse effects, compensate for losses and assume other civil liabilities; matters not provided for herein shall be handled in accordance with the relevant laws of the People&#x27;s Republic of China.</p>
+</section>
+<section class="article" id="art-18">
+  <h3><span class="art-no">Article 18</span><span>Force Majeure and Upstream Changes</span><a class="anchor" href="#art-18" aria-label="Article 18">#</a></h3>
+  <p class="clause key"><strong>If this Agreement cannot be performed due to objective circumstances that are unforeseeable, unavoidable and insurmountable, such as earthquakes, floods, war, epidemics, government actions, network attacks or power outages, the party affected by force majeure shall not be liable for breach, but shall notify the other party within 5 days after the obstacle is removed and provide corresponding evidence within 15 days from the date of notice.</strong></p>
+  <p class="clause key"><strong>Updates, discontinuation of maintenance or interface changes by upstream software such as Minecraft, MTR, Architectury API, Fabric API, Forge, NeoForge or the upstream Tianjin Metro mod that prevent the Mod from running normally or require refactoring do not constitute force majeure; the Licensor shall not be liable for breach on such grounds but shall explain the situation through the Project Repository within a reasonable period.</strong></p>
+  <p class="clause key"><strong>If the Mod cannot continue to be distributed because the project hosting platform terminates its services or the repository is blocked or deleted, the Licensor shall not be liable for breach; provided that the User may still obtain the Corresponding Source from other lawful channels in accordance with the Open-Source Licenses.</strong></p>
+  <p class="clause">License changes or discontinuation of maintenance by the Upstream Mod in respect of its own content shall not affect the rights already acquired by the User in Class A Files under the MIT License.</p>
+</section>
+<section class="article" id="art-19">
+  <h3><span class="art-no">Article 19</span><span>Rescission and Termination of the Agreement</span><a class="anchor" href="#art-19" aria-label="Article 19">#</a></h3>
+  <p class="clause">The User may stop using and uninstall the Mod at any time. This Agreement terminates on the date the User stops using the Mod and deletes all copies under its control, provided that <a class="xref" href="#art-5">Article 5</a>, <a class="xref" href="#art-6">Article 6</a>, <a class="xref" href="#art-7">Article 7</a>, <a class="xref" href="#art-15">Article 15</a>, <a class="xref" href="#art-16">Article 16</a>, <a class="xref" href="#art-17">Article 17</a> and <a class="xref" href="#art-20">Article 20</a> survive termination.</p>
+  <p class="clause key"><strong>If the User breaches this Agreement and fails to cure the breach within 15 days after notice from the Licensor in the manner set out in <a class="xref" href="#art-21">Article 21</a>, the Licensor has the right to terminate this Agreement by notice. Upon termination, the User shall stop using and delete all copies of the Mod under its control; provided that termination of this Agreement does not affect rights already acquired by the User under the MIT License or GPL-3.0-or-later, nor terminate the authorization obtained thereunder.</strong></p>
+  <p class="clause">If the Licensor stops maintaining or distributing the Mod, this Agreement shall not affect the licenses already obtained by the User, and the User may continue to use the copies and source code it has lawfully obtained under the respective Open-Source Licenses.</p>
+  <p class="clause">Termination and reinstatement of an Open-Source License shall be governed solely by the terms of that license and shall not be automatically terminated or reinstated by the rescission of this Agreement.</p>
+</section>
+</section>
+<section class="chapter" id="ch-7">
+<h2>Chapter 7 — Dispute Resolution and Miscellaneous</h2>
+<section class="article" id="art-20">
+  <h3><span class="art-no">Article 20</span><span>Governing Law and Dispute Resolution</span><a class="anchor" href="#art-20" aria-label="Article 20">#</a></h3>
+  <p class="clause">The formation, validity, interpretation, performance and dispute resolution of this Agreement shall be governed by the laws of the People&#x27;s Republic of China (excluding its conflict-of-laws rules).</p>
+  <p class="clause key"><strong>Any dispute arising from or in connection with this Agreement shall first be resolved through friendly negotiation; if negotiation fails, either party has the right to bring a lawsuit before the competent people&#x27;s court at the defendant&#x27;s domicile.</strong></p>
+  <p class="clause">The provisions of this Agreement on dispute resolution do not affect the litigation rights enjoyed by the User under the mandatory provisions of the laws of its jurisdiction, nor the rights enjoyed by the User under the Open-Source Licenses.</p>
+</section>
+<section class="article" id="art-21">
+  <h3><span class="art-no">Article 21</span><span>Notices and Service</span><a class="anchor" href="#art-21" aria-label="Article 21">#</a></h3>
+  <p class="clause key"><strong>Where the Licensor gives notice to the User through the announcement section, release page or version release notes of the Project Repository, the notice is deemed served on the date of publication, without the need to send paper documents to the User.</strong></p>
+  <p class="clause key"><strong>Where the User gives notice to the Licensor, it shall submit the notice through the issue feedback channel of the Project Repository; the date the Licensor receives such feedback is deemed the date of service. Contact details provided by the User in the feedback are used solely for this communication and do not constitute confirmation of a service address.</strong></p>
+  <p class="clause">Notices concerning open-source license compliance or infringement shall be accompanied by proof of rights, the specific location of the allegedly infringing content and a statement of truthfulness.</p>
+</section>
+<section class="article" id="art-22">
+  <h3><span class="art-no">Article 22</span><span>Effectiveness, Counterparts and Miscellaneous</span><a class="anchor" href="#art-22" aria-label="Article 22">#</a></h3>
+  <p class="clause">This Agreement takes effect on the date the User downloads, installs, runs, modifies or redistributes the Mod and remains in effect until the User stops using the Mod and deletes all copies under its control, except for the surviving provisions set out in <a class="xref" href="#art-19">Article 19</a>.</p>
+  <p class="clause">This Agreement is concluded in electronic form, and the version published by the Licensor in the Project Repository is the official text. If a copy printed or saved by the User is inconsistent with the version published in the Project Repository, the version published in the Project Repository prevails.</p>
+  <p class="clause">If any provision of this Agreement is held invalid or unenforceable by a people&#x27;s court or arbitral institution, the validity of the remaining provisions shall not be affected; such provision shall be modified to the extent necessary to give effect to its original intent.</p>
+  <p class="clause">This Agreement (including the Appendices) constitutes the entire agreement between the parties concerning the matters set out herein and supersedes all prior oral or written statements on the same subject matter; provided that the licenses granted by GPL-3.0-or-later and the MIT License with respect to the source code, resource files and third-party components are unaffected, and the terms of such licenses prevail over this Agreement.</p>
+  <p class="clause">Matters not provided for in this Agreement shall be handled in accordance with the relevant laws of the People&#x27;s Republic of China; if supplementary explanations published by the Licensor in the Project Repository are inconsistent with this Agreement, this Agreement prevails, provided that the Open-Source Licenses are not violated.</p>
+  <p class="clause">This Agreement is concluded and interpreted in Chinese; any translation into other languages is for reference only, and the Chinese text prevails in case of inconsistency. The official texts of the Open-Source Licenses are their officially published texts.</p>
+  <p class="clause">The headings of the provisions of this Agreement are for convenience of reading only and shall not affect their interpretation.</p>
+</section>
+</section>
+
+  <section class="appendices" id="attachments">
+    <h2 class="appendices-title">Appendices</h2>
+    <p class="appendices-sub">3 items · Having the same effect as the main text</p>
+    <section class="appendix" id="att-1">
+<p class="appendix-badge">Appendix 1</p>
+<h2>Runtime Environment and Support Scope</h2>
+<p class="clause">The Minecraft versions, loaders and dependency ranges supported by the Mod are set out below. The Mod is a client-and-server mod; when installed on a server, both ends must be installed. The Licensor makes no warranty as to the results of running the Mod outside this table.</p>
+<div class="table-wrap"><table><thead><tr><th>Minecraft Version</th><th>Loader</th><th>MTR Dependency</th><th>Java Requirement</th></tr></thead><tbody><tr><td>1.16.5</td><td>Fabric / Forge</td><td>MTR 3.2.2</td><td>Java 16+</td></tr><tr><td>1.17.1</td><td>Fabric / Forge</td><td>MTR 3.2.2</td><td>Java 16+</td></tr><tr><td>1.18.2</td><td>Fabric / Forge</td><td>MTR 3.2.2</td><td>Java 16+</td></tr><tr><td>1.19.2</td><td>Fabric / Forge</td><td>MTR 3.2.2</td><td>Java 16+</td></tr><tr><td>1.19.4</td><td>Fabric / Forge</td><td>MTR 3.2.2</td><td>Java 16+</td></tr><tr><td>1.20.1</td><td>Fabric / Forge</td><td>MTR 3.x compatible fork (e.g. YMTR)</td><td>Java 17+</td></tr><tr><td>1.21.1</td><td>Fabric / NeoForge</td><td>NeoMTR 300.x</td><td>Java 21+</td></tr></tbody></table></div>
+<p class="att-note">Build artifacts are released separately by loader, Minecraft version and mod version. The version ranges of dependency components are governed by the mod metadata files accompanying the Mod; the availability of MTR compatible forks may change with upstream updates.</p>
+</section>
+<section class="appendix" id="att-2">
+<p class="appendix-badge">Appendix 2</p>
+<h2>Rights Holders, Contributors and Acknowledgements</h2>
+<p class="clause">The ownership and attribution of the Mod are set out below. Contributors and acknowledged persons retain their respective rights within the scope of their contributions and are not deemed licensors under this Agreement.</p>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th>Attribution</th><th>Notes</th></tr></thead><tbody><tr><td>Upstream mod author</td><td>ZiYueCommentary (子悦解说)</td><td>Author of the original Tianjin Metro mod; upstream MIT rights holder; has authorized the porting and publication of this port</td></tr><tr><td>Author of this port (Licensor)</td><td>攸宁 (__YouNing__)</td><td>Copyright owner of the additions and modifications in this port; GPL-3.0-or-later</td></tr><tr><td>Contributor</td><td>厦航在拍车的无名机长</td><td>Contributor</td></tr><tr><td>Special thanks</td><td>江兴城、临岚工艺</td><td>Provided feedback and testing support; no claim of rights</td></tr></tbody></table></div>
+<p class="att-note">This Mod is ported and refactored from the upstream Tianjin Metro mod and has obtained the Upstream Mod author&#x27;s authorization for porting and publication; such authorization does not make this Mod an official upstream version, nor does it indicate endorsement or backing by the MTR project or the rail transit operators of Tianjin. The author fields in the mod metadata list both upstream attributions and attributions for this port; specific ownership and license application are governed by <a class="xref" href="#att-3">Appendix 3</a> and the license files in the Project Repository.</p>
+</section>
+<section class="appendix" id="att-3">
+<p class="appendix-badge">Appendix 3</p>
+<h2>License Classification and Third-Party Components</h2>
+<p class="clause">The Mod is a mixed-licence project; different classes of files are subject to different licenses. SPDX-License-Identifier: MIT AND GPL-3.0-or-later. Per-file attribution is set out in LICENSING.md and licensing/file-map.txt in the Project Repository.</p>
+<div class="table-wrap"><table><thead><tr><th>Class</th><th>Scope</th><th>Count (logical files)</th><th>License</th><th>Key Points for Redistribution</th></tr></thead><tbody><tr><td>Class A</td><td>Upstream resource files taken directly and unmodified</td><td>245</td><td>MIT</td><td>Retain copyright notices and MIT license text</td></tr><tr><td>Class B</td><td>Upstream files modified by this port</td><td>729 (Java 148, resources 581)</td><td>GPL-3.0-or-later (upstream MIT notices retained)</td><td>Provide Corresponding Source and retain MIT notices</td></tr><tr><td>Class C</td><td>Files newly added by this port</td><td>166 (Java 59, resources 107)</td><td>GPL-3.0-or-later</td><td>Provide Corresponding Source</td></tr><tr><td>Whole</td><td>The distribution as a whole (combined work)</td><td>—</td><td>GPL-3.0-or-later (MIT notices retained)</td><td>Include GPL and MIT license texts</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Dependency Component (not distributed with the Mod)</th><th>License</th><th>Notes</th></tr></thead><tbody><tr><td>Minecraft</td><td>Minecraft EULA</td><td>Runtime platform; a genuine copy must be purchased separately</td></tr><tr><td>Minecraft Transit Railway (MTR)</td><td>MIT</td><td>Required dependency; 1.21.1 uses NeoMTR 300.x, 1.20.1 uses an MTR 3.x compatible fork</td></tr><tr><td>Architectury API</td><td>LGPL-3.0 (subject to its official statements)</td><td>Cross-platform build and runtime dependency</td></tr><tr><td>Fabric API / Fabric Loader</td><td>Apache-2.0 (subject to its official statements)</td><td>Fabric platform dependency / loader</td></tr><tr><td>Forge</td><td>LGPL-2.1 (subject to its official statements)</td><td>Forge platform loader</td></tr><tr><td>NeoForge</td><td>LGPL-2.1 (subject to its official statements)</td><td>NeoForge platform loader (1.21.1)</td></tr><tr><td>Cloth Config</td><td>LGPL-3.0 (subject to its official statements)</td><td>Optional config screen dependency</td></tr><tr><td>Mod Menu</td><td>MIT (subject to its official statements)</td><td>Optional mod menu integration</td></tr></tbody></table></div>
+<p class="att-note">Note 1: The counts above are those at the time the Project Repository generated its license map and may change with version updates; LICENSING.md and licensing/file-map.txt prevail. The MIT License for Class A Files and the GPL-3.0-or-later license for Class B and C Files and the distribution as a whole are governed by the full license texts accompanying the Project Repository.</p>
+<p class="att-note">Note 2: Third-party Dependency Components are not distributed with the Mod; the license information in the table above is for reference only and is ultimately subject to the official statements of each component&#x27;s rights holder. The MTR project is licensed under the MIT License; the names and logos of Minecraft, Mojang, Microsoft, MTR and the like are not licensed for trademark use by the foregoing licenses.</p>
+</section>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>© 2026 YouNing (__YouNing__) · This Agreement is an electronic text; the version published in the Project Repository prevails</p>
+    <p class="footer-meta">
+      <a href="https://github.com/YouNing2233/Tianjin-Metro-MTR3-Adapted-Edition/issues" target="_blank" rel="noopener noreferrer">Issue Tracker</a>
+      <span>·</span>
+      <span>Last updated: December 20, 2026</span>
+      <span>·</span>
+      <a href="tjmetro.html" hreflang="zh-CN" lang="zh-CN">简体中文</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
