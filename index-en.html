@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>User Agreement Center · LTEDC / USE / TJM3</title>
+<title>YRS Legal Center · LTEDC / USE / TJM3</title>
 <style>*,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:#ffffff;color:#0d0d0d;font-family:"Söhne","Inter","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
@@ -102,13 +102,6 @@ h1{margin:14px 0 16px;font-size:clamp(32px,4.4vw,44px);line-height:1.15;letter-s
   .footer-inner{padding:20px 20px 32px;flex-direction:column}
 }
 
-@media print{
-  .site-header{position:static}
-  main{padding-top:24px}
-  .toc{display:none}
-  a{text-decoration:none}
-  .clause.key,.callout,.appendix,.article{break-inside:avoid}
-}
 /* ---------- portal ---------- */
 .portal-lead{margin:18px 0 0;font-size:17px;line-height:1.7;color:#4c4c59;max-width:680px}
 .doc-list{margin:36px 0 0;border:1px solid #e5e5e5;border-radius:12px;overflow:hidden;background:#ffffff}
@@ -124,6 +117,37 @@ h1{margin:14px 0 16px;font-size:clamp(32px,4.4vw,44px);line-height:1.15;letter-s
   .doc-item{padding:18px 16px}
   .doc-item h2{font-size:16px}
   .doc-meta-row .read{margin-left:0}
+}
+/* ---------- desktop layout >=1024px ---------- */
+@media (min-width:1024px){
+  .site-header{height:68px}
+  .header-inner{max-width:1120px;height:68px;padding:0 32px}
+  .brand{font-size:16px}
+  .back-link{padding:6px 12px;margin-right:-12px;border-radius:8px;transition:background .15s}
+  .back-link:hover{background:#f7f7f8;text-decoration:none}
+  main{max-width:1120px;padding:80px 32px 112px}
+  .eyebrow{font-size:13.5px}
+  h1{font-size:clamp(40px,4.2vw,56px);line-height:1.08;margin:16px 0 0}
+  .portal-lead{margin-top:22px;font-size:18px;line-height:1.7;max-width:720px}
+  .doc-list{margin-top:48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;border:0;border-radius:0;overflow:visible;background:transparent}
+  .doc-item{display:flex;flex-direction:column;padding:28px 26px 24px;border:1px solid #e5e5e5;border-radius:14px;transition:border-color .18s,box-shadow .18s,transform .18s}
+  .doc-item:last-child{border-bottom:1px solid #e5e5e5}
+  .doc-item:hover{background:#ffffff;border-color:#c9c9d3;box-shadow:0 12px 30px rgba(13,13,13,.07);transform:translateY(-2px)}
+  .doc-item h2{margin:0 0 10px;font-size:19px;line-height:1.4}
+  .doc-item p{margin:0 0 22px;font-size:14.5px;line-height:1.7}
+  .doc-meta-row{margin-top:auto;flex-direction:column;align-items:flex-start;gap:14px;padding-top:18px;border-top:1px solid #efefef;font-size:12.5px;line-height:1.65}
+  .doc-meta-row .read{margin-left:0;font-size:13.5px}
+  .site-footer{margin-top:112px}
+  .footer-inner{max-width:1120px;padding:28px 32px 44px}
+}
+
+@media print{
+  .site-header{position:static}
+  main{display:block;max-width:none;padding-top:24px}
+  .doc-list{display:block;border:1px solid #e5e5e5;border-radius:8px;gap:0}
+  .doc-item{display:block;border:0;border-bottom:1px solid #efefef;border-radius:0;padding:12px 14px}
+  .doc-item:last-child{border-bottom:0}
+  .doc-meta-row .read{display:none}
 }
 </style>
 </head>
@@ -142,7 +166,7 @@ h1{margin:14px 0 16px;font-size:clamp(32px,4.4vw,44px);line-height:1.15;letter-s
 <main>
   <header class="doc-header">
     <p class="eyebrow">Legal & Agreements</p>
-    <h1>User Agreement Center</h1>
+    <h1>YRS Legal Center</h1>
     <p class="portal-lead">Browse the User Agreements for the mods of YouNing's Rail Studio in one place.</p>
   </header>
 
