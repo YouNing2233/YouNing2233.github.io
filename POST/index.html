@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YRS版本动态</title>
+<meta name="theme-color" content="#ffffff">
+<style>
+  :root{
+    --blue:#0a6cff;
+    --blue-dark:#0053d6;
+    --blue-soft:#eaf2ff;
+    --red:#cf0a2c;
+    --red-soft:#fff0f2;
+    --text:#1c1f23;
+    --text-2:#5b616b;
+    --text-3:#8b919b;
+    --line:#e8eaee;
+    --bg:#f4f6f9;
+    --card:#ffffff;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(20,30,50,.04),0 6px 22px rgba(20,30,50,.045);
+    --shadow-hover:0 2px 6px rgba(20,30,50,.06),0 12px 32px rgba(20,30,50,.09);
+    --alpha:#e07a13;
+    --alpha-soft:#fff4e5;
+    --beta:#0a6cff;
+    --beta-soft:#eaf2ff;
+    --public:#12885b;
+    --public-soft:#e7f7ef;
+    --changelog:#7056d8;
+    --changelog-soft:#f1edff;
+    --notice:#5b616b;
+    --notice-soft:#f0f2f5;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;
+    font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  button,input{font:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+  svg{display:block}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+  /* header */
+  .site-header{
+    position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);
+    backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{height:62px;display:flex;align-items:center;gap:26px}
+  .brand{display:flex;align-items:center;gap:10px;flex:none}
+  .brand-mark{
+    width:34px;height:34px;border-radius:10px;background:var(--red);
+    display:grid;place-items:center;color:#fff;box-shadow:0 2px 8px rgba(207,10,44,.22);
+  }
+  .brand-txt strong{display:block;font-size:15px;letter-spacing:.2px;line-height:1.25}
+  .brand-txt span{display:block;font-size:11px;color:var(--text-3);line-height:1.4}
+  .top-nav{display:flex;align-items:center;gap:4px;flex:1;min-width:0}
+  .top-nav a{
+    padding:7px 13px;border-radius:9px;color:var(--text-2);font-size:13.5px;white-space:nowrap;
+    transition:background .18s,color .18s;
+  }
+  .top-nav a:hover{background:#f2f4f8;color:var(--text)}
+  .top-nav a.is-active{background:var(--blue-soft);color:var(--blue-dark);font-weight:600}
+  .header-tools{display:flex;align-items:center;gap:10px;flex:none}
+  .search{
+    display:flex;align-items:center;gap:7px;width:212px;height:34px;padding:0 11px;
+    background:#f3f5f8;border:1px solid transparent;border-radius:9px;color:var(--text-3);
+    transition:border-color .18s,background .18s;
+  }
+  .search:focus-within{background:#fff;border-color:var(--blue)}
+  .search input{border:0;outline:0;background:transparent;width:100%;color:var(--text);font-size:13px}
+  .search input::placeholder{color:var(--text-3)}
+  .kbd{font-size:10.5px;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--text-3);line-height:17px;background:#fff}
+  .icon-link{
+    width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:var(--text-2);
+    border:1px solid var(--line);background:#fff;transition:color .18s,border-color .18s;
+  }
+  .icon-link:hover{color:var(--blue);border-color:#c9dbff}
+
+  /* layout */
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:24px;padding-top:24px;padding-bottom:56px;align-items:start}
+  .feed{min-width:0}
+  .rail{position:sticky;top:86px;display:flex;flex-direction:column;gap:16px;max-height:calc(100vh - 104px);overflow-y:auto;padding-right:2px}
+
+  /* hero */
+  .hero{
+    position:relative;overflow:hidden;border-radius:18px;color:#fff;padding:30px 32px;
+    background:linear-gradient(115deg,#0a59f7 0%,#2f7bff 48%,#5b9bff 100%);
+    box-shadow:0 10px 30px rgba(10,89,247,.18);
+  }
+  .hero::after{
+    content:"";position:absolute;right:-70px;top:-120px;width:340px;height:340px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.18),rgba(255,255,255,0) 68%);pointer-events:none;
+  }
+  .hero::before{
+    content:"";position:absolute;right:74px;bottom:-150px;width:260px;height:260px;border:1px solid rgba(255,255,255,.16);
+    border-radius:50%;pointer-events:none;
+  }
+  .hero-inner{position:relative;z-index:1;max-width:640px}
+  .hero-eyebrow{
+    display:inline-flex;align-items:center;gap:7px;font-size:11.5px;letter-spacing:.6px;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24);
+    padding:4px 11px;border-radius:99px;margin-bottom:14px;
+  }
+  .hero h1{margin:0 0 8px;font-size:27px;line-height:1.35;font-weight:700;letter-spacing:.3px}
+  .hero p{margin:0;color:rgba(255,255,255,.9);font-size:13.5px;line-height:1.8}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .hero-stat{
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);border-radius:10px;
+    padding:7px 13px;min-width:104px;
+  }
+  .hero-stat span{display:block;font-size:10.5px;color:rgba(255,255,255,.78);letter-spacing:.3px}
+  .hero-stat strong{display:block;font-size:15px;line-height:1.5;font-weight:650}
+
+  /* channels */
+  .channels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+  .channel{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;
+    box-shadow:var(--shadow);display:flex;gap:11px;align-items:flex-start;
+  }
+  .channel-dot{width:9px;height:9px;border-radius:50%;margin-top:7px;flex:none;box-shadow:0 0 0 4px rgba(0,0,0,.03)}
+  .channel[data-state="on"] .channel-dot{background:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
+  .channel[data-state="plan"] .channel-dot{background:#c1c7d0}
+  .channel[data-state="off"] .channel-dot{background:#dfe3e9}
+  .channel h3{margin:0;font-size:13.5px;font-weight:650}
+  .channel p{margin:2px 0 0;font-size:12px;color:var(--text-3);line-height:1.6}
+  .channel-tag{margin-left:auto;font-size:11px;padding:2px 8px;border-radius:6px;background:#f4f6f9;color:var(--text-3);white-space:nowrap;align-self:flex-start}
+  .channel[data-state="on"] .channel-tag{background:var(--blue-soft);color:var(--blue-dark)}
+
+  /* filter bar */
+  .filter-bar{
+    display:flex;align-items:center;gap:8px;margin:22px 0 14px;flex-wrap:wrap;
+  }
+  .filter-scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:2px}
+  .filter-scroll::-webkit-scrollbar{display:none}
+  .chip{
+    flex:none;border:1px solid var(--line);background:#fff;color:var(--text-2);
+    padding:6px 14px;border-radius:99px;font-size:13px;white-space:nowrap;
+    transition:all .18s;
+  }
+  .chip:hover{border-color:#bcd4ff;color:var(--blue-dark)}
+  .chip.is-active{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600;box-shadow:0 3px 10px rgba(10,108,255,.22)}
+  .result-count{font-size:12px;color:var(--text-3);white-space:nowrap;padding-right:4px}
+  .result-count b{color:var(--text-2);font-weight:600}
+
+  /* project filter */
+  .project-bar{display:flex;align-items:center;gap:10px;margin:0 0 4px}
+  .project-bar-label{font-size:12px;color:var(--text-3);flex:none;padding-left:2px}
+  .project-scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1;padding:2px}
+  .project-scroll::-webkit-scrollbar{display:none}
+  .project-chip{
+    flex:none;display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:9px;
+    border:1px solid var(--line);background:#fff;color:var(--text-2);font-size:12.5px;white-space:nowrap;
+    transition:all .18s;
+  }
+  .project-chip:hover{border-color:#bcd4ff;color:var(--blue-dark)}
+  .project-chip .pc-dot{width:7px;height:7px;border-radius:50%;background:var(--blue);flex:none}
+  .project-chip .pc-num{font-size:11px;color:var(--text-3);background:#f3f5f8;border-radius:5px;padding:0 5px}
+  .project-chip.is-active{background:var(--blue-soft);border-color:#bcd4ff;color:var(--blue-dark);font-weight:600}
+  .project-chip.is-active .pc-num{background:#fff;color:var(--blue-dark)}
+  .project-badge{font-size:11.5px;color:var(--text-2);background:#f3f5f8;padding:3px 9px;border-radius:6px}
+  .project-badge b{font-weight:650;color:var(--text)}
+  .rail{scrollbar-width:thin}
+
+  /* posts */
+  .post-list{display:flex;flex-direction:column;gap:14px}
+  .post{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:20px 22px;position:relative;overflow:hidden;
+    transition:box-shadow .2s,border-color .2s,transform .2s;
+    scroll-margin-top:82px;
+  }
+  .post:hover{box-shadow:var(--shadow-hover)}
+  .post::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent,#dfe3e9)}
+  .post[data-type="alpha"]{--accent:var(--alpha)}
+  .post[data-type="beta"]{--accent:var(--beta)}
+  .post[data-type="public"]{--accent:var(--public)}
+  .post[data-type="changelog"]{--accent:var(--changelog)}
+  .post[data-type="notice"]{--accent:#c1c7d0}
+  .post.is-target{border-color:#bcd4ff;box-shadow:0 0 0 3px rgba(10,108,255,.09),var(--shadow-hover)}
+  .post-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .badge{
+    font-size:11.5px;font-weight:650;letter-spacing:.2px;padding:3px 10px;border-radius:6px;
+    background:var(--soft,var(--notice-soft));color:var(--tone,var(--notice));
+  }
+  .post[data-type="alpha"] .badge{--soft:var(--alpha-soft);--tone:var(--alpha)}
+  .post[data-type="beta"] .badge{--soft:var(--beta-soft);--tone:var(--beta)}
+  .post[data-type="public"] .badge{--soft:var(--public-soft);--tone:var(--public)}
+  .post[data-type="changelog"] .badge{--soft:var(--changelog-soft);--tone:var(--changelog)}
+  .pin{font-size:11.5px;color:var(--red);background:var(--red-soft);padding:3px 9px;border-radius:6px;font-weight:600}
+  .draft{font-size:11.5px;color:var(--text-3);background:#f3f5f8;padding:3px 9px;border-radius:6px}
+  .post-date{margin-left:auto;font-size:12px;color:var(--text-3);font-variant-numeric:tabular-nums}
+  .post h2{margin:0 0 7px;font-size:19px;line-height:1.5;font-weight:680;letter-spacing:.1px}
+  .post-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--text-3);margin-bottom:12px}
+  .post-meta span{display:inline-flex;align-items:center;gap:5px}
+  .post-meta code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11.5px;background:#f3f5f8;padding:1px 5px;border-radius:4px;color:var(--text-2)}
+  .post-excerpt{margin:0;color:var(--text-2);font-size:13.5px;line-height:1.85}
+  .post-body{display:none;margin-top:16px;border-top:1px dashed var(--line);padding-top:16px}
+  .post.is-open .post-body{display:block}
+  .post-body p{margin:0 0 12px;color:var(--text-2);font-size:13.5px;line-height:1.9}
+  .post-body h3{
+    margin:18px 0 8px;font-size:13.5px;font-weight:650;color:var(--text);
+    display:flex;align-items:center;gap:8px;
+  }
+  .post-body h3::before{content:"";width:3px;height:13px;border-radius:2px;background:var(--accent,#c1c7d0)}
+  .post-body h3:first-child{margin-top:0}
+  .log-list{margin:0 0 4px;padding:0;list-style:none}
+  .log-list li{position:relative;padding:3px 0 3px 18px;color:var(--text-2);font-size:13.5px;line-height:1.8}
+  .log-list li::before{content:"";position:absolute;left:4px;top:13px;width:5px;height:5px;border-radius:50%;background:var(--accent,#c1c7d0)}
+  .callout{
+    display:flex;gap:10px;background:#f7f9fc;border:1px solid var(--line);border-left:3px solid var(--blue);
+    border-radius:9px;padding:11px 14px;margin:14px 0;font-size:12.8px;color:var(--text-2);line-height:1.8;
+  }
+  .callout.warn{background:#fff8f1;border-left-color:var(--alpha);border-color:#f6e6cf}
+  .callout .co-tag{flex:none;font-weight:650;color:var(--blue-dark)}
+  .callout.warn .co-tag{color:var(--alpha)}
+  .spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin:6px 0 4px}
+  .spec-grid div{display:flex;gap:8px;font-size:13px;border-bottom:1px dashed var(--line);padding:5px 0}
+  .spec-grid dt{color:var(--text-3);flex:none;min-width:72px}
+  .spec-grid dd{margin:0;color:var(--text)}
+  .post-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+  .btn{
+    display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:9px;font-size:13px;
+    border:1px solid var(--line);background:#fff;color:var(--text-2);transition:all .18s;
+  }
+  .btn:hover{border-color:#bcd4ff;color:var(--blue-dark);background:#f8fbff}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+  .btn.primary:hover{background:var(--blue-dark);border-color:var(--blue-dark);color:#fff}
+  .btn.disabled{opacity:.55;cursor:not-allowed;pointer-events:none}
+  .post-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:15px}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+  .tag{font-size:11.5px;color:var(--text-3);background:#f4f6f9;border-radius:5px;padding:2px 8px}
+  .read-more{
+    border:0;background:transparent;color:var(--blue);font-size:13px;font-weight:600;
+    padding:5px 2px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  }
+  .read-more:hover{color:var(--blue-dark)}
+  .read-more svg{transition:transform .2s}
+  .post.is-open .read-more svg{transform:rotate(180deg)}
+  .empty{
+    display:none;background:#fff;border:1px dashed #d7dce4;border-radius:var(--radius);
+    padding:44px 20px;text-align:center;color:var(--text-3);
+  }
+  .empty strong{display:block;color:var(--text-2);font-size:15px;margin-bottom:6px;font-weight:600}
+  .empty.is-shown{display:block}
+
+  /* rail */
+  .rail-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:17px 18px;box-shadow:var(--shadow)}
+  .rail-card h3{margin:0 0 12px;font-size:13.5px;font-weight:650;display:flex;align-items:center;gap:8px}
+  .rail-card h3 svg{color:var(--text-3)}
+  .ver-head{display:flex;align-items:baseline;gap:9px;margin-bottom:4px}
+  .ver-head strong{font-size:22px;letter-spacing:.2px;line-height:1.3}
+  .ver-head span{font-size:11.5px;color:#fff;background:var(--blue);border-radius:5px;padding:2px 7px;font-weight:600}
+  .ver-sub{font-size:12px;color:var(--text-3);margin:0 0 13px}
+  .kv{margin:0}
+  .kv div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px dashed var(--line);font-size:12.5px}
+  .kv dt{color:var(--text-3);flex:none}
+  .kv dd{margin:0;text-align:right;color:var(--text-2)}
+  .timeline{list-style:none;margin:0;padding:0 0 0 3px}
+  .timeline li{position:relative;padding:0 0 16px 19px;border-left:1px solid var(--line)}
+  .timeline li:last-child{border-left-color:transparent;padding-bottom:0}
+  .timeline li::before{
+    content:"";position:absolute;left:-5px;top:5px;width:9px;height:9px;border-radius:50%;
+    background:#d7dce4;border:2px solid #fff;box-sizing:content-box;
+  }
+  .timeline li.is-now::before{background:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+  .timeline strong{display:block;font-size:12.8px;font-weight:600;line-height:1.5}
+  .timeline span{display:block;font-size:11.5px;color:var(--text-3)}
+  .rail-links{display:flex;flex-direction:column;gap:2px}
+  .rail-links a{
+    display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:8px;font-size:13px;color:var(--text-2);
+    transition:background .18s,color .18s;
+  }
+  .rail-links a:hover{background:#f5f8ff;color:var(--blue-dark)}
+  .rail-links a .ext{margin-left:auto;color:var(--text-3)}
+  .rail-note{font-size:12px;color:var(--text-3);line-height:1.8;margin:0}
+
+  /* footer */
+  .site-footer{border-top:1px solid var(--line);background:#fff}
+  .footer-inner{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;padding:20px 0;font-size:12px;color:var(--text-3)}
+  .footer-inner a:hover{color:var(--blue)}
+  .footer-inner p{margin:0}
+
+  @media (max-width:1100px){
+    .layout{grid-template-columns:minmax(0,1fr);gap:20px}
+    .rail{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .rail-card{break-inside:avoid}
+  }
+  @media (max-width:820px){
+    .wrap{padding:0 18px}
+    .top-nav{display:none}
+    .header-inner{gap:12px;height:58px}
+    .search{width:auto;flex:1}
+    .kbd{display:none}
+    .hero{padding:24px 22px}
+    .hero h1{font-size:23px}
+    .channels{grid-template-columns:1fr;gap:9px}
+    .channel{padding:11px 14px}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 14px}
+    .brand-txt span{display:none}
+    .brand-txt strong{font-size:14px}
+    .brand-mark{width:32px;height:32px}
+    .header-tools .icon-link{display:none}
+    .search{height:32px}
+    .layout{padding-top:16px}
+    .hero{border-radius:14px;padding:22px 18px}
+    .hero::before{display:none}
+    .hero-stats{gap:7px}
+    .hero-stat{min-width:0;flex:1;padding:6px 10px}
+    .hero-stat strong{font-size:13px}
+    .post{padding:17px 16px}
+    .post h2{font-size:17px}
+    .post-date{margin-left:0;width:100%}
+    .spec-grid{grid-template-columns:1fr}
+    .rail{grid-template-columns:1fr}
+    .filter-bar{margin-top:18px}
+    .result-count{display:none}
+    .post-actions .btn{flex:1;justify-content:center}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important;animation:none!important}
+  }
+  @media print{
+    .site-header,.filter-bar,.rail,.read-more,.post-actions,.site-footer{display:none!important}
+    body{background:#fff}
+    .layout{display:block;padding:0}
+    .post-body{display:block!important}
+    .post{box-shadow:none;break-inside:avoid;border:1px solid #ddd}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="官方发布首页">
+      <span class="brand-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4.5 7.5h15M4.5 16.5h15"/><circle cx="12" cy="12" r="9.2"/></svg></span>
+      <span class="brand-txt"><strong>YRS工作室</strong></span>
+    </a>
+
+    <nav class="top-nav" aria-label="栏目导航">
+      <a href="#feed" data-filter="all" class="is-active" aria-current="page">全部动态</a>
+      <a href="#feed" data-filter="changelog">更新日志</a>
+      <a href="#feed" data-filter="beta">内测计划</a>
+      <a href="#feed" data-filter="notice">公告</a>
+    </nav>
+
+    <div class="header-tools">
+      <label class="search" for="searchInput">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="M16 16l4.5 4.5"/></svg>
+        <input id="searchInput" type="search" placeholder="搜索版本、标题或内容" aria-label="搜索帖子" autocomplete="off">
+        <span class="kbd" aria-hidden="true">/</span>
+      </label>
+      <a class="icon-link" href="https://github.com/YouNing2233" target="_blank" rel="noopener noreferrer" aria-label="GitHub 主页">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.76.4-1.27.74-1.56-2.55-.3-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.2-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.75.81 1.2 1.84 1.2 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout" id="feed">
+
+  <main class="feed" aria-label="官方发布列表">
+
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-inner">
+        <span class="hero-eyebrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l2 6h6l-5 4 2 7-5-4-5 4 2-7-5-4h6z"/></svg> 官方发布渠道</span>
+        <h1 id="heroTitle">版本动态与测试计划</h1>
+        <p>工作室各项目的 Alpha 内部构建、Beta 内测招募、公测开放与更新日志，统一在此发布。所有构建以对应项目的 GitHub Releases 为准，请勿从第三方渠道获取。</p>
+        <div class="hero-stats">
+          <div class="hero-stat"><span>收录项目</span><strong id="statProjects">1 个</strong></div>
+          <div class="hero-stat"><span>活跃通道</span><strong>Beta</strong></div>
+          <div class="hero-stat"><span>发布动态</span><strong id="heroCount">6 篇</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="channels" aria-label="测试通道状态">
+      <article class="channel" data-state="off">
+        <span class="channel-dot" aria-hidden="true"></span>
+        <div><h3>Alpha</h3><p>作者内部构建，不对外发布</p></div>
+        <span class="channel-tag">未开放</span>
+      </article>
+      <article class="channel" data-state="off">
+        <span class="channel-dot" aria-hidden="true"></span>
+        <div><h3>Beta</h3><p>小范围定向内测，构建见 Releases</p></div>
+        <span class="channel-tag">进行中</span>
+      </article>
+      <article class="channel" data-state="plan">
+        <span class="channel-dot" aria-hidden="true"></span>
+        <div><h3>公测</h3><p>方案已列入规划，开放时间待定</p></div>
+        <span class="channel-tag">规划中</span>
+      </article>
+    </section>
+
+    <div class="project-bar" aria-label="按项目筛选">
+      <span class="project-bar-label">项目</span>
+      <div class="project-scroll" id="projectScroll"></div>
+    </div>
+
+    <div class="filter-bar" aria-label="按类型筛选">
+      <div class="filter-scroll" id="filterScroll">
+        <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" type="button" data-filter="alpha" aria-pressed="false">Alpha</button>
+        <button class="chip" type="button" data-filter="beta" aria-pressed="false">Beta</button>
+        <button class="chip" type="button" data-filter="public" aria-pressed="false">公测</button>
+        <button class="chip" type="button" data-filter="changelog" aria-pressed="false">更新日志</button>
+        <button class="chip" type="button" data-filter="notice" aria-pressed="false">公告</button>
+      </div>
+      <span class="result-count" id="resultCount" aria-live="polite">共 <b>6</b> 篇</span>
+    </div>
+
+    <div class="post-list" id="postList">
+
+      <article class="post" data-project="ltedc" data-project-name="LTEDC" data-type="beta" id="p-beta-notice" data-title="LTEDC v3.0.1 Beta 内测说明与参与方式">
+        <div class="post-head">
+          <span class="badge">Beta 内测</span><span class="pin">置顶</span>
+          <time class="post-date" datetime="2026-12-26">2026-12-26</time>
+        </div>
+        <h2>LTEDC v3.0.1 Beta 内测说明与参与方式</h2>
+        <div class="post-meta">
+          <span>版本 <code>v3.0.1</code></span>
+          <span>项目 LTEDC（<code>mtrlte</code>）</span>
+          <span>发布者 攸宁（__YouNing__）</span>
+        </div>
+        <p class="post-excerpt">LTEDC 目前处于小范围定向内测，安装包统一通过 GitHub Releases 发布。参与前请先确认运行环境、备份存档，并阅读用户协议与下方注意事项。</p>
+        <div class="post-body">
+          <h3>运行环境</h3>
+          <dl class="spec-grid">
+            <div><dt>加载器</dt><dd>Fabric / Forge</dd></div>
+            <div><dt>前置模组</dt><dd>Fabric API（Fabric）· MTR 4.x</dd></div>
+            <div><dt>Minecraft</dt><dd>1.18.2 / 1.19.2 / 1.20.1 / 1.20.4</dd></div>
+            <div><dt>Java</dt><dd>17 及以上</dd></div>
+            <div><dt>安装位置</dt><dd>客户端与服务端均需安装</dd></div>
+            <div><dt>许可证</dt><dd>MITNC-1.0</dd></div>
+          </dl>
+          <p>内测版本已重新加回 Forge 版本支持，当前同时支持 Fabric 与 Forge 加载器；不同 Minecraft 版本与加载器请使用各自对应的构建，请勿混用。</p>
+          <h3>内测注意事项</h3>
+          <ul class="log-list">
+            <li>请只从 GitHub Releases 获取构建，勿使用第三方渠道提供的所谓「内测包」。</li>
+            <li>请先在测试存档或已备份的世界中试用，不要直接用于正式存档或公共服务器；内测期不保证存档与方块数据的跨版本兼容。</li>
+            <li>内测期间方块、贴图、配方与配置项均可能调整，部分界面与文案仍在打磨。</li>
+            <li>PIDS 广告表通过资源包配置；eyecandy 采用运行时 <code>.obj</code> 几何，大量摆放或首次加载时可能有性能开销。</li>
+            <li>问题请通过 GitHub Issues 反馈，附上 Minecraft / Fabric API / MTR 版本、复现步骤、截图及 <code>latest.log</code> 或崩溃报告。</li>
+          </ul>
+          <div class="callout warn"><span class="co-tag">现状交付</span><div>内测构建按「现状」交付，不提供额外保证；因未备份、用于正式存档或超出支持范围运行造成的损失，由使用者自行承担。完整条款见《LTEDC 用户协议》。</div></div>
+          <div class="post-actions">
+            <a class="btn primary" href="https://github.com/YouNing2233/LTY-s-Transit-Expansion-Decoration-For-MTR4/releases" target="_blank" rel="noopener noreferrer">前往 GitHub Releases <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            <a class="btn" href="../legal/ltedc.html">LTEDC 用户协议</a>
+            <a class="btn" href="../WIKI/LTEDC/">使用维基</a>
+          </div>
+        </div>
+        <div class="post-foot">
+          <div class="tags"><span class="tag">内测招募</span><span class="tag">Fabric / Forge</span><span class="tag">MTR 4.x</span></div>
+          <button class="read-more" type="button" aria-expanded="false">阅读全文 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+      </article>
+
+      <article class="post" data-project="ltedc" data-project-name="LTEDC" data-type="notice" id="p-forge-scope" data-title="关于内测版本恢复 Forge 支持的说明">
+        <div class="post-head">
+          <span class="badge">公告</span>
+          <time class="post-date" datetime="2026-12-26">2026-12-26</time>
+        </div>
+        <h2>关于内测版本恢复 Forge 支持的说明</h2>
+        <div class="post-meta">
+          <span>项目 LTEDC</span>
+          <span>影响范围 加载器支持 / 用户协议</span>
+          <span>发布者 攸宁（__YouNing__）</span>
+        </div>
+        <p class="post-excerpt">内测版本已重新加回 Forge 版本支持，当前同时支持 Fabric 与 Forge 两种加载器；中英文用户协议的支持范围与附件支持矩阵同步恢复。</p>
+        <div class="post-body">
+          <h3>调整内容</h3>
+          <ul class="log-list">
+            <li>协议适用范围恢复为「Fabric / Forge」，依赖模组定义与组件清单中的 Forge 条目同步恢复。</li>
+            <li>附件一支持矩阵恢复 Forge 列，覆盖 1.18.2 / 1.19.2 / 1.20.1 / 1.20.4 四档 Minecraft 版本。</li>
+            <li>安装时请选择与所用加载器及 Minecraft 版本对应的构建，客户端与服务端均需安装。</li>
+          </ul>
+          <div class="callout"><span class="co-tag">说明</span><div>加载器支持范围以最新协议与 GitHub Releases 的构建产物为准；调试期间的临时变更不作长期承诺。</div></div>
+          <div class="post-actions">
+            <a class="btn" href="../legal/ltedc.html">查看用户协议</a>
+            <a class="btn" href="../legal/ltedc-en.html">English</a>
+          </div>
+        </div>
+        <div class="post-foot">
+          <div class="tags"><span class="tag">支持范围</span><span class="tag">Fabric / Forge</span></div>
+          <button class="read-more" type="button" aria-expanded="false">阅读全文 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+      </article>
+
+      <article class="post" data-project="ltedc" data-project-name="LTEDC" data-type="changelog" id="p-v301-log" data-title="LTEDC v3.0.1 Beta 更新日志">
+        <div class="post-head">
+          <span class="badge">更新日志</span>
+          <time class="post-date" datetime="2026-12-26">2026-12-26</time>
+        </div>
+        <h2>LTEDC v3.0.1 Beta 更新日志</h2>
+        <div class="post-meta">
+          <span>版本 <code>v3.0.1-beta</code></span>
+          <span>构建渠道 GitHub Releases</span>
+          <span>发布者 攸宁（__YouNing__）</span>
+        </div>
+        <p class="post-excerpt">MTR 4.x 装饰拓展模组的首个 Beta 构建：屏蔽门与站台方块、PIDS 显示屏、发车倒数器、标识时钟与站内设备集中放出。</p>
+        <div class="post-body">
+          <div class="callout"><span class="co-tag">示例条目</span><div>以下为更新日志版式示例，具体条目以正式 Release 的 Release Notes 为准。</div></div>
+          <h3>新增</h3>
+          <ul class="log-list">
+            <li>全高屏蔽门（PSD）与半高屏蔽门（APG），覆盖 1 / 2 / 3 / 4 / 6 号线，到站自动开门、线路指示与门灯联动。</li>
+            <li>厦门 PIDS 地铁版 / BRT 版、PSD-LCD 顶板挂板（可横向拼接）、挂墙与挂顶发车倒数器及挂杆。</li>
+            <li>厦门 / 角美 / LTE 标识方块、站外标志、代码绘制钟面（刷子配置、整点报时、红石控制）。</li>
+            <li>售票机、余额查询机、进出站闸机、共享充电宝、饮料售卖机与液体安检机。</li>
+            <li>eyecandy 物件包：厦门风格 26 件、南普陀 34 件，另含墙面与玻璃扶手等细节方块。</li>
+            <li><code>/mtr_lte</code> 仪表板与刷子右键单块配置，含发车倒数器读数、方向切换与取证调试指令。</li>
+          </ul>
+          <h3>优化</h3>
+          <ul class="log-list">
+            <li>PIDS 广告表支持资源包配置与全局广告集（<code>adOverrideMode</code>）。</li>
+            <li>大理石 / RCC 站台方块与方速屏蔽门搬运版（5 款旋转端门 + 2 款厦门滑动门）可在不需方速本体时使用。</li>
+          </ul>
+          <h3>已知问题</h3>
+          <ul class="log-list">
+            <li>eyecandy 运行时 <code>.obj</code> 几何在大量摆放或首次加载时可能有性能开销。</li>
+            <li>部分界面与文案仍在打磨；发车倒数器显示异常可先执行 <code>/mtr_lte dep debug on</code> 采集日志。</li>
+          </ul>
+          <div class="post-actions">
+            <a class="btn primary" href="https://github.com/YouNing2233/LTY-s-Transit-Expansion-Decoration-For-MTR4/releases" target="_blank" rel="noopener noreferrer">获取该版本 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            <a class="btn" href="https://github.com/YouNing2233/LTY-s-Transit-Expansion-Decoration-For-MTR4/issues" target="_blank" rel="noopener noreferrer">反馈问题</a>
+          </div>
+        </div>
+        <div class="post-foot">
+          <div class="tags"><span class="tag">v3.0.1</span><span class="tag">Beta</span><span class="tag">功能特性</span></div>
+          <button class="read-more" type="button" aria-expanded="false">阅读全文 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+      </article>
+
+      <article class="post" data-project="ltedc" data-project-name="LTEDC" data-type="public" id="p-public-plan" data-title="LTEDC 公测计划（待开放）">
+        <div class="post-head">
+          <span class="badge">公测</span><span class="draft">计划中</span>
+          <time class="post-date" datetime="2026-12-26">2026-12-26</time>
+        </div>
+        <h2>LTEDC 公测计划（待开放）</h2>
+        <div class="post-meta">
+          <span>阶段 公测招募</span>
+          <span>开放时间 待定</span>
+          <span>发布者 攸宁（__YouNing__）</span>
+        </div>
+        <p class="post-excerpt">Beta 阶段验证完成后将开放公测。此处用于发布公测范围、报名方式与注意事项，当前暂未开放，请勿将本页视为报名入口。</p>
+        <div class="post-body">
+          <h3>计划中的开放条件</h3>
+          <ul class="log-list">
+            <li>Beta 期间反馈的主要问题完成修复，且各 Minecraft 版本的构建通过验证。</li>
+            <li>功能、贴图、配方与配置项趋于稳定，存档与方块数据的兼容性说明明确。</li>
+            <li>用户协议、使用维基与 Release Notes 同步更新至公测版本。</li>
+          </ul>
+          <div class="callout warn"><span class="co-tag">暂未开放</span><div>公测报名入口与时间表尚未确定。正式开放时会在本栏目另发公告，并同步更新通道状态。</div></div>
+          <div class="post-actions">
+            <span class="btn disabled" aria-disabled="true">报名入口未开放</span>
+          </div>
+        </div>
+        <div class="post-foot">
+          <div class="tags"><span class="tag">公测招募</span><span class="tag">规划中</span></div>
+          <button class="read-more" type="button" aria-expanded="false">阅读全文 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+      </article>
+
+      <article class="post" data-project="ltedc" data-project-name="LTEDC" data-type="alpha" id="p-alpha-channel" data-title="关于 Alpha 内部构建通道">
+        <div class="post-head">
+          <span class="badge">Alpha</span><span class="draft">不对外</span>
+          <time class="post-date" datetime="2026-12-26">2026-12-26</time>
+        </div>
+        <h2>关于 Alpha 内部构建通道</h2>
+        <div class="post-meta">
+          <span>通道 Alpha</span>
+          <span>范围 作者内部调试</span>
+          <span>发布者 攸宁（__YouNing__）</span>
+        </div>
+        <p class="post-excerpt">Alpha 为作者内部调试构建，不提供下载、不开放报名，也不承诺任何功能完整性；相关进度仅在需要时以公告形式同步。</p>
+        <div class="post-body">
+          <h3>通道说明</h3>
+          <ul class="log-list">
+            <li>Alpha 构建用于验证底层逻辑与跨平台兼容性，可能随时增删方块、配置项与数据格式。</li>
+            <li>不发布到 GitHub Releases，不提供安装包，也不接受基于 Alpha 构建的问题反馈。</li>
+            <li>当某个特性通过 Alpha 验证后，会随 Beta 构建放出，并在对应更新日志中列出。</li>
+          </ul>
+          <div class="callout"><span class="co-tag">提示</span><div>若发现任何声称是「Alpha 内测包」的第三方转载，请勿使用，并可通过 GitHub Issues 告知。</div></div>
+        </div>
+        <div class="post-foot">
+          <div class="tags"><span class="tag">内部构建</span><span class="tag">不开放</span></div>
+          <button class="read-more" type="button" aria-expanded="false">阅读全文 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+      </article>
+
+      <article class="post" data-project="ltedc" data-project-name="LTEDC" data-type="notice" id="p-wiki-online" data-title="LTEDC 使用维基上线">
+        <div class="post-head">
+          <span class="badge">公告</span>
+          <time class="post-date" datetime="2026-12-26">2026-12-26</time>
+        </div>
+        <h2>LTEDC 使用维基上线</h2>
+        <div class="post-meta">
+          <span>栏目 站点公告</span>
+          <span>地址 <code>/WIKI/LTEDC/</code></span>
+          <span>发布者 攸宁（__YouNing__）</span>
+        </div>
+        <p class="post-excerpt">使用维基已上线，覆盖安装、屏蔽门、显示屏、发车倒数器、站内设备、PIDS 配置、指令与常见问题，支持全文搜索与本页目录。</p>
+        <div class="post-body">
+          <h3>已收录内容</h3>
+          <ul class="log-list">
+            <li>入门：安装与依赖、快速上手、运行环境。</li>
+            <li>方块：屏蔽门与站台、显示屏与发车倒数器、标识与时钟、站内设备、站台细节物件。</li>
+            <li>配置：厦门 PIDS 设置项、模组配置文件、<code>/mtr_lte dep ...</code> 指令。</li>
+            <li>支持：常见问题、关于项目、相关链接。</li>
+          </ul>
+          <div class="post-actions">
+            <a class="btn" href="../WIKI/LTEDC/">打开维基</a>
+            <a class="btn" href="../legal/">YRS协议中心</a>
+          </div>
+        </div>
+        <div class="post-foot">
+          <div class="tags"><span class="tag">站点</span><span class="tag">文档</span></div>
+          <button class="read-more" type="button" aria-expanded="false">阅读全文 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="empty" id="empty" role="status">
+      <strong>没有匹配的动态</strong>
+      <span>试试更换筛选条件或搜索关键词。</span>
+    </div>
+  </main>
+
+  <aside class="rail" aria-label="侧栏信息">
+    <section class="rail-card">
+      <h3><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M10 13.5a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.5 1.5"/><path d="M14 10.5a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.5-1.5"/></svg> 相关链接</h3>
+      <nav class="rail-links" aria-label="相关链接">
+        <a href="../legal/">YRS协议中心</a>
+        <a href="https://github.com/YouNing2233/LTY-s-Transit-Expansion-Decoration-For-MTR4/issues" target="_blank" rel="noopener noreferrer">问题反馈<svg class="ext" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      </nav>
+    </section>
+
+    <section class="rail-card">
+      <h3><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg> 关于本栏目</h3>
+      <p class="rail-note">本页为工作室官方发布渠道，面向全部项目，用于集中公布测试阶段、版本更新日志与站点公告。构建仅通过各项目的 GitHub Releases 发布；版本、支持范围与许可信息以对应项目的用户协议及 Release Notes 为准。</p>
+    </section>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>© 2026 攸宁（__YouNing__） · YouNing's Rail Studio · 官方发布</p>
+    <p><a href="../legal/">YRS协议中心</a> · <a href="../WIKI/LTEDC/">使用维基</a> · <a href="https://github.com/YouNing2233/LTY-s-Transit-Expansion-Decoration-For-MTR4" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var posts = Array.prototype.slice.call(document.querySelectorAll('.post'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-filter]'));
+  var topNav = Array.prototype.slice.call(document.querySelectorAll('.top-nav a[data-filter]'));
+  var searchInput = document.getElementById('searchInput');
+  var resultCount = document.getElementById('resultCount');
+  var heroCount = document.getElementById('heroCount');
+  var statProjects = document.getElementById('statProjects');
+  var empty = document.getElementById('empty');
+  var projectScroll = document.getElementById('projectScroll');
+  var currentFilter = 'all';
+  var currentProject = 'all';
+  var currentQuery = '';
+
+  var projectOrder = [];
+  var projectCounts = {};
+  posts.forEach(function (p) {
+    var key = p.getAttribute('data-project') || 'other';
+    var name = p.getAttribute('data-project-name') || key;
+    if (!projectCounts[key]) { projectCounts[key] = { name: name, count: 0 }; projectOrder.push(key); }
+    projectCounts[key].count++;
+    p._text = (p.getAttribute('data-title') || '') + ' ' + name + ' ' + p.textContent.toLowerCase();
+    var head = p.querySelector('.post-head');
+    if (head) {
+      var pb = document.createElement('span');
+      pb.className = 'project-badge';
+      var b = document.createElement('b');
+      b.textContent = name;
+      pb.appendChild(b);
+      head.insertBefore(pb, head.firstChild);
+    }
+  });
+  heroCount.textContent = posts.length + ' 篇';
+  statProjects.textContent = projectOrder.length + ' 个';
+
+  function buildProjectChips() {
+    var all = document.createElement('button');
+    all.type = 'button';
+    all.className = 'project-chip is-active';
+    all.setAttribute('data-project', 'all');
+    all.setAttribute('aria-pressed', 'true');
+    all.innerHTML = '<span class="pc-dot" aria-hidden="true"></span>全部项目<span class="pc-num">' + posts.length + '</span>';
+    projectScroll.appendChild(all);
+    projectOrder.forEach(function (key) {
+      var el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'project-chip';
+      el.setAttribute('data-project', key);
+      el.setAttribute('aria-pressed', 'false');
+      el.innerHTML = '<span class="pc-dot" aria-hidden="true"></span>' + projectCounts[key].name + '<span class="pc-num">' + projectCounts[key].count + '</span>';
+      projectScroll.appendChild(el);
+    });
+    Array.prototype.slice.call(projectScroll.querySelectorAll('.project-chip')).forEach(function (el) {
+      el.addEventListener('click', function () { setProject(el.getAttribute('data-project')); });
+    });
+  }
+
+  function apply() {
+    var visible = 0;
+    posts.forEach(function (p) {
+      var typeOk = currentFilter === 'all' || p.getAttribute('data-type') === currentFilter;
+      var projectOk = currentProject === 'all' || (p.getAttribute('data-project') || 'other') === currentProject;
+      var textOk = !currentQuery || p._text.toLowerCase().indexOf(currentQuery) !== -1;
+      var ok = typeOk && projectOk && textOk;
+      p.style.display = ok ? '' : 'none';
+      if (ok) visible++;
+    });
+    resultCount.innerHTML = '共 <b>' + visible + '</b> 篇';
+    empty.classList.toggle('is-shown', visible === 0);
+  }
+
+  function setProject(key) {
+    currentProject = key;
+    Array.prototype.slice.call(projectScroll.querySelectorAll('.project-chip')).forEach(function (el) {
+      var on = el.getAttribute('data-project') === key;
+      el.classList.toggle('is-active', on);
+      el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    apply();
+  }
+
+  function setFilter(f, fromNav) {
+    currentFilter = f;
+    chips.forEach(function (c) {
+      var on = c.getAttribute('data-filter') === f;
+      c.classList.toggle('is-active', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    topNav.forEach(function (a) {
+      var on = a.getAttribute('data-filter') === f;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    apply();
+    if (fromNav) {
+      var feed = document.getElementById('feed');
+      if (feed) feed.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () { setFilter(c.getAttribute('data-filter'), false); });
+  });
+  topNav.forEach(function (a) {
+    a.addEventListener('click', function () { setFilter(a.getAttribute('data-filter'), true); });
+  });
+
+  searchInput.addEventListener('input', function () {
+    currentQuery = searchInput.value.trim().toLowerCase();
+    apply();
+  });
+  searchInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { searchInput.value = ''; currentQuery = ''; apply(); searchInput.blur(); }
+  });
+  document.addEventListener('keydown', function (e) {
+    var tag = (e.target.tagName || '').toLowerCase();
+    var typing = tag === 'input' || tag === 'textarea' || e.target.isContentEditable;
+    if ((e.key === '/' && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
+      e.preventDefault(); searchInput.focus();
+    }
+  });
+
+  function setOpen(post, open) {
+    post.classList.toggle('is-open', open);
+    var btn = post.querySelector('.read-more');
+    if (btn) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.firstChild.textContent = open ? '收起 ' : '阅读全文 ';
+    }
+  }
+  posts.forEach(function (p) {
+    var btn = p.querySelector('.read-more');
+    if (btn) btn.addEventListener('click', function () { setOpen(p, !p.classList.contains('is-open')); });
+  });
+
+  function openFromHash() {
+    var id = (location.hash || '').replace(/^#/, '');
+    if (!id || id === 'feed') return;
+    var target = document.getElementById(id);
+    if (!target || !target.classList.contains('post')) return;
+    var type = target.getAttribute('data-type');
+    var proj = target.getAttribute('data-project') || 'other';
+    if (currentFilter !== 'all' && currentFilter !== type) setFilter('all', false);
+    if (currentProject !== 'all' && currentProject !== proj) setProject('all');
+    if (target.style.display === 'none') { searchInput.value = ''; currentQuery = ''; apply(); }
+    setOpen(target, true);
+    posts.forEach(function (p) { p.classList.toggle('is-target', p === target); });
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  buildProjectChips();
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+})();
+</script>
+</body>
+</html>
