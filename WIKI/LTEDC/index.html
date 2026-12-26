@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LTEDC Wiki · 使用维基</title>
+<meta name="description" content="LTEDC（LTY's Transit Expansion Decoration For MTR4）非官方使用维基：安装、屏蔽门、PIDS、发车倒数器、时钟、站内设备、命令与配置文件说明。">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body{margin:0;background:#ffffff;color:#0d0d0d;font-family:"Söhne","Inter","Segoe UI","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.72;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:inherit}
+svg{display:block}
+::selection{background:#e8e8ec}
+:focus-visible{outline:2px solid #0d0d0d;outline-offset:2px;border-radius:6px}
+:root{
+  --text:#0d0d0d;--text-2:#3f3f46;--muted:#6e6e80;--faint:#8f8f96;
+  --line:#e7e7ea;--line-2:#d6d6dc;--surface:#f7f7f8;--surface-2:#f1f1f4;
+  --hover:#ececef;--active:#e7e7ea;
+  --sidebar-w:264px;
+}
+.app{min-height:100vh}
+
+/* ---------- sidebar ---------- */
+.sidebar{position:fixed;top:0;bottom:0;left:0;width:var(--sidebar-w);z-index:80;display:flex;flex-direction:column;background:var(--surface);border-right:1px solid var(--line);transition:transform .22s ease}
+.side-top{flex:none;padding:14px 14px 8px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.brand .mark{width:28px;height:28px;flex:0 0 28px;border-radius:8px;box-shadow:0 6px 14px rgba(13,13,13,.12)}
+.brand-text{display:flex;flex-direction:column;line-height:1.25}
+.brand-text strong{font-size:14.5px;font-weight:650;letter-spacing:-.01em}
+.brand-text span{font-size:11px;color:var(--faint);letter-spacing:.02em}
+.side-tag{margin-left:auto;display:inline-flex;align-items:center;height:20px;padding:0 7px;border:1px solid var(--line-2);border-radius:999px;background:#fff;font-size:10.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+
+.search-box{position:relative;flex:none;padding:0 12px 10px}
+.search-box svg{position:absolute;left:23px;top:10px;width:15px;height:15px;color:var(--faint);pointer-events:none}
+#searchInput{width:100%;height:36px;padding:0 30px 0 32px;border:1px solid var(--line);border-radius:9px;background:#ffffff;font:inherit;font-size:13px;color:var(--text);-webkit-appearance:none;appearance:none;transition:border-color .15s,box-shadow .15s}
+#searchInput::placeholder{color:var(--faint)}
+#searchInput:focus{outline:0;border-color:#b9b9c2;box-shadow:0 0 0 3px rgba(13,13,13,.06)}
+.search-kbd{position:absolute;right:21px;top:9px;display:inline-flex;align-items:center;height:20px;padding:0 6px;border:1px solid var(--line);border-radius:5px;background:var(--surface);font-size:11px;color:var(--faint);pointer-events:none}
+#searchInput:focus ~ .search-kbd{display:none}
+#searchClear{position:absolute;right:18px;top:8px;display:none;width:22px;height:22px;padding:0;border:0;border-radius:50%;background:var(--surface-2);color:var(--muted);font-size:13px;line-height:1;cursor:pointer}
+#searchClear:hover{background:var(--hover);color:var(--text)}
+.search-box.has-value #searchClear{display:inline-flex;align-items:center;justify-content:center}
+.search-box.has-value .search-kbd{display:none}
+
+.side-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:0 10px 14px;scrollbar-width:thin;scrollbar-color:#d4d4da transparent}
+.search-results{display:none;margin:0 2px 10px;padding:4px;border:1px solid var(--line);border-radius:10px;background:#ffffff}
+.search-results.is-open{display:block}
+.search-head{padding:4px 8px 6px;font-size:11px;color:var(--faint)}
+.search-hit{display:block;width:100%;padding:8px 8px;border:0;border-radius:7px;background:transparent;text-align:left;font:inherit;cursor:pointer;text-decoration:none;color:var(--text)}
+.search-hit:hover,.search-hit:focus-visible{background:var(--surface)}
+.search-hit strong{display:block;font-size:13px;font-weight:600;line-height:1.45}
+.search-hit span{display:block;margin-top:1px;font-size:11.5px;line-height:1.55;color:var(--muted);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.search-hit mark{background:#fff1b8;color:inherit;border-radius:2px;padding:0 1px}
+.search-empty{padding:8px;font-size:12px;line-height:1.6;color:var(--muted)}
+
+.nav-group{margin-top:12px}
+.nav-label{margin:0;padding:4px 10px 5px;font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--faint)}
+.nav-link{display:flex;align-items:center;gap:8px;padding:5.5px 10px;border-radius:7px;font-size:13.5px;line-height:1.5;color:var(--text-2);text-decoration:none;transition:background .12s,color .12s}
+.nav-link::before{content:"";width:4px;height:4px;flex:0 0 4px;border-radius:50%;background:#d0d0d6;transition:background .12s}
+.nav-link:hover{background:var(--hover);color:var(--text)}
+.nav-link.is-active{background:var(--active);color:var(--text);font-weight:600}
+.nav-link.is-active::before{background:#0d0d0d}
+.nav-link .ext{margin-left:auto;width:11px;height:11px;color:var(--faint)}
+
+/*---------- scrim / mobile ---------- */
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(13,13,13,.32);opacity:0;pointer-events:none;transition:opacity .2s}
+.app.nav-open .scrim{opacity:1;pointer-events:auto}
+
+/* ---------- main / topbar ---------- */
+.main{margin-left:var(--sidebar-w);min-height:100vh;display:flex;flex-direction:column;min-width:0}
+.topbar{position:sticky;top:0;z-index:50;flex:none;display:flex;align-items:center;gap:10px;height:56px;padding:0 24px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid #efefef}
+.menu-btn{display:none;align-items:center;justify-content:center;width:34px;height:34px;flex:0 0 34px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--text);cursor:pointer}
+.menu-btn:hover{background:var(--hover)}
+.menu-btn svg{width:18px;height:18px}
+.crumbs{display:flex;align-items:center;gap:6px;min-width:0;font-size:13px;line-height:1.4;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumbs .sep{color:#c6c6cd}
+.crumbs strong{font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis}
+.top-spacer{flex:1}
+.top-link{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 9px;border-radius:8px;font-size:13px;color:var(--text-2);text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
+.top-link:hover{background:var(--surface);color:var(--text)}
+.top-link svg{width:14px;height:14px;color:var(--muted)}
+.top-divider{width:1px;height:18px;margin:0 2px;background:var(--line)}
+
+/* ---------- layout ---------- */
+.body-wrap{flex:1;display:flex;justify-content:center;align-items:flex-start;gap:40px;padding:30px 36px 84px}
+.content-col{flex:1 1 auto;min-width:0;max-width:820px}
+.page{display:none}
+.page.is-active{display:block;animation:pageIn .22s ease}
+@keyframes pageIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.page-toc{flex:0 0 186px;position:sticky;top:78px;align-self:flex-start;max-height:calc(100vh - 110px);overflow-y:auto;padding:2px 0 2px 14px;border-left:1px solid var(--line);scrollbar-width:none}
+.page-toc::-webkit-scrollbar{display:none}
+.page-toc[hidden]{display:none}
+.toc-title{margin:0 0 7px;font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--faint)}
+.toc-link{display:block;width:100%;padding:3.5px 0;border:0;background:transparent;text-align:left;font:inherit;font-size:12.5px;line-height:1.5;color:var(--muted);cursor:pointer;transition:color .12s}
+.toc-link:hover{color:var(--text)}
+.toc-link.is-sub{padding-left:10px;font-size:12px;color:var(--faint)}
+.toc-link.is-active{color:var(--text);font-weight:600}
+
+/* ---------- article typography ---------- */
+.page-eyebrow{margin:0 0 8px;font-size:12px;font-weight:600;letter-spacing:.05em;color:var(--faint)}
+h1{margin:0 0 12px;font-size:32px;line-height:1.24;font-weight:650;letter-spacing:-.022em}
+h2{margin:38px 0 12px;padding-top:18px;border-top:1px solid var(--line);font-size:22px;line-height:1.38;font-weight:620;letter-spacing:-.015em}
+h3{margin:24px 0 7px;font-size:16.5px;line-height:1.45;font-weight:600;letter-spacing:-.005em}
+h4{margin:16px 0 5px;font-size:14px;line-height:1.5;font-weight:600}
+p{margin:10px 0}
+.lead{margin:0 0 6px;font-size:16px;line-height:1.72;color:var(--text-2)}
+.muted{color:var(--muted)}
+.small{font-size:13px;line-height:1.65;color:var(--muted)}
+ul,ol{margin:9px 0;padding-left:23px}
+li{margin:4px 0}
+li>ul,li>ol{margin:3px 0}
+strong{font-weight:600}
+.page a:not(.btn):not(.card-link):not(.chip){color:var(--text);text-decoration:underline;text-decoration-color:#c4c4cc;text-underline-offset:2px;text-decoration-thickness:1px}
+.page a:not(.btn):not(.card-link):not(.chip):hover{text-decoration-color:#0d0d0d}
+code{font-family:ui-monospace,SFMono-Regular,"Cascadia Mono",Consolas,"Liberation Mono",monospace;font-size:.86em;background:var(--surface-2);padding:1.5px 5px;border-radius:5px;color:var(--text);overflow-wrap:anywhere}
+pre{margin:12px 0;padding:13px 15px;border:1px solid #1c1c1f;border-radius:11px;background:#111113;color:#f2f2f4;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,"Cascadia Mono",Consolas,monospace;font-size:12.5px;line-height:1.68;tab-size:2}
+pre code{background:transparent;padding:0;border-radius:0;font-size:inherit;color:inherit;overflow-wrap:normal}
+kbd{display:inline-block;padding:1px 6px;border:1px solid var(--line-2);border-bottom-width:2px;border-radius:5px;background:#fff;font-family:inherit;font-size:12px;line-height:1.5;color:var(--text-2)}
+
+/* hero */
+.hero{padding:10px 0 6px}
+.hero .badges{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px}
+.badge{display:inline-flex;align-items:center;gap:6px;height:25px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:12px;line-height:1;color:var(--text-2);white-space:nowrap}
+.badge.dark{border-color:#0d0d0d;background:#0d0d0d;color:#ffffff}
+.badge .dot{width:5px;height:5px;border-radius:50%;background:#0d0d0d}
+.badge.dark .dot{background:#fff}
+.hero h1{font-size:36px;margin-bottom:10px}
+.cta-row{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 4px}
+.btn{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 16px;border:1px solid var(--line-2);border-radius:999px;background:#ffffff;font-size:13.5px;font-weight:500;line-height:1;color:var(--text);text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s,box-shadow .15s}
+.btn:hover{background:var(--surface);border-color:#c2c2ca}
+.btn.primary{border-color:#0d0d0d;background:#0d0d0d;color:#ffffff}
+.btn.primary:hover{background:#242424}
+.btn svg{width:14px;height:14px}
+
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card-link{display:block;padding:13px 15px 12px;border:1px solid var(--line);border-radius:12px;background:#ffffff;text-decoration:none;color:var(--text);transition:border-color .15s,box-shadow .15s}
+.card-link:hover{border-color:var(--line-2);box-shadow:0 6px 18px rgba(13,13,13,.05)}
+.card-link strong{display:block;font-size:14px;font-weight:600;line-height:1.45}
+.card-link span{display:block;margin-top:3px;font-size:12.5px;line-height:1.6;color:var(--muted)}
+
+/* callouts */
+.callout{display:flex;gap:10px;align-items:flex-start;margin:16px 0;padding:11px 13px;border:1px solid var(--line);border-left:3px solid #0d0d0d;border-radius:10px;background:var(--surface);font-size:13.5px;line-height:1.68;color:var(--text-2)}
+.callout .tag{flex:none;display:inline-flex;align-items:center;height:21px;padding:0 7px;border-radius:6px;background:#0d0d0d;color:#fff;font-size:11px;font-weight:600;line-height:1;margin-top:1px;white-space:nowrap}
+.callout p{margin:0}
+.callout p+p{margin-top:5px}
+.callout.warn{border-left-color:#b45309}
+.callout.warn .tag{background:#b45309}
+.callout.tip{border-left-color:#1d4ed8}
+.callout.tip .tag{background:#1d4ed8}
+.callout a{font-weight:inherit}
+
+/* tables */
+.table-wrap{margin:14px 0;border:1px solid var(--line);border-radius:10px;overflow-x:auto;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.62}
+.table-wrap table{min-width:560px}
+.table-wrap.narrow table{min-width:420px}
+th{padding:8px 12px;border-bottom:1px solid var(--line);background:var(--surface);text-align:left;font-weight:600;color:var(--text);white-space:nowrap}
+td{padding:8px 12px;border-bottom:1px solid #f0f0f2;vertical-align:top;color:var(--text-2)}
+tr:last-child td{border-bottom:0}
+td code,th code{white-space:nowrap}
+td strong{color:var(--text)}
+
+/* steps */
+ol.steps{list-style:none;counter-reset:step;margin:14px 0;padding:0}
+ol.steps>li{position:relative;counter-increment:step;padding:0 0 14px 38px;margin:0}
+ol.steps>li::before{content:counter(step);position:absolute;left:0;top:1px;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--surface-2);font-size:12px;font-weight:600;line-height:1;color:var(--text)}
+ol.steps>li:last-child{padding-bottom:0}
+ol.steps>li > strong:first-child{display:block;font-size:14.5px;margin-bottom:1px}
+ol.steps>li p{margin:2px 0 0;font-size:13.5px;line-height:1.68;color:var(--text-2)}
+
+/* faq */
+details.faq{margin:8px 0;border:1px solid var(--line);border-radius:10px;background:#ffffff;padding:0 14px}
+details.faq summary{cursor:pointer;list-style:none;padding:11px 22px 11px 0;position:relative;font-size:14px;font-weight:600;line-height:1.55;color:var(--text)}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";position:absolute;right:2px;top:8px;font-size:18px;font-weight:400;line-height:1.2;color:var(--faint)}
+details.faq[open] summary::after{content:"–"}
+details.faq .faq-body{padding:0 0 12px;font-size:13.5px;line-height:1.7;color:var(--text-2)}
+details.faq .faq-body p{margin:6px 0}
+details.faq .faq-body ul{margin:6px 0}
+
+/* inline toc (mobile) */
+.page-foot{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;font-size:12px;line-height:1.65;color:var(--faint)}
+.page-foot a{color:var(--muted)}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin:12px 0}
+.kv div{padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:13px;line-height:1.6}
+.kv span{display:block;font-size:11px;color:var(--faint);letter-spacing:.02em}
+.kv strong{display:block;font-weight:600;color:var(--text);margin-top:1px;overflow-wrap:anywhere}
+
+/* ---------- responsive ---------- */
+@media (max-width:1279px){
+  .page-toc{display:none}
+}
+@media (max-width:1023px){
+  .sidebar{transform:translateX(-100%);box-shadow:0 0 40px rgba(13,13,13,.14)}
+  .app.nav-open .sidebar{transform:none}
+  .main{margin-left:0}
+  .menu-btn{display:inline-flex;margin-left:-6px}
+  .topbar{padding:0 14px;gap:6px}
+  .body-wrap{padding:24px 22px 72px}
+}
+@media (max-width:640px){
+  .body-wrap{padding:18px 16px 60px}
+  .topbar{padding:0 12px}
+  .top-link.opt{display:none}
+  .top-divider.opt{display:none}
+  h1{font-size:27px;letter-spacing:-.02em}
+  .hero h1{font-size:29px}
+  h2{font-size:20px;margin-top:32px;padding-top:15px}
+  h3{font-size:15.5px}
+  .lead{font-size:15px}
+  .cards,.cards.three{grid-template-columns:1fr}
+  .kv{grid-template-columns:1fr}
+  .callout{flex-direction:column;gap:6px}
+  .table-wrap table{min-width:520px}
+  .table-wrap.narrow table{min-width:380px}
+  pre{font-size:12px;padding:11px 12px}
+}
+@media print{
+  .sidebar,.topbar,.page-toc,.scrim,.cta-row,.cards,.crumb{display:none !important}
+  .main{margin-left:0}
+  .body-wrap{padding:0}
+  .page{display:block !important;break-after:page}
+  .page:last-of-type{break-after:auto}
+  pre,.callout,details.faq,tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <aside class="sidebar" id="sidebar" aria-label="维基导航">
+    <div class="side-top">
+      <a class="brand" href="#/home">
+        <span class="mark" aria-hidden="true"><svg viewBox="0 0 22 22" fill="none"><rect width="22" height="22" rx="5" fill="#0d0d0d"/><path d="M6 8h10M6 11h10M6 14h6" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <span class="brand-text"><strong>LTEDC Wiki</strong><span>LTY's Transit Expansion Decoration</span></span>
+        <span class="side-tag">内测</span>
+      </a>
+    </div>
+
+    <div class="search-box" id="searchBox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索维基内容…" autocomplete="off" spellcheck="false" aria-label="搜索维基内容">
+      <kbd class="search-kbd">/</kbd>
+      <button id="searchClear" type="button" aria-label="清除搜索">×</button>
+    </div>
+
+    <div class="side-scroll" id="sideScroll">
+      <div class="search-results" id="searchResults" aria-live="polite"></div>
+
+      <nav aria-label="维基目录">
+        <div class="nav-group">
+          <p class="nav-label">入门</p>
+          <a class="nav-link is-active" href="#/home" aria-current="page">首页</a>
+          <a class="nav-link" href="#/install">安装与依赖</a>
+          <a class="nav-link" href="#/quickstart">快速上手</a>
+        </div>
+        <div class="nav-group">
+          <p class="nav-label">核心内容</p>
+          <a class="nav-link" href="#/doors">屏蔽门与站台</a>
+          <a class="nav-link" href="#/screens">屏幕与发车倒数器</a>
+          <a class="nav-link" href="#/clock">时钟</a>
+          <a class="nav-link" href="#/devices">站内设备</a>
+          <a class="nav-link" href="#/decor">装饰物件</a>
+        </div>
+        <div class="nav-group">
+          <p class="nav-label">进阶配置</p>
+          <a class="nav-link" href="#/pids">PIDS 绑定与广告</a>
+          <a class="nav-link" href="#/commands">命令与仪表板</a>
+          <a class="nav-link" href="#/config">配置文件</a>
+        </div>
+        <div class="nav-group">
+          <p class="nav-label">参考</p>
+          <a class="nav-link" href="#/faq">常见问题</a>
+          <a class="nav-link" href="#/about">版本与许可</a>
+          <a class="nav-link" href="#/links">相关链接</a>
+        </div>
+        <div class="nav-group">
+          <p class="nav-label">外部</p>
+          <a class="nav-link" href="../../LTEDC/">LTEDC 官网<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></a>
+          <a class="nav-link" href="https://github.com/YouNing2233/LTY-s-Transit-Expansion-Decoration-For-MTR4" target="_blank" rel="noopener noreferrer">GitHub 仓库<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></a>
+        </div>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="scrim" id="scrim" aria-hidden="true"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="打开导航" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4.5 7h15M4.5 12h15M4.5 17h15"/></svg>
+      </button>
+      <div class="crumbs" aria-label="当前位置">
+        <span>WIKI</span><span class="sep" aria-hidden="true">/</span><span>LTEDC</span><span class="sep" aria-hidden="true">/</span><strong id="crumbPage">首页</strong>
+      </div>
+      <span class="top-spacer"></span>
+      <a class="top-link opt" href="../../LTEDC/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5L12 4l8 7.5"/><path d="M6.5 10v9h11v-9"/></svg>
+        <span>官网</span>
+      </a>
+      <a class="top-link" href="../../legal/ltedc.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8L14 3.5z"/><path d="M14 3.5V8h4.5"/></svg>
+        <span class="opt">用户协议</span>
+      </a>
+      <span class="top-divider opt" aria-hidden="true"></span>
+      <a class="top-link" href="https://github.com/YouNing2233/LTY-s-Transit-Expansion-Decoration-For-MTR4" target="_blank" rel="noopener noreferrer" aria-label="GitHub 仓库">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.76.4-1.27.74-1.56-2.55-.3-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.2-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.75.81 1.2 1.84 1.2 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+        <span class="opt">GitHub</span>
+      </a>
+    </header>
+
+    <div class="body-wrap">
+      <div class="content-col">
+
+        <!-- ==================== HOME ==================== -->
+        <article class="page is-active" id="home" data-title="首页" data-group="入门">
+          <div class="hero">
+            <div class="badges">
+              <span class="badge dark"><span class="dot" aria-hidden="true"></span>内测版本 v4.0.0</span>
+              <span class="badge">Minecraft Java 1.18.2 – 1.20.4</span>
+              <span class="badge">Fabric</span>
+              <span class="badge">MTR 4.x</span>
+              <span class="badge">MITNC-1.0</span>
+            </div>
+            <h1>LTEDC 使用维基</h1>
+            <p class="lead">LTEDC（<em>LTY's Transit Expansion Decoration For MTR4</em>）是 Minecraft Transit Railway 4.x 的<strong>车站装饰拓展模组</strong>。它基于 MTR 的列车、线路与站台数据，补齐 MTR 本身没有的站内细节：屏蔽门与站台方块、PIDS 显示屏、发车倒数器、站外标志、时钟、售票机与闸机，以及共享充电宝、售卖机、液体安检机等一整套站厅设备。</p>
+            <div class="cta-row">
+              <a class="btn primary" href="#/install">开始安装 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="btn" href="#/quickstart">快速上手</a>
+              <a class="btn" href="#/pids">PIDS 绑定与广告</a>
+            </div>
+          </div>
+
+          <div class="cards" style="margin-top:22px">
+            <a class="card-link" href="#/install"><strong>安装与依赖</strong><span>运行环境、放置模组、服务端安装与源码构建。</span></a>
+            <a class="card-link" href="#/doors"><strong>屏蔽门与站台</strong><span>PSD / APG、站台方块、线路条带与屏蔽门控制盘。</span></a>
+            <a class="card-link" href="#/screens"><strong>屏幕与发车倒数器</strong><span>厦门 PIDS、PSD-LCD 挂板与倒数器朝向调节。</span></a>
+            <a class="card-link" href="#/commands"><strong>命令与仪表板</strong><span>/mtr_lte 指令、LTED 仪表板各分区与权限。</span></a>
+            <a class="card-link" href="#/config"><strong>配置文件</strong><span>mtrlte_decor.json 与 lte_xiamen_pids.json 字段。</span></a>
+            <a class="card-link" href="#/faq"><strong>常见问题</strong><span>版本匹配、PIDS 不显示、存档安全与反馈方式。</span></a>
+          </div>
+
+          <h2 id="what">它是什么</h2>
+          <p>LTEDC 是一个纯装饰定位的模组。它不新增列车或轨道，而是读取 MTR 已有的线路与到站数据，为车站提供可供细节布置的方块与设备：</p>
+          <ul>
+            <li><strong>屏蔽门与站台：</strong>全高屏蔽门（PSD）与半高屏蔽门（APG），覆盖 1 / 2 / 3 / 4 / 6 号线；大理石 / RCC 站台方块；方速风格屏蔽门搬运版。</li>
+            <li><strong>显示屏与倒数器：</strong>厦门 PIDS（地铁 / BRT，支持广告）、PSD-LCD 顶板挂板、挂墙 / 挂顶发车倒数器。</li>
+            <li><strong>标志与设备：</strong>厦门 / 角美 / LTE 等标识与站外标志，时钟（代码绘制钟面、整点报时、红石控制），售票机、余额查询机、闸机、共享充电宝、饮料售卖机、液体安检机。</li>
+            <li><strong>站台细节：</strong>eyecandy 物件包（厦门风格 26 件 + 南普陀 34 件，运行时 <code>.obj</code> 几何）、墙面与玻璃扶手等。</li>
+          </ul>
+
+          <h2 id="glance">速览信息</h2>
+          <div class="kv">
+            <div><span>模组名称</span><strong>LTEDC · LTY's Transit Expansion Decoration For MTR4</strong></div>
+            <div><span>模组 ID</span><strong><code>mtrlte</code></strong></div>
+            <div><span>当前版本</span><strong>v4.0.0（内测阶段）</strong></div>
+            <div><span>支持的游戏版本</span><strong>Minecraft Java 1.18.2 / 1.19.2 / 1.20.1 / 1.20.4</strong></div>
+            <div><span>加载器与前置</span><strong>Fabric Loader · Fabric API · MTR 4.x</strong></div>
+            <div><span>构建基线</span><strong>MTR 4.0.6</strong></div>
+            <div><span>许可证</span><strong>MITNC-1.0（MIT + NO CLAUDE）</strong></div>
+            <div><span>模组文件</span><strong><code>lted-&lt;version&gt;.jar</code></strong></div>
+          </div>
+
+          <h2 id="relation">和 MTR、LTE 的关系</h2>
+          <ul>
+            <li><strong>与 MTR：</strong>LTEDC 是 MTR 4.x 的附属装饰拓展，必须安装 MTR 4.x；屏蔽门（PSD / APG）的实现移植自 MTR 上游，部分模型、贴图与音效沿用 MTR 的 MIT 许可资源。</li>
+            <li><strong>与 LTE：</strong>灯光 / 光束 / 散射 / 碰撞 / 撞飞 / 道床判定等「优化」内容位于独立工程 LTE；本仓库只做装饰，两者可以同时安装、互不依赖。模组 ID 仍为 <code>mtrlte</code>，方块 ID 与拆分前保持一致，升级不会丢方块。</li>
+            <li><strong>与方速（Fangsu）：</strong>方速风格屏蔽门搬运版已自带几何与贴图，<strong>不需要安装方速</strong>即可使用。</li>
+          </ul>
+
+          <h2 id="status">内测阶段说明</h2>
+          <div class="callout warn">
+            <span class="tag">注意</span>
+            <div>
+              <p>LTEDC 目前处于<strong>小范围定向内测</strong>阶段：</p>
+              <p>构建仅通过 GitHub Releases 发布，请勿从第三方渠道获取所谓「内测包」。内测期间功能、贴图、配方与配置项仍可能调整，且不保证存档与方块数据的跨版本兼容。使用前请先阅读<a href="../../legal/ltedc.html">《LTEDC 用户协议》</a>，并了解官网的<a href="../../LTEDC/#beta">内测说明</a>。</p>
+            </div>
+          </div>
+
+          <div class="callout tip">
+            <span class="tag">说明</span>
+            <div>本维基适用于 LTEDC v4.0.0（内测），内容依据仓库 <code>README.md</code>、<code>NOTICE.md</code>、<code>gradle.properties</code>、语言文件与公开源码整理。若与游戏内实际表现不一致，请以实际版本为准。</div>
+          </div>
+        </article>
+
+        <!-- ==================== INSTALL ==================== -->
+        <article class="page" id="install" data-title="安装与依赖" data-group="入门">
+          <p class="page-eyebrow">入门</p>
+          <h1>安装与依赖</h1>
+          <p class="lead">LTEDC 运行在 Fabric 与 MTR 4.x 之上。客户端与服务端都需要安装；正式安装包通过 GitHub Releases 发布。</p>
+
+          <h2 id="requirements">运行环境</h2>
+          <div class="table-wrap narrow">
+            <table>
+              <tbody>
+                <tr><th style="width:150px">项目</th><th>要求</th></tr>
+                <tr><td>游戏版本</td><td>Minecraft Java <strong>1.18.2 / 1.19.2 / 1.20.1 / 1.20.4</strong>（各版本使用对应构建，请勿混用）</td></tr>
+                <tr><td>加载器</td><td>Fabric Loader</td></tr>
+                <tr><td>前置模组</td><td>Fabric API、MTR 4.x（源码以 MTR 4.0.6 为基线）</td></tr>
+                <tr><td>安装位置</td><td><strong>客户端与服务端均需安装</strong>；服务端负责方块注册与数据，客户端负责渲染</td></tr>
+                <tr><td>模组文件</td><td><code>lted-&lt;version&gt;.jar</code></td></tr>
+                <tr><td>可选</td><td>Mod Menu（模组列表中的「配置」按钮可打开 LTED 仪表板）</td></tr>
+                <tr><td>模组 ID</td><td><code>mtrlte</code></td></tr>
+                <tr><td>当前版本</td><td>v4.0.0（内测，通过 GitHub Releases 发布）</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small">运行所需的 Java 版本请遵循对应 Minecraft 版本的要求；若从源码自行构建，则需要 JDK 21（见下文）。</p>
+
+          <h2 id="steps">安装步骤</h2>
+          <ol class="steps">
+            <li><strong>安装 Fabric Loader 与 Fabric API</strong><p>为对应的 Minecraft 版本安装 Fabric，并把 Fabric API 放入 <code>mods/</code>。</p></li>
+            <li><strong>安装 MTR 4.x</strong><p>LTEDC 依赖 MTR 的列车、线路与站台数据；MTR 3.x 不受支持。</p></li>
+            <li><strong>放入 LTEDC</strong><p>从 <a href="https://github.com/YouNing2233/LTY-s-Transit-Expansion-Decoration-For-MTR4/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a> 下载与游戏版本匹配的 <code>lted-&lt;version&gt;.jar</code>，放入 <code>mods/</code>。服务端使用同一份文件。</p></li>
+            <li><strong>（可选）安装 Mod Menu</strong><p>安装后可在模组列表里点击 LTEDC 的「配置」按钮打开 LTED 仪表板；不安装也可通过游戏内指令或物品打开。</p></li>
+          </ol>
+          <div class="callout"><span class="tag">提示</span><div>服务器与客户端都必须安装 LTEDC，且版本一致；只装客户端时无法正常使用模组方块，只装服务端时客户端无法显示。</div></div>
+
+          <h2 id="build">从源码构建</h2>
+          <p>仓库按 Minecraft 版本分工程（<code>gradle.properties</code> 中列出 <code>1.18.2, 1.19.2, 1.20.1, 1.20.4</code>，默认 <code>mcver=1.20.4</code>）。构建需要 <strong>JDK 21</strong> 与 <strong>Gradle 8.14</strong>：工程自带 wrapper 是 8.8，而 fabric-loom 1.11.8 要求 ≥ 8.14。</p>
+          <pre><code>JAVA_HOME=/path/to/jdk-21 \
+  gradle -p v1.20.1 clean build --no-daemon</code></pre>
+          <p>产物位于 <code>build/libs/lted-&lt;version&gt;.jar</code>（README 示例中的原命令为 Windows 路径下的 <code>gradle -p v1.20.1 clean build --no-daemon</code>，按本机 JDK / Gradle 路径替换即可）。</p>
+          <div class="callout"><span class="tag">说明</span><div>自行编译产物与官方发布构建在功能上可能存在差异，官方不对自行编译产物提供支持。</div></div>
+
+          <h2 id="update">更新与回退</h2>
+          <ul>
+            <li>更新前请<strong>备份存档与世界</strong>；内测版本不保证方块与存档数据的跨版本兼容。</li>
+            <li>替换 <code>mods/</code> 中旧的 <code>lted-*.jar</code> 即可，客户端与服务端需同步更新到同一版本。</li>
+            <li>模组 ID 保持 <code>mtrlte</code>，方块 ID 与拆分前一致；但跨大版本（尤其是内测构建之间）仍建议保留旧存档备份。</li>
+            <li>回退时换回旧 jar 即可；若新版本新增了方块或改了数据，回退后这些内容可能丢失。</li>
+          </ul>
+
+          <h2 id="troubleshoot">安装后检查</h2>
+          <ul>
+            <li>启动游戏后在模组列表中确认 LTEDC 与 MTR 4.x 均已加载，且版本匹配当前 Minecraft 版本。</li>
+            <li>进入存档执行 <code>/mtr_lte</code>（或使用 LTED 仪表板物品）确认仪表板可打开。</li>
+            <li>若仪表板提示权限不足，请检查服务端权限设置（见<a href="#/commands">命令与仪表板</a>）。</li>
+          </ul>
+        </article>
+
+        <!-- ==================== QUICKSTART ==================== -->
+        <article class="page" id="quickstart" data-title="快速上手" data-group="入门">
+          <p class="page-eyebrow">入门</p>
+          <h1>快速上手</h1>
+          <p class="lead">装好模组后，先用几分钟了解三个交互入口，再按顺序搭出一座可运行的车站。</p>
+
+          <h2 id="entry">三个交互入口</h2>
+          <div class="table-wrap narrow">
+            <table>
+              <thead><tr><th style="width:170px">入口</th><th>作用</th></tr></thead>
+              <tbody>
+                <tr><td><strong>刷子右键</strong></td><td>绝大多数方块与设备的<strong>单块配置</strong>入口：PIDS、PSD-LCD、时钟、售票机、液体安检机、饮料售卖机、装饰配色等。配置保存在单块 NBT 中，跟着方块走。</td></tr>
+                <tr><td><strong>LTED 仪表板</strong></td><td>集中管理显示屏格式、显示屏广告、时钟、通用设备、车站设备与权限等<strong>全局或成组设置</strong>。可用 <code>/mtr_lte</code>、LTED 仪表板物品、Mod Menu 配置按钮或快捷键打开。</td></tr>
+                <tr><td><strong>空手右键</strong></td><td>设备的<strong>使用</strong>交互：饮料售卖机购买、共享充电宝租借 / 归还、液体安检机检测、屏蔽门控制盘面板等。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="build-station">搭一座车站</h2>
+          <ol class="steps">
+            <li><strong>先建好 MTR 线路与站台</strong><p>LTEDC 的屏蔽门、PIDS 与倒数器都依赖 MTR 的线路、站台与到站数据。若 MTR 侧还没有可用线路，LTEDC 的联动功能无从生效。</p></li>
+            <li><strong>铺站台与屏蔽门</strong><p>使用站台方块（<code>platform</code> 等）与全高 / 半高屏蔽门；用刷子切换线路指示方向，用剪刀切换门的形态。门灯颜色按线路区分（1 / 2 / 3 号线橙色、4 / 6 号线绿色），可在配置文件调整。详见<a href="#/doors">屏蔽门与站台</a>。</p></li>
+            <li><strong>放置 PIDS 并绑定站台</strong><p>放下厦门 PIDS（横向两格宽），先右键 PIDS 再右键站台方块或轨道节点（顺序可反），完成后屏幕即显示该站台的到站信息。潜行右键 PIDS 可解绑。详见<a href="#/pids">PIDS 绑定与广告</a>。</p></li>
+            <li><strong>放置发车倒数器与时钟</strong><p>挂墙 / 挂顶发车倒数器会读取到站数据；用 <code>/mtr_lte dep</code> 调整数字朝向。时钟用刷子右键打开配置界面，可调指针、颜色、时间源、整点报时与红石控制。详见<a href="#/screens">屏幕与发车倒数器</a>、<a href="#/clock">时钟</a>。</p></li>
+            <li><strong>布置站厅设备与装饰</strong><p>售票机、闸机、充电宝、售卖机、液体安检机以及 eyecandy 物件包，让站厅完整起来。详见<a href="#/devices">站内设备</a>与<a href="#/decor">装饰物件</a>。</p></li>
+          </ol>
+
+          <h2 id="first-check">最先检查的几件事</h2>
+          <ul>
+            <li><strong>版本：</strong>Minecraft、Fabric API、MTR 必须是受支持的组合（MC 1.18.2 / 1.19.2 / 1.20.1 / 1.20.4，MTR 4.x）。</li>
+            <li><strong>双端：</strong>专用服务器与客户端都要安装 LTEDC，否则方块 / 渲染会异常。</li>
+            <li><strong>广告：</strong>PIDS 默认使用内置广告图；要换广告需要启用带广告清单的资源包（详见 PIDS 页面）。</li>
+            <li><strong>权限：</strong>仪表板的全局项与屏蔽门控制盘受权限控制，单人创造模式一般不受影响，多人服请确认权限。</li>
+          </ul>
+
+          <div class="callout warn"><span class="tag">注意</span><div>当前为内测版本：请先在测试存档或已备份的世界中试用，不要直接用于正式存档或公共服务器。</div></div>
+        </article>
+
+        <!-- ==================== DOORS ==================== -->
+        <article class="page" id="doors" data-title="屏蔽门与站台" data-group="核心内容">
+          <p class="page-eyebrow">核心内容</p>
+          <h1>屏蔽门与站台</h1>
+          <p class="lead">屏蔽门与站台是 LTEDC 的核心部分：PSD / APG 覆盖厦门地铁 1、2、3、4、6 号线，行为完整继承 MTR，并附带站台方块与方速风格搬运版。</p>
+
+          <h2 id="behavior">基本行为</h2>
+          <ul>
+            <li><strong>自动联动：</strong>列车到站时屏蔽门自动开门（继承 MTR 行为）。</li>
+            <li><strong>刷子切线路：</strong>用刷子右键可切换屏蔽门的线路指示方向 / 线路归属，使线路条带与门体样式正确。</li>
+            <li><strong>剪刀切形态：</strong>用剪刀右键可切换屏蔽门的形态（开门 / 关门或端门组合形态，依方块而定）。</li>
+            <li><strong>门灯：</strong>1 / 2 / 3 号线为橙色，4 / 6 号线为绿色；可在 <code>config/mtrlte_decor.json</code> 中通过 <code>doorLightColor</code>、<code>doorLightByLine</code> 调整。</li>
+            <li><strong>站台方块自动切换模型：</strong>站台方块会跟随相邻屏蔽门或 MTR 站台状态更新外观。</li>
+          </ul>
+
+          <h2 id="blocks">门体方块一览</h2>
+          <p>每个线路各有一套方块；下表中 <code>*</code> 代表基础名（1 号线）以及带 <code>_l2</code>、<code>_l3</code>、<code>_l4</code>、<code>_l6</code> 后缀的 2 / 3 / 4 / 6 号线版本。例如 <code>psd_door_xiamen_l4</code> 为 4 号线全高屏蔽门。</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th style="width:150px">部件</th><th>方块 ID</th><th>说明</th></tr></thead>
+              <tbody>
+                <tr><td>全高屏蔽门 PSD</td><td><code>psd_door_xiamen*</code></td><td>全高滑动门，含线路条带与门灯</td></tr>
+                <tr><td>全高端门</td><td><code>psd_end_xiamen*</code></td><td>屏蔽门两端的端门</td></tr>
+                <tr><td>全高玻璃</td><td><code>psd_glass_xiamen*</code></td><td>屏蔽门固定玻璃段</td></tr>
+                <tr><td>全高吊板</td><td><code>psd_top_xiamen*</code></td><td>门体上方吊板，可绘制线路色带</td></tr>
+                <tr><td>半高屏蔽门 APG</td><td><code>apg_door_xiamen*</code></td><td>半高滑动门</td></tr>
+                <tr><td>半高端门</td><td><code>apg_end_xiamen*</code></td><td>半高屏蔽门端门</td></tr>
+                <tr><td>半高玻璃</td><td><code>apg_glass_xiamen*</code></td><td>半高固定玻璃段</td></tr>
+                <tr><td>PSD-LCD 挂板</td><td><code>psd_lcd_xiamen</code></td><td>吊顶式信息屏，可横向拼接</td></tr>
+                <tr><td>屏蔽门控制盘</td><td><code>xiamen_psl</code></td><td>上下两格一体，详见下文</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="placement">便捷放置</h2>
+          <p>部分门类物品提供「整组放置」入口，降低逐格拼接成本：</p>
+          <ul>
+            <li><strong>整组对开屏蔽门（带吊板）：</strong>一次放置 2 宽 × 2 高 + 吊板，可直接形成一组完整屏蔽门。</li>
+            <li><strong>整组对开半高门：</strong>2 宽 × 2 高，无吊板。</li>
+            <li><strong>整块玻璃 / 端门：</strong>支持 1 宽 × 2 高的玻璃段与楼梯终点端门，带吊板或不带吊板的版本均可用。</li>
+            <li>已有单格方块可用刷子右键锁定 / 解锁屏蔽门（<code>psd_lock</code> 相关逻辑），避免误触改变状态。</li>
+          </ul>
+
+          <h2 id="platform">站台方块</h2>
+          <ul>
+            <li><code>platform</code>（站台方块）、<code>platform_indented</code>（内凹）、<code>platform_type_quartz</code>（平滑石英）为通用站台边缘方块。</li>
+            <li><code>marble_platform</code>（大理石站台）、<code>marble_floor</code>（大理石地板）为厦门风格站台方块；创造模式另有「RCC站台方块」标签页。</li>
+            <li>站台方块会随相邻屏蔽门或站台状态自动切换模型，无需手动替换。</li>
+          </ul>
+
+          <h2 id="strip">线路条带与颜色</h2>
+          <ul>
+            <li>线路条带按厦门实拍重绘：<strong>空心圆环站点、换乘图标（追逐箭头 + 线路牌）、终点三角箭头、45° 站名</strong>。</li>
+            <li>颜色默认跟随 MTR 线路色；需要覆盖时在 <code>config/mtrlte_decor.json</code> 中设置 <code>lineColors</code>（如 <code>{"1":"#e4002b"}</code>，键为线路名 / 编号，具体以配置读入为准）。</li>
+            <li>相关开关：<code>xiamenRouteStrip</code>（线路条带，默认开）、<code>routeStripNamesBelow</code>（站名排在线下方，默认关）。</li>
+            <li>吊板 / 挂板的线路色带可在仪表板或单个方块配置中切换显示。</li>
+          </ul>
+
+          <h2 id="psl">屏蔽门控制盘（PSL）</h2>
+          <p>方块 <code>xiamen_psl</code>（厦门地铁屏蔽门控制盘）上下两格一体，交互方式如下：</p>
+          <div class="table-wrap narrow">
+            <table>
+              <thead><tr><th style="width:190px">操作</th><th>效果</th></tr></thead>
+              <tbody>
+                <tr><td>刷子右键<strong>上半格</strong></td><td>控制盘开机 / 关机</td></tr>
+                <tr><td>右键<strong>下半格</strong></td><td>切换安全出口箭头（无 / 向左 / 向右 / 不显示）</td></tr>
+                <tr><td>普通右键</td><td>打开控制面板：隔离 / 复位、开关整个站台的门等</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small">控制盘操作受权限限制（「您的权限不足，无法操作」）；控制盘需绑定站台后才对其生效。操作反馈会显示在聊天栏，例如「已隔离」「已复位：门跟列车走」。</p>
+
+          <h2 id="fangsu">方速（Fangsu）风格屏蔽门搬运版</h2>
+          <ul>
+            <li>提供 5 款旋转端门 + 2 款厦门滑动门等方速风格屏蔽门方块（方块 ID 前缀 <code>fangsu_psd_*</code>，含厦门 BRT 高 / 低屏蔽门、端门与玻璃等）。</li>
+            <li>几何与贴图随模组 jar 一起分发，<strong>不需要安装方速模组</strong>。</li>
+            <li>配置开关 <code>fangsuDoorSound</code> 控制方速门音效（默认开）。</li>
+          </ul>
+        </article>
+
+        <!-- ==================== SCREENS ==================== -->
+        <article class="page" id="screens" data-title="屏幕与发车倒数器" data-group="核心内容">
+          <p class="page-eyebrow">核心内容</p>
+          <h1>屏幕与发车倒数器</h1>
+          <p class="lead">LTEDC 提供厦门 PIDS（地铁 / BRT）、PSD-LCD 顶板挂板与发车倒数器。它们都读取 MTR 的到站数据，需要先与站台或轨道节点建立绑定。</p>
+
+          <h2 id="pids-blocks">厦门 PIDS</h2>
+          <ul>
+            <li>方块：<code>pids_xiamen_metro</code>（厦门地铁 PIDS）、<code>pids_xiamen_brt</code>（厦门 BRT PIDS）；横向两块宽，屏幕内容由到站数据与广告表驱动。</li>
+            <li>挂杆：<code>pids_xiamen_pole</code>（厦门 PIDS 挂杆），可在任意位置放置：贴着你点的那一面、正面对着玩家。</li>
+            <li>绑定站台：右键 PIDS → 右键站台方块或同一条轨道上的轨道节点（顺序可反，站区外也可绑定）；潜行右键 PIDS 解绑。</li>
+            <li>单块配置：刷子右键打开，可设置这块屏听哪个站台、从第几页开始、选择广告分类、是否显示页码等。</li>
+            <li>显示项开关：播放广告、本地时间（现实时间 / 世界时间）、即将进站（到站前一分钟内显示「即将进站」）、BRT 站名后缀显示 / 隐藏等。</li>
+          </ul>
+          <p>绑定细节、广告资源包与全局广告设置见<a href="#/pids">PIDS 绑定与广告</a>。</p>
+
+          <h2 id="psd-lcd">PSD-LCD 顶板挂板</h2>
+          <ul>
+            <li>方块：<code>psd_lcd_xiamen</code>（厦门地铁 PSD-LCD 挂板）。</li>
+            <li>1～N 格横向拼接，连成一条长屏；适合放在站台吊顶或屏蔽门上方。</li>
+            <li>显示内容：下一趟列车、当前站 / 英文站名、线路、车次编组（按线路实际运营车辆读取）、到站倒计时等。</li>
+            <li>可选项包括「显示线路色带」与广告位（「此处放置广告」）；广告跟随全局广告 / 单屏配置逻辑。</li>
+            <li>本版 PSD-LCD 没有全局面板参数，单块挂板用刷子右键配置。</li>
+          </ul>
+
+          <h2 id="dep">发车倒数器</h2>
+          <div class="table-wrap narrow">
+            <table>
+              <thead><tr><th style="width:170px">类型</th><th>方块 ID</th><th>说明</th></tr></thead>
+              <tbody>
+                <tr><td>挂墙发车倒数器</td><td><code>dep_on_wall</code></td><td>贴墙安装的倒数器</td></tr>
+                <tr><td>挂顶发车倒数器</td><td><code>dep_on_roof</code></td><td>吊顶安装的倒数器</td></tr>
+                <tr><td>挂顶倒数器挂杆</td><td><code>dep_pole</code></td><td>挂顶倒数器的吊杆</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 id="dep-direction">调整读数方向</h3>
+          <p>不同安装方向下，倒数器数字可能反向或侧置。使用指令可翻转朝向，屏幕面积不变，只有数字朝向变化：</p>
+          <pre><code>/mtr_lte dep                # 读数方向翻到下一档
+/mtr_lte dep status         # 查看当前方向
+/mtr_lte dep normal|mirror|flip|rotate
+/mtr_lte dep next           # 同 dep，翻到下一档</code></pre>
+          <p>方向模式有 <code>normal</code>、<code>mirror</code>、<code>flip</code>、<code>rotate</code>；执行后聊天栏会提示当前方向与中文标签。</p>
+          <h3 id="dep-debug">倒数器取证日志</h3>
+          <p>若倒数器显示异常，可用如下指令开启取证日志后再复现：</p>
+          <pre><code>/mtr_lte dep debug          # 查看当前状态
+/mtr_lte dep debug on
+/mtr_lte dep debug off
+/mtr_lte dep debug status</code></pre>
+          <p>开启后每块牌子每秒写入一行 <code>[lte] dep: …</code> 日志，包含 <code>firstArrival</code>、<code>sec</code>、<code>dwell</code>、<code>phase</code> 等字段，可用于反馈问题时附上。</p>
+
+          <h2 id="related-settings">相关全局设置</h2>
+          <ul>
+            <li>线路条带、站名位置、门灯颜色等装饰全局项在 LTED 仪表板「显示屏格式 / 车站设备」或 <code>config/mtrlte_decor.json</code> 中。</li>
+            <li>PIDS 全局开关与广告覆盖保存在 <code>config/lte_xiamen_pids.json</code>。</li>
+            <li>发车倒数器与 PIDS 的具体到站时间、站台信息均来自 MTR，请先确认 MTR 侧数据正常。</li>
+          </ul>
+        </article>
+
+        <!-- ==================== CLOCK ==================== -->
+        <article class="page" id="clock" data-title="时钟" data-group="核心内容">
+          <p class="page-eyebrow">核心内容</p>
+          <h1>时钟</h1>
+          <p class="lead">时钟方块使用代码实时绘制钟面（非贴图动画），支持指针、刻度、颜色、时间源、整点报时与红石控制，是站厅与站台里最灵活的装饰设备之一。</p>
+
+          <h2 id="open">打开配置</h2>
+          <ul>
+            <li>方块 ID：<code>clock</code>。</li>
+            <li>用<strong>刷子右键</strong>时钟方块打开「时钟配置」界面；界面顶部会实时预览当前指针与钟面（显示 <code>HH:MM</code>）。</li>
+            <li>仪表板中的「时钟」页还提供<strong>时钟全局设置</strong>（全局启用、时间源 / 本地时间、发光模式、红石控制、报时音效等），并可试听报时音效。</li>
+          </ul>
+
+          <h2 id="options">可配置项</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th style="width:150px">分类</th><th>选项</th></tr></thead>
+              <tbody>
+                <tr><td>显示部件</td><td>钟面、刻度、时针、分针、秒针、中心轴，均可单独显示 / 隐藏。</td></tr>
+                <tr><td>尺寸</td><td>指针长度（时针 / 分针 / 秒针）、钟面半径、刻度半径，单位为格，按 0.1 格步进。</td></tr>
+                <tr><td>颜色</td><td>钟面、刻度、时针、分针、秒针、中心轴各自独立配色。</td></tr>
+                <tr><td>刻度样式</td><td>短横线、小方块、圆点、三角形、罗马数字、阿拉伯数字、无。</td></tr>
+                <tr><td>发光模式</td><td>关、夜间、白天、常开（按游戏内昼夜逻辑生效）。</td></tr>
+                <tr><td>时间源</td><td>游戏时间或现实时间；并可设置「时间偏移（分钟）」，最大 ±1440 分钟。</td></tr>
+                <tr><td>整点报时</td><td>可开关；报时模式支持「单下」与「时间点数」；报时音效可在界面中搜索音效 ID、试听并选择，默认 <code>minecraft:block.bell.use</code>。</td></tr>
+                <tr><td>红石控制</td><td>开启后可由红石信号控制时钟（界面显示「红石控制：开 / 关」）。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="global">单块与全局</h2>
+          <ul>
+            <li><strong>单块配置：</strong>每块时钟的参数保存在该方块的方块实体中，适合不同站台使用不同样式。</li>
+            <li><strong>全局配置：</strong>在 LTED 仪表板的「时钟」页可设置时钟全局参数（含「全局启用」开关）；修改全局项可能需要相应权限，权限不足时界面会提示「您的权限不足，无法修改配置」。</li>
+            <li>时钟的时间源与 PIDS 的「本地时间」相互独立：PIDS 的本地时间在 PIDS 配置中切换（现实 / 世界时间），时钟的时间源在时钟界面里选择。</li>
+          </ul>
+
+          <div class="callout"><span class="tag">提示</span><div>报时音效按资源包的 <code>sounds.json</code> 解析，填写的是音效 ID（如 <code>minecraft:block.bell.use</code>）；听不到报时先确认整点报时已开启、音效 ID 有效且客户端未静音。</div></div>
+        </article>
+
+        <!-- ==================== DEVICES ==================== -->
+        <article class="page" id="devices" data-title="站内设备" data-group="核心内容">
+          <p class="page-eyebrow">核心内容</p>
+          <h1>站内设备</h1>
+          <p class="lead">售票机、闸机、余额查询机、共享充电宝、饮料售卖机与液体安检机共同组成站厅。它们大多是纯装饰，但充电宝、售卖机、安检机与售票机带有可交互或可配置功能。</p>
+
+          <h2 id="map">交互速查</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th style="width:170px">设备</th><th>空手 / 普通右键</th><th>刷子右键</th></tr></thead>
+              <tbody>
+                <tr><td>售票机（厦门 / 港铁 / 福州）</td><td>—</td><td>打开配置界面（外观、文案等）</td></tr>
+                <tr><td>余额查询机</td><td>装饰 / 展示</td><td>—</td></tr>
+                <tr><td>闸机（进站 / 出站 / 侧壳）</td><td>装饰</td><td>—</td></tr>
+                <tr><td>共享充电宝租借机</td><td>空手租借；手持充电宝归还；手持 + Shift 强制买断</td><td>配置界面</td></tr>
+                <tr><td>饮料售卖机</td><td>空手购买</td><td>切换药水池</td></tr>
+                <tr><td>液体安检机</td><td>手持液体右键检测</td><td>选择没收液体</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="ticket">售票机与余额查询机</h2>
+          <ul>
+            <li><strong>厦门地铁售票机</strong> <code>ticket_machine_xiamen</code>、<strong>香港地铁新款售票机</strong> <code>ticket_machine_mtr</code>、<strong>福州地铁售票机</strong> <code>fuzhou_ticket_machine</code>：刷子右键打开各自配置界面。</li>
+            <li>售票机配置以单块 NBT 保存，涵盖：外观与颜色来源（可自定义颜色或引用线路 / 站点色）、线路绑定、屏幕文案、文字颜色、显示方式（固定 / 滚动 / 动效）、对齐方式与文字适配（截断 / 缩放 / 溢出等）。</li>
+            <li>界面中带「覆盖」选项的项可用于覆盖默认值；票务相关文案有中文 / 英文两套默认（如「无票据打印 / Service Center - No Print」）。</li>
+            <li><strong>余额查询机</strong> <code>balance_machine_xiamen</code>（厦门地铁余额查询机）用于站厅配套陈设。</li>
+            <li>若未安装方速模组，售票机界面可能提示「未安装方速模组，请用刷子右键切到 MTR 原版界面」——按提示切换即可，不影响 LTEDC 本体。</li>
+          </ul>
+
+          <h2 id="gates">闸机</h2>
+          <p>提供厦门地铁与厦门 BRT 两套进出站闸机，以及配套侧壳，可组合成完整的检票通道：</p>
+          <ul>
+            <li>厦门地铁：<code>ticket_gate_xiamen_in</code>（进站）、<code>ticket_gate_xiamen_out</code>（出站）、<code>ticket_gate_xiamen_side</code>（侧壳）。</li>
+            <li>厦门 BRT：<code>ticket_gate_brt_in</code>、<code>ticket_gate_brt_out</code>、<code>ticket_gate_brt_side</code>。</li>
+            <li>闸机音效来自南滨创意（MIT）与 MTR（MIT），详见<a href="#/about">版本与许可</a>。</li>
+          </ul>
+
+          <h2 id="charger">共享充电宝</h2>
+          <ul>
+            <li>方块：<code>charger_top</code>（共享充电宝租借机）与 <code>charger_bottom</code>（基座）；物品 <code>power_bank</code>（充电宝）。</li>
+            <li><strong>租借：</strong>空手右键租借机；<strong>归还：</strong>手持充电宝右键租借机，按租用分钟数分档扣费并结算余额。</li>
+            <li><strong>强制买断：</strong>手持充电宝 + Shift + 右键租借机，按买断价（$100）扣费。</li>
+            <li><strong>逾期：</strong>租借超过设定小时数后无法归还，会自动扣买断费；余额不足时按提示处理，该充电宝不再可归还。</li>
+            <li><strong>损坏：</strong>把充电宝右键投向空气会使其损坏：落地产生小范围爆炸并点燃一格火焰（不破坏方块），按损坏规则扣费且不再可归还。</li>
+            <li>租借状态显示在物品提示中（已租用分钟数、损坏、已买断等）；配置界面可用刷子右键打开。</li>
+          </ul>
+
+          <h2 id="drinks">饮料售卖机</h2>
+          <ul>
+            <li>方块：单数款 <code>drinks_machine_top</code> + <code>drinks_machine_bottom</code>；双数款 <code>drinks_machine_double_top</code> + <code>drinks_machine_double_bottom</code>。</li>
+            <li>空手右键购买，按统一单价扣费；物品提示会显示价格。</li>
+            <li>刷子右键可切换药水池（可售卖的饮料内容），便于按站厅主题定制。</li>
+            <li>售卖机没有仪表板全局项，单块用刷子右键配置。</li>
+          </ul>
+
+          <h2 id="scanner">液体安检机</h2>
+          <ul>
+            <li>方块：<code>liquid_scanner</code>（液体安检机）。</li>
+            <li>手持液体物品右键安检机进行检测；刷子右键打开配置界面，选择要没收的液体。</li>
+            <li>可配置项与液体的匹配规则在单块配置界面中设置；该设备同样没有仪表板全局项。</li>
+          </ul>
+
+          <div class="callout tip"><span class="tag">说明</span><div>站内设备以装饰与趣味交互为主，不参与 MTR 的票务计费或列车调度；涉及扣费的功能使用模组内部余额（金额以 <code>$</code> 显示）。</div></div>
+        </article>
+
+        <!-- ==================== DECOR ==================== -->
+        <article class="page" id="decor" data-title="装饰物件" data-group="核心内容">
+          <p class="page-eyebrow">核心内容</p>
+          <h1>装饰物件</h1>
+          <p class="lead">除屏蔽门、屏幕与站厅设备外，LTEDC 还包含标识、站外标志、栏杆扶手、柱子、eyecandy 物件包等大量细节装饰，用来填补车站的「边角」。</p>
+
+          <h2 id="logos">标识与站名</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th style="width:170px">类别</th><th>代表方块 ID</th></tr></thead>
+              <tbody>
+                <tr><td>标志方块（自带微光）</td><td><code>xiamen_logo</code>、<code>jiaomei_logo</code>、<code>fuzhou_logo</code>、<code>shenzhen_logo</code>、<code>mtr_hk_logo</code>、<code>kcr_logo</code>、<code>lte_logo</code></td></tr>
+                <tr><td>贴墙标识</td><td><code>wall_sign_xiamen</code>、<code>wall_sign_jiaomei</code>、<code>wall_sign_fuzhou</code>、<code>wall_sign_shenzhen</code>、<code>wall_sign_lte</code>、<code>wall_sign_mtr_corp</code>、<code>wall_sign_kcr</code> 等</td></tr>
+                <tr><td>站外标志</td><td><code>station_sign_wall_xiamen</code>、<code>station_sign_pole_xiamen</code>、<code>station_sign_wall_jiaomei</code>、<code>station_sign_pole_jiaomei</code></td></tr>
+                <tr><td>站内小件</td><td><code>xiamen_exit_sign</code>（安全出口标志）、<code>xiamen_emergency_button</code> / <code>xiamen_line1_emergency_button</code>（紧急停车按钮，右键播放发车铃）、<code>xiamen_emergency_hotline</code>（召援专线）</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small">标志方块四面使用同一张 logo，并带微弱发光；站外标志分挂墙与杆上两种安装方式。</p>
+
+          <h2 id="rails">栏杆、扶手、围栏与柱子</h2>
+          <ul>
+            <li><strong>玻璃栏杆：</strong><code>railing_glass_flat</code>（平地）、<code>railing_glass_stair</code>（楼梯斜段）、<code>railing_glass_start</code> / <code>railing_glass_end</code>（楼梯起终点）、<code>railing_glass_corner</code> / <code>railing_glass_corner_2</code>（内外转角）；多数带 <code>_mirror</code> 镜像版。</li>
+            <li><strong>挂墙扶手：</strong><code>railing_wall_flat</code>、<code>railing_wall_stair</code>、<code>railing_wall_start</code> / <code>railing_wall_end</code>、<code>railing_wall_corner</code> / <code>railing_wall_corner_2</code> 及镜像版，适合沿楼梯间与通道墙面布置。</li>
+            <li><strong>隔离栏：</strong><code>rope_fence</code>（隔离栏立柱）与 <code>rope_segment</code>（隔离栏绳索），用于站厅排队与导流。</li>
+            <li><strong>厦门地铁柱子：</strong><code>amtr_pole_bottom</code>（柱子底部）与 <code>amtr_pole_middle</code>（柱子中部），支持刷子配置柱子颜色。</li>
+          </ul>
+
+          <h2 id="eyecandy">eyecandy 物件包</h2>
+          <ul>
+            <li><strong>厦门风格物件 26 件：</strong>如厦门风格垃圾桶、BRT 消防器材柜、BRT 栏杆（左 / 中 / 右 / 转角）、BRT 低屏蔽门机柜、厦门地铁指示牌、100 米指示牌、P+M 查询机、共享单车、石墩、桥墩等。</li>
+            <li><strong>南普陀 34 件：</strong>如书架、寄香盒、功德箱、置香处、石头柱（空白 / 请勿就坐）、各类告示牌与警告牌、数字显示屏、窗户等。</li>
+            <li>这些物件使用运行时 <code>.obj</code> 几何渲染；大量摆放或首次加载时可能带来一定性能开销，建议按站厅区域分批摆放。</li>
+            <li>共享单车包含多款配色（通用、初音未来、乐正绫、洛天依等），均为装饰方块。</li>
+          </ul>
+
+          <h2 id="other">其他细节</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th style="width:170px">物件</th><th>方块 ID</th><th>说明</th></tr></thead>
+              <tbody>
+                <tr><td>终点站指示灯（灯带）</td><td><code>hk_destination_light</code></td><td>贴在屏蔽门顶上整格平铺，列车进站前约 1 分钟按终点站色亮起，无车熄灭</td></tr>
+                <tr><td>终点站指示灯（满方块）</td><td><code>hk_destination_light_full</code></td><td>埋入墙体 / 吊顶使用，规则同上</td></tr>
+                <tr><td>港铁彩虹马赛克瓷砖</td><td><code>hk_mosaic_tile</code></td><td>刷子右键打开配置界面</td></tr>
+                <tr><td>大理石地板 / 站台</td><td><code>marble_floor</code>、<code>marble_platform</code></td><td>厦门风格站台与地面方块</td></tr>
+                <tr><td>PSD-LCD / 控制盘 / 紧急按钮</td><td>见<a href="#/doors">屏蔽门与站台</a></td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="tabs">创造模式标签页</h2>
+          <p>模组物品按风格与用途划分到多个创造模式标签页：<strong>厦门风格物件</strong>、<strong>福州地铁风格物件</strong>、<strong>深圳地铁风格物件</strong>、<strong>香港地铁风格物件</strong>、<strong>RCC 站台方块</strong>、<strong>通用装饰物件</strong>。README 重点介绍了厦门主线内容，其余风格方块（如福州售票机、港铁终点站指示灯、深圳屏蔽门等）随构建一并提供，具体以游戏内标签页实际显示为准。</p>
+          <p class="small">如某个方块 ID 未在本文列出，可在游戏内按 <kbd>F3</kbd> + <kbd>H</kbd> 或使用高级提示查看方块 ID。</p>
+        </article>
+
+        <!-- ==================== PIDS ==================== -->
+        <article class="page" id="pids" data-title="PIDS 绑定与广告" data-group="进阶配置">
+          <p class="page-eyebrow">进阶配置</p>
+          <h1>PIDS 绑定与广告</h1>
+          <p class="lead">PIDS 的显示内容由两部分决定：绑定到哪个站台（决定列车到站信息），以及播放哪些广告（决定广告区内容）。本页说明绑定流程、单块设置、广告资源包与全局广告策略。</p>
+
+          <h2 id="binding">把 PIDS 绑定到站台</h2>
+          <ol class="steps">
+            <li><strong>准备</strong><p>放下厦门 PIDS（<code>pids_xiamen_metro</code> 或 <code>pids_xiamen_brt</code>，横向两格宽）；站台应有 MTR 站台方块或轨道节点。</p></li>
+            <li><strong>选择 PIDS</strong><p>右键点击 PIDS，聊天栏提示已选中 PIDS；接着右键站台方块或同一条轨道上的节点。也可以先右键站台 / 节点，再右键 PIDS，<strong>顺序可反</strong>，站区外同样可以绑定。</p></li>
+            <li><strong>确认绑定</strong><p>成功后聊天栏提示「PIDS 已绑定到站台「…」· 车站：…」。之后屏幕即按该站台的到站数据刷新。</p></li>
+            <li><strong>解绑</strong><p><strong>潜行 + 右键</strong> PIDS 即可解绑。若提示「这里附近没有站台」「未能检索到站台」，请靠近站台方块或轨道节点再试。</p></li>
+          </ol>
+          <div class="callout"><span class="tag">提示</span><div>PIDS 绑定是按方块记录的，同一站台的多块 PIDS 需要分别绑定，或使用仪表板进行批量 / 全局设置。</div></div>
+
+          <h2 id="per-screen">单块 PIDS 设置</h2>
+          <p>用<strong>刷子右键</strong> PIDS 打开配置界面（标题「厦门 PIDS」），可设置：</p>
+          <ul>
+            <li><strong>站台：</strong>这块屏监听哪个站台（可重新选择站台，界面显示已选站台数量）。</li>
+            <li><strong>广告：</strong>选择广告分类（可多选）；未选时使用默认分类；界面显示「已选 N 个分类 / 共 M 张」。</li>
+            <li><strong>起始页 / 显示页码：</strong>从第几页开始轮播、是否显示页码。</li>
+            <li><strong>开关项：</strong>播放广告、本地时间（现实时间 / 世界时间）、即将进站（到站前一分钟内显示「即将进站」）、BRT 站名后缀（显示 / 隐藏，隐藏时只写「开往 X」）、线路色带等。</li>
+            <li><strong>导入资源包：</strong>界面提供「导入资源包…」入口；若无法直接打开资源包界面，请从「选项 → 资源包」手动导入并启用。</li>
+          </ul>
+
+          <h2 id="ads-pack">广告来源：资源包</h2>
+          <ul>
+            <li>PIDS 广告分类与图片由已启用的资源包提供：资源包通过 <code>assets/mtrlte/pids_xiamen_ads.json</code> 清单声明分类与广告图；模组内置「厦门 PIDS 广告」默认分类（三张厦门风景海报：面朝大海 / 海上花园 / 厦庇五洲客）。</li>
+            <li>界面提示「TRT、USE 模组的广告资源包也可加载」——即其他模组提供的兼容广告资源包可以复用。</li>
+            <li>若界面显示「没有读取到任何广告分类」，说明当前没有可用广告清单：请导入带广告资源的资源包，并在资源包界面启用它。</li>
+            <li>若某个广告分类对应的图片被移出资源包，界面会标注「（资源包里已经没有这张图）」，该分类会被跳过。</li>
+            <li>选中的多个分类按选择顺序拼接后循环播放；一个分类都没选时回落到默认分类。</li>
+          </ul>
+
+          <h2 id="global-ads">全局广告（仪表板）</h2>
+          <p>在 LTED 仪表板的「<strong>显示屏广告</strong>」页，可以跨屏统一管理广告：</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th style="width:200px">设置</th><th>效果</th></tr></thead>
+              <tbody>
+                <tr><td><strong>全局广告集</strong></td><td>开关全局广告集；开启后按设置页中排列的顺序（加入顺序）在屏幕间轮播，界面会显示已选张数。未选任何广告时显示「开，但还没有图（现在不生效）」。</td></tr>
+                <tr><td><strong>强制覆盖单屏配置</strong></td><td>开启后所有厦门 PIDS（含 PSD-LCD）都按全局广告集播放，忽略各屏自己的广告设置。</td></tr>
+                <tr><td><strong>全局单张覆盖</strong></td><td>可为厦门 PIDS 指定单张全局广告：选中的图会在所有未单独指定广告的厦门 PIDS（地铁 + BRT）上播放，不再轮播；可选「不覆盖（各屏按自己的配置播）」。</td></tr>
+                <tr><td><strong>广告轮播池</strong></td><td>点击「添加 / 移除广告…」增删广告，界面提示「点一下加入、再点一下移除；顺序 = 加入顺序」。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>这些全局项对应配置文件 <code>config/lte_xiamen_pids.json</code> 的 <code>adOverrideMode</code>（0 不覆盖 / 1 全局单张 / 2 强制全局广告集），详见<a href="#/config">配置文件</a>。</p>
+
+          <h2 id="pids-json">PIDS 全局 JSON</h2>
+          <p><code>config/lte_xiamen_pids.json</code> 保存所有厦门 PIDS 的全局开关（默认值均为 <code>true</code>，<code>hideStationSuffix</code> 默认 <code>false</code>，<code>adOverrideMode</code> 默认 <code>0</code>）：</p>
+          <pre><code>{
+  "localTime": true,
+  "arriving": true,
+  "advertisements": true,
+  "lineStrip": true,
+  "hideStationSuffix": false,
+  "adOverrideMode": 0
+}</code></pre>
+          <ul>
+            <li><code>localTime</code>：本地时间（现实时间）开 / 关；关则使用世界时间。</li>
+            <li><code>arriving</code>：即将进站提示（到站前一分钟显示「即将进站」）。</li>
+            <li><code>advertisements</code>：是否播放广告（关则只留空白广告区）。</li>
+            <li><code>lineStrip</code>：是否显示线路色带。</li>
+            <li><code>hideStationSuffix</code>：BRT 站名后缀是否隐藏（隐藏则只写「开往 X」）。</li>
+            <li><code>adOverrideMode</code>：0 不覆盖（各屏按自己配置播）；1 全局单张覆盖；2 强制使用全局广告集。旧字段 <code>forceAdSet: true</code> 会被当作 2 读取。</li>
+          </ul>
+
+          <h2 id="psd-lcd-ads">PSD-LCD 与广告</h2>
+          <ul>
+            <li>PSD-LCD 挂板也有广告位（「此处放置广告」）；广告同样来自可用资源包，并遵循全局广告集 / 全局单张覆盖。</li>
+            <li>单块挂板用刷子右键配置，没有全局面板参数。</li>
+          </ul>
+        </article>
+
+        <!-- ==================== COMMANDS ==================== -->
+        <article class="page" id="commands" data-title="命令与仪表板" data-group="进阶配置">
+          <p class="page-eyebrow">进阶配置</p>
+          <h1>命令与仪表板</h1>
+          <p class="lead">LTEDC 提供一个主指令 <code>/mtr_lte</code>（旧别名 <code>/externallights</code>）与图形化的 LTED 仪表板；绝大多数单块配置则通过刷子右键完成。</p>
+
+          <h2 id="cmds">指令一览</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th style="width:290px">指令</th><th>作用</th></tr></thead>
+              <tbody>
+                <tr><td><code>/mtr_lte</code></td><td>打开 LTED 仪表板（无参数时）。旧别名 <code>/externallights</code> 等效。</td></tr>
+                <tr><td><code>/mtr_lte dep</code></td><td>把发车倒数器的读数方向翻到下一档（与 <code>dep next</code> 相同）。</td></tr>
+                <tr><td><code>/mtr_lte dep status</code></td><td>查看当前倒数器方向与状态。</td></tr>
+                <tr><td><code>/mtr_lte dep next</code></td><td>翻到下一档方向。</td></tr>
+                <tr><td><code>/mtr_lte dep normal</code></td><td>设为正向。</td></tr>
+                <tr><td><code>/mtr_lte dep mirror</code></td><td>设为镜像。</td></tr>
+                <tr><td><code>/mtr_lte dep flip</code></td><td>设为翻转。</td></tr>
+                <tr><td><code>/mtr_lte dep rotate</code></td><td>设为旋转。</td></tr>
+                <tr><td><code>/mtr_lte dep &lt;mode&gt;</code></td><td>直接指定方向，<code>mode</code> 取 <code>normal</code> / <code>mirror</code> / <code>flip</code> / <code>rotate</code>。</td></tr>
+                <tr><td><code>/mtr_lte dep debug [on|off|status]</code></td><td>开启 / 关闭 / 查询倒数器取证日志（默认不带参数时查询状态）。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout"><span class="tag">说明</span><div>打开仪表板与倒数器取证属于客户端侧功能，需要相应权限；权限不足时聊天栏会提示「您没有权限打开 LTED 仪表板」。在多人服中请由管理员授予权限。</div></div>
+
+          <h2 id="open-dashboard">打开仪表板的四种方式</h2>
+          <ol class="steps">
+            <li><strong>指令</strong><p>执行 <code>/mtr_lte</code>（或旧别名 <code>/externallights</code>）。</p></li>
+            <li><strong>物品</strong><p>手持 <code>lted_dashboard</code>（LTED 仪表板）右键。界面仅在客户端打开，标注「界面只在客户端打开，服务端不处理」。</p></li>
+            <li><strong>快捷键</strong><p>在「控制 → 按键绑定」的 LTED 分类中为「打开 LTED 面板」绑定按键。</p></li>
+            <li><strong>Mod Menu</strong><p>安装 Mod Menu 后，在模组列表中点击 LTEDC 的「配置」按钮。</p></li>
+          </ol>
+
+          <h2 id="dashboard">仪表板分区</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th style="width:180px">分区 / 标签页</th><th>内容</th></tr></thead>
+              <tbody>
+                <tr><td>显示屏格式</td><td>厦门 PIDS 全局显示项（本地时间、即将进站、广告、线路色带等）、时钟全局项。</td></tr>
+                <tr><td>显示屏广告</td><td>全局广告集、强制覆盖单屏配置、全局单张覆盖、广告轮播池。</td></tr>
+                <tr><td>时钟</td><td>全局启用、时间源、发光模式、红石控制、报时音效与试听。</td></tr>
+                <tr><td>通用设备</td><td>液体安检机没收液体、饮料售卖机售卖商品、共享充电宝等。</td></tr>
+                <tr><td>车站设备</td><td>屏蔽门 / 吊板线路色带、门灯颜色、站名排布、售票机（厦门 / 福州 / 港铁）全局外观。</td></tr>
+                <tr><td>操作权限</td><td>显示屏 / 时钟 / 通用设备的编辑玩家权限配置。</td></tr>
+                <tr><td>其他 / 关于</td><td>线路条带、柱子颜色等装饰项；界面显示「LTED &lt;版本&gt; · Minecraft &lt;版本&gt;」。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small">仪表板中标注「（本版没有全局项）」的设备（安检机 / 售卖机 / 充电宝机、PSD-LCD 面板参数）请到单块方块上用刷子右键配置。</p>
+
+          <h2 id="keybind">快捷键</h2>
+          <ul>
+            <li>按键绑定分类「LTED」下提供「打开 LTED 面板」；默认按键以游戏内设置为准（未绑定时请在按键设置中手动绑定）。</li>
+            <li>键位冲突时可在「控制 → 按键绑定」中搜索「LTED」修改。</li>
+          </ul>
+
+          <h2 id="chat-msgs">常见聊天栏提示</h2>
+          <ul>
+            <li><code>您没有权限打开 LTED 仪表板</code> / <code>您的权限不足，无法操作</code> / <code>您的权限不足，无法修改配置</code>：服务端权限不足或未获授权。</li>
+            <li><code>LTED：倒数器方向 = …（…）</code>：方向设置成功，括号内为方向中文标签。</li>
+            <li><code>LTED：倒数器取证 = on</code>：取证日志已开启；每块牌子每秒输出一行 <code>[lte] dep: …</code>。</li>
+            <li>PIDS 绑定、PSL 控制盘、充电宝、售票机等反馈见各自章节。</li>
+          </ul>
+        </article>
+
+        <!-- ==================== CONFIG ==================== -->
+        <article class="page" id="config" data-title="配置文件" data-group="进阶配置">
+          <p class="page-eyebrow">进阶配置</p>
+          <h1>配置文件</h1>
+          <p class="lead">LTEDC 的配置分为三层：单块 NBT（刷子右键，存在方块实体里）、仪表板全局项，以及 <code>config/</code> 目录下的两个 JSON 文件。本页只说明两个 JSON 文件的字段。</p>
+
+          <h2 id="decor-json">mtrlte_decor.json（装饰全局配置）</h2>
+          <p>路径：<code>config/mtrlte_decor.json</code>。首次启动或文件不存在时自动生成，默认内容如下：</p>
+          <pre><code>{
+  "configVersion": 1,
+  "xiamenRouteStrip": true,
+  "routeStripNamesBelow": false,
+  "lineColors": {},
+  "doorLightColor": "orange",
+  "doorLightByLine": {},
+  "fangsuDoorSound": true
+}</code></pre>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th style="width:200px">字段</th><th style="width:120px">默认值</th><th>说明</th></tr></thead>
+              <tbody>
+                <tr><td><code>configVersion</code></td><td><code>1</code></td><td>配置版本号，加载时会自动写回当前版本。</td></tr>
+                <tr><td><code>xiamenRouteStrip</code></td><td><code>true</code></td><td>是否启用厦门样式线路条带（空心圆环站点等）。</td></tr>
+                <tr><td><code>routeStripNamesBelow</code></td><td><code>false</code></td><td>站名是否排在线的下方（默认 45° 排布在线旁）。</td></tr>
+                <tr><td><code>lineColors</code></td><td><code>{}</code></td><td>线路颜色覆盖表：键为线路名 / 编号，值为颜色字符串；不填则跟随 MTR 线路色。</td></tr>
+                <tr><td><code>doorLightColor</code></td><td><code>"orange"</code></td><td>默认门灯颜色，可取 <code>orange</code> / <code>green</code> / <code>blue</code> / <code>red</code>。</td></tr>
+                <tr><td><code>doorLightByLine</code></td><td><code>{}</code></td><td>按线路分别指定门灯颜色，键为线路名 / 编号，值同上。</td></tr>
+                <tr><td><code>fangsuDoorSound</code></td><td><code>true</code></td><td>是否播放方速风格屏蔽门的音效。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout"><span class="tag">迁移</span><div>旧版本配置文件会自动迁移：若存在 <code>mtrlte.json</code>、<code>mtr-external-lights.json</code> 或 <code>mtr-headlight.json</code>，其中对应的 <code>xiamenRouteStrip</code>、<code>routeStripNamesBelow</code>、<code>lineColors</code>、<code>doorLightColor</code>、<code>doorLightByLine</code> 会被读取并写入新文件。修改配置文件后建议重启游戏 / 服务器使其生效。</div></div>
+
+          <h2 id="pids-global-json">lte_xiamen_pids.json（PIDS 全局配置）</h2>
+          <p>路径：<code>config/lte_xiamen_pids.json</code>。保存厦门 PIDS 的全局开关与广告覆盖策略，通常由 PIDS 界面 / 仪表板写入：</p>
+          <pre><code>{
+  "localTime": true,
+  "arriving": true,
+  "advertisements": true,
+  "lineStrip": true,
+  "hideStationSuffix": false,
+  "adOverrideMode": 0
+}</code></pre>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th style="width:200px">字段</th><th style="width:120px">默认值</th><th>说明</th></tr></thead>
+              <tbody>
+                <tr><td><code>localTime</code></td><td><code>true</code></td><td>本地时间：开 = 现实时间；关 = 世界时间。</td></tr>
+                <tr><td><code>arriving</code></td><td><code>true</code></td><td>即将进站：到站前一分钟内显示「即将进站」；关则继续显示秒 / 分钟。</td></tr>
+                <tr><td><code>advertisements</code></td><td><code>true</code></td><td>广告：关则只保留空白广告区。</td></tr>
+                <tr><td><code>lineStrip</code></td><td><code>true</code></td><td>线路色带显示开关。</td></tr>
+                <tr><td><code>hideStationSuffix</code></td><td><code>false</code></td><td>BRT 站名后缀：<code>false</code> 显示「开往 X 站」，<code>true</code> 只写「开往 X」。</td></tr>
+                <tr><td><code>adOverrideMode</code></td><td><code>0</code></td><td>全局广告覆盖：<code>0</code> 不覆盖（各屏按自己配置）；<code>1</code> 全局单张广告覆盖；<code>2</code> 强制所有屏使用全局广告集。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small">兼容旧字段：若没有 <code>adOverrideMode</code>，存在 <code>forceAdSet: true</code> 时按 <code>2</code> 处理。</p>
+
+          <h2 id="not-in-json">不在配置文件里的内容</h2>
+          <ul>
+            <li>单块设备的参数（PIDS 绑定站台与广告分类、PSD-LCD、时钟样式、售票机外观、安检机没收液体、售卖机药水池等）保存在<strong>方块实体 NBT</strong> 中，随存档 / 方块携带，不会出现在 <code>config/</code> 中。</li>
+            <li>广告分类与图片来自<strong>资源包</strong>（<code>assets/mtrlte/pids_xiamen_ads.json</code> 及对应图片），不属于这两个 JSON。</li>
+            <li>仪表板的全局广告集（选择的广告列表）与部分全局权限另行保存在存档或世界数据中。</li>
+          </ul>
+
+          <div class="callout warn"><span class="tag">注意</span><div>手动编辑 JSON 前请先备份；JSON 语法错误时模组会记录警告并使用默认值，可能导致你的设置暂时失效。</div></div>
+        </article>
+
+        <!-- ==================== FAQ ==================== -->
+        <article class="page" id="faq" data-title="常见问题" data-group="参考">
+          <p class="page-eyebrow">参考</p>
+          <h1>常见问题</h1>
+          <p class="lead">以下问题按内测版本 v4.0.0 的文档与源码整理；若仍未解决，请到 GitHub Issues 反馈。</p>
+
+          <details class="faq" open>
+            <summary>LTEDC 和 LTE 是同一个模组吗？需要都安装吗？</summary>
+            <div class="faq-body"><p>不是。LTEDC 只做车站装饰，LTE 是独立的优化工程（灯光、光束、碰撞、撞飞、道床判定等）。两者互不依赖，可以同时安装；模组 ID 仍为 <code>mtrlte</code>，方块 ID 与拆分前一致。</p></div>
+          </details>
+          <details class="faq">
+            <summary>安装 LTEDC 需要先装什么？</summary>
+            <div class="faq-body"><p>需要对应版本的 Minecraft Java（1.18.2 / 1.19.2 / 1.20.1 / 1.20.4）、Fabric Loader、Fabric API 与 MTR 4.x。客户端与专用服务端都需要安装；Mod Menu 为可选项。</p></div>
+          </details>
+          <details class="faq">
+            <summary>为什么 PIDS 不显示列车信息或显示未绑定？</summary>
+            <div class="faq-body"><p>PIDS 需要绑定到站台或轨道节点才会读取到站数据：右键 PIDS 再右键站台方块 / 同轨道节点（顺序可反）。若提示「这里附近没有站台」「未能检索到站台」，请靠近站台再操作。另外请确认 MTR 的线路与列车运行正常、该站台已有到场数据。</p></div>
+          </details>
+          <details class="faq">
+            <summary>PIDS 的广告区是空的 / 提示没有广告分类？</summary>
+            <div class="faq-body"><p>广告由资源包提供：先在「选项 → 资源包」启用带广告清单的资源包，或在 PIDS 配置界面点击「导入资源包…」。模组只内置默认的厦门风景广告；TRT、USE 等模组的兼容广告资源包也可加载。若某个分类的图已被移除，界面会标注「（资源包里已经没有这张图）」。</p></div>
+          </details>
+          <details class="faq">
+            <summary>没有安装方速模组，能用方速风格的屏蔽门吗？</summary>
+            <div class="faq-body"><p>可以。方速风格屏蔽门搬运版（<code>fangsu_psd_*</code>）的几何与贴图随 LTEDC 的 jar 分发，不需要安装方速。若售票机界面提示未安装方速，可按提示用刷子右键切到 MTR 原版界面。</p></div>
+          </details>
+          <details class="faq">
+            <summary>屏蔽门不自动开门 / 线路颜色不对怎么办？</summary>
+            <div class="faq-body"><p>屏蔽门的开关联动继承 MTR，请先确认 MTR 站台与列车到站正常。线路条带颜色默认跟随 MTR 线路色，可在 <code>config/mtrlte_decor.json</code> 中用 <code>lineColors</code> 覆盖；线路归属 / 朝向用刷子右键切换，形态用剪刀右键切换。门灯颜色可通过 <code>doorLightColor</code> 与 <code>doorLightByLine</code> 调整。</p></div>
+          </details>
+          <details class="faq">
+            <summary>发车倒数器的数字朝向不对 / 显示异常？</summary>
+            <div class="faq-body"><p>用 <code>/mtr_lte dep</code> 逐档翻方向，或 <code>/mtr_lte dep normal|mirror|flip|rotate</code> 直接指定。若数字时间不对，可开启取证日志 <code>/mtr_lte dep debug on</code> 复现后把日志附到反馈里。</p></div>
+          </details>
+          <details class="faq">
+            <summary>更新版本会丢方块或坏档吗？</summary>
+            <div class="faq-body"><p>模组 ID 与方块 ID 在拆分前后保持一致，正常更新不需要重建方块。但当前为内测阶段，不保证跨版本存档兼容；更新前请备份存档，并先在测试存档验证。</p></div>
+          </details>
+          <details class="faq">
+            <summary>为什么在官网 / GitHub 找不到下载按钮？</summary>
+            <div class="faq-body"><p>LTEDC 处于小范围定向内测，构建仅通过 GitHub Releases 发布，请勿使用来源不明的第三方「内测包」。官网首次访问需阅读《LTEDC 用户协议》与《内测说明》并同意后才能进入。</p></div>
+          </details>
+          <details class="faq">
+            <summary>如何反馈问题？需要提供什么？</summary>
+            <div class="faq-body">
+              <p>请到 GitHub Issues 提交，并尽量附上：</p>
+              <ul>
+                <li>Minecraft 版本、Fabric API 版本、MTR 版本、LTEDC 版本；</li>
+                <li>复现步骤与截图（或短视频）；</li>
+                <li>崩溃报告，或 <code>logs/latest.log</code>（倒数器问题请先 <code>/mtr_lte dep debug on</code> 复现）；</li>
+                <li>问题涉及单块配置还是仪表板全局配置；</li>
+                <li>是否同时安装了 LTE、方速等模组。</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+
+        <!-- ==================== ABOUT ==================== -->
+        <article class="page" id="about" data-title="版本与许可" data-group="参考">
+          <p class="page-eyebrow">参考</p>
+          <h1>版本与许可</h1>
+          <p class="lead">本页记录维基对应的版本信息、作者与许可概览。完整第三方声明请以仓库中的 <code>NOTICE.md</code>、<code>LICENSE</code> 与 <code>LICENSES/</code> 为准。</p>
+
+          <h2 id="version">版本信息</h2>
+          <div class="table-wrap narrow">
+            <table>
+              <tbody>
+                <tr><th style="width:160px">模组版本</th><td><code>4.0.0</code>（内测）</td></tr>
+                <tr><th>Minecraft 版本</th><td>1.18.2 / 1.19.2 / 1.20.1 / 1.20.4（<code>gradle.properties</code> 默认 <code>mcver=1.20.4</code>）</td></tr>
+                <tr><th>MTR 基线</th><td>4.0.6</td></tr>
+                <tr><th>模组 ID</th><td><code>mtrlte</code></td></tr>
+                <tr><th>归档名</th><td><code>LTED-MTR4</code>；构建产物 <code>lted-&lt;version&gt;.jar</code></td></tr>
+                <tr><th>作者</th><td>厦航在拍车的无名机长（kigurumiLTY）、攸宁（<code>__YouNing__</code>）及贡献者</td></tr>
+                <tr><th>旧项目名 / 仓库</th><td>本模组由外部光源相关工程演化而来；原仓库见<a href="https://github.com/longqiuting/mtr-external-lights" target="_blank" rel="noopener noreferrer">longqiuting/mtr-external-lights</a></td></tr>
+                <tr><th>构建要求</th><td>JDK 21、Gradle 8.14（fabric-loom 1.11.8）</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="license">本模组许可证：MITNC-1.0</h2>
+          <ul>
+            <li>许可证名称：<strong>MIT + NO CLAUDE License（MITNC-1.0）</strong>，SPDX 标识 <code>LicenseRef-MITNC-1.0</code>。</li>
+            <li>基于 MIT 许可：允许使用、复制、修改、合并、发布、分发、再许可与销售，但必须保留版权声明、许可声明与第 2 节（NO CLAUDE 排除条款），衍生作品亦须保持该条款。</li>
+            <li><strong>第 2 节排除条款：</strong>明确不向 Anthropic, PBC 及其关联方等「Excluded Party」授予任何权利，并对文本与数据挖掘作出退出声明。普通用户与整合包作者不受影响，只需按 MIT 要求保留声明。</li>
+            <li>完整文本见仓库 <code>LICENSE</code> 文件；你的使用同时受<a href="../../legal/ltedc.html">《LTEDC 用户协议》</a>补充约定约束（第三方商标与标识使用、署名保护、现状交付、责任限制与争议解决等）。</li>
+          </ul>
+
+          <h2 id="third-party">第三方组件与声明</h2>
+          <p>根据仓库 <code>NOTICE.md</code>，本模组包含或参考了以下第三方内容（节选，完整列表与许可文本见 <code>NOTICE.md</code> 与 <code>LICENSES/</code>）：</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th style="width:220px">来源</th><th style="width:140px">许可</th><th>用途</th></tr></thead>
+              <tbody>
+                <tr><td>MTR（jonafanho / Minecraft-Transit-Railway）</td><td>MIT</td><td>屏蔽门（PSD / APG）实现移植；若干模型、贴图与音效沿用</td></tr>
+                <tr><td>南滨创意（Nanbin Create）</td><td>MIT</td><td>闸机音效</td></tr>
+                <tr><td>真实城市建设（RCC）</td><td>LGPL-3.0</td><td>站台 / 装饰相关资源或实现</td></tr>
+                <tr><td>MTR 车站装饰（MSD）</td><td>MIT</td><td>装饰相关内容</td></tr>
+                <tr><td>天津地铁（MTR3 Adapted）</td><td>GPL-3.0-only</td><td>仅参考其公开行为与字节码（PIDS 渲染、广告系统等思路）</td></tr>
+                <tr><td>方速（Fangsu）</td><td>见 NOTICE</td><td>方速风格屏蔽门兼容 / 搬运版</td></tr>
+                <tr><td>MTR PSD-LCD</td><td>MIT</td><td>PSD-LCD 相关参考</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small">上表为概览，具体文件级比对与许可依据（含 MD5 核对说明）以仓库 <code>NOTICE.md</code> 为准。</p>
+
+          <h2 id="sources">本维基的内容来源</h2>
+          <ul>
+            <li>仓库 <code>README.md</code>（功能与安装说明）、<code>NOTICE.md</code>（第三方许可）、<code>gradle.properties</code>（版本与支持范围）。</li>
+            <li>模组语言文件 <code>assets/mtrlte/lang/zh_cn.json</code> 与公开源码（命令、配置字段、<code>PidsXiamenSettings</code>、<code>DecorConfig</code>、<code>ClockConfig</code> 等）。</li>
+            <li>整理日期：2026-12-26。若与游戏内实际不一致，以仓库当前代码与游戏内表现为准。</li>
+          </ul>
+
+          <div class="callout"><span class="tag">相关</span><div>官网：<a href="../../LTEDC/">youning2233.github.io/LTEDC/</a> · 用户协议：<a href="../../legal/ltedc.html">/legal/ltedc.html</a> · 问题反馈：<a href="https://github.com/YouNing2233/LTY-s-Transit-Expansion-Decoration-For-MTR4/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a></div></div>
+        </article>
+
+        <!-- ==================== LINKS ==================== -->
+        <article class="page" id="links" data-title="相关链接" data-group="参考">
+          <p class="page-eyebrow">参考</p>
+          <h1>相关链接</h1>
+          <p class="lead">官网、协议、源码与反馈渠道的集中入口。</p>
+
+          <h2 id="official">本站与协议</h2>
+          <div class="cards">
+            <a class="card-link" href="../../LTEDC/"><strong>LTEDC 官网</strong><span>产品介绍、功能特性、安装与内测说明（首次访问需同意协议）。</span></a>
+            <a class="card-link" href="../../legal/ltedc.html"><strong>《LTEDC 用户协议》</strong><span>授权范围、第三方组件、现状交付与责任限制。</span></a>
+            <a class="card-link" href="../../legal/"><strong>YRS协议中心</strong><span>全部模组协议与语言切换入口。</span></a>
+            <a class="card-link" href="../../"><strong>个人主页占位页</strong><span>主站仍在建设中，当前提供各子站入口。</span></a>
+          </div>
+
+          <h2 id="repo">源码与发布</h2>
+          <div class="cards">
+            <a class="card-link" href="https://github.com/YouNing2233/LTY-s-Transit-Expansion-Decoration-For-MTR4" target="_blank" rel="noopener noreferrer"><strong>GitHub 仓库</strong><span>源码、README、NOTICE.md、LICENSE 与提交记录。</span></a>
+            <a class="card-link" href="https://github.com/YouNing2233/LTY-s-Transit-Expansion-Decoration-For-MTR4/releases" target="_blank" rel="noopener noreferrer"><strong>GitHub Releases</strong><span>内测构建的唯一发布渠道。</span></a>
+            <a class="card-link" href="https://github.com/YouNing2233/LTY-s-Transit-Expansion-Decoration-For-MTR4/issues" target="_blank" rel="noopener noreferrer"><strong>问题反馈（Issues）</strong><span>提交崩溃、显示异常、兼容性与功能建议。</span></a>
+            <a class="card-link" href="https://github.com/longqiuting/mtr-external-lights" target="_blank" rel="noopener noreferrer"><strong>原仓库（mtr-external-lights）</strong><span>项目演化来源。</span></a>
+          </div>
+
+          <h2 id="upstream">相关模组</h2>
+          <ul>
+            <li><strong>MTR（Minecraft Transit Railway）：</strong>LTEDC 的前置与数据来源，需 4.x 版本。</li>
+            <li><strong>Fabric API：</strong>Fabric 模组必需前置。</li>
+            <li><strong>Mod Menu：</strong>可选，用于从模组列表打开 LTED 仪表板。</li>
+            <li><strong>LTE：</strong>独立的优化工程，与本模组可同时安装、互不依赖（本仓库不包含其内容）。</li>
+          </ul>
+        </article>
+
+        <div class="page-foot">
+          <span>LTEDC Wiki · 适用于 v4.0.0 内测版本 · 整理于 2026-12-26</span>
+          <span>内容依据仓库文档与源码；发现错误请到 <a href="https://github.com/YouNing2233/LTY-s-Transit-Expansion-Decoration-For-MTR4/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> 指出。</span>
+        </div>
+      </div>
+
+      <aside class="page-toc" id="pageToc" aria-label="本页目录" hidden>
+        <p class="toc-title">本页目录</p>
+        <nav id="tocNav"></nav>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var app = document.getElementById('app');
+  var sidebar = document.getElementById('sidebar');
+  var scrim = document.getElementById('scrim');
+  var menuBtn = document.getElementById('menuBtn');
+  var crumbPage = document.getElementById('crumbPage');
+  var tocWrap = document.getElementById('pageToc');
+  var tocNav = document.getElementById('tocNav');
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-link[href^="#/"]'));
+  var searchBox = document.getElementById('searchBox');
+  var searchInput = document.getElementById('searchInput');
+  var searchClear = document.getElementById('searchClear');
+  var searchResults = document.getElementById('searchResults');
+  var sideScroll = document.getElementById('sideScroll');
+  var baseTitle = 'LTEDC Wiki · 使用维基';
+  var currentPage = 'home';
+  var index = [];
+
+  function navOpen(open) {
+    app.classList.toggle('nav-open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', open ? '关闭导航' : '打开导航');
+  }
+  menuBtn.addEventListener('click', function () { navOpen(!app.classList.contains('nav-open')); });
+  scrim.addEventListener('click', function () { navOpen(false); });
+  sidebar.addEventListener('click', function (e) {
+    if (e.target.closest('a') && window.innerWidth < 1024) navOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      navOpen(false);
+      if (searchResults.classList.contains('is-open')) hideSearch();
+    }
+  });
+
+  /* ---------- build search index ---------- */
+  pages.forEach(function (article) {
+    var clone = article.cloneNode(true);
+    index.push({
+      id: article.id,
+      title: article.getAttribute('data-title') || article.id,
+      group: article.getAttribute('data-group') || '',
+      text: (clone.textContent || '').replace(/\s+/g, ' ').trim()
+    });
+  });
+
+  function escHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function highlight(text, q) {
+    var safe = escHtml(text);
+    if (!q) return safe;
+    var escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    try {
+      return safe.replace(new RegExp('(' + escaped + ')', 'gi'), '<mark>$1</mark>');
+    } catch (e) { return safe; }
+  }
+  function hideSearch() {
+    searchResults.classList.remove('is-open');
+    searchResults.innerHTML = '';
+  }
+  function runSearch() {
+    var q = searchInput.value.trim();
+    searchBox.classList.toggle('has-value', q.length > 0);
+    if (!q) { hideSearch(); return; }
+    var lower = q.toLowerCase();
+    var hits = [];
+    index.forEach(function (p) {
+      var titleHit = p.title.toLowerCase().indexOf(lower) !== -1;
+      var textPos = p.text.toLowerCase().indexOf(lower);
+      if (!titleHit && textPos === -1) return;
+      var snippet = '';
+      if (textPos !== -1) {
+        var start = Math.max(0, textPos - 26);
+        var end = Math.min(p.text.length, textPos + q.length + 54);
+        snippet = (start > 0 ? '…' : '') + p.text.slice(start, end) + (end < p.text.length ? '…' : '');
+      } else {
+        snippet = p.group ? p.group : p.title;
+      }
+      hits.push({ p: p, snippet: snippet, titleHit: titleHit, textPos: textPos });
+    });
+    hits.sort(function (a, b) {
+      if (a.titleHit !== b.titleHit) return a.titleHit ? -1 : 1;
+      return a.textPos - b.textPos;
+    });
+    if (!hits.length) {
+      searchResults.innerHTML = '<div class="search-empty">没有找到与「' + escHtml(q) + '」相关的内容。试试「PIDS」「屏蔽门」「时钟」「配置」等关键词。</div>';
+    } else {
+      var html = '<div class="search-head">找到 ' + hits.length + ' 个页面</div>';
+      hits.slice(0, 8).forEach(function (h) {
+        html += '<a class="search-hit" href="#/' + h.p.id + '" data-search-hit="1">' +
+          '<strong>' + highlight(h.p.title, q) + '<span style="display:inline;font-weight:400;color:#9a9aa3;font-size:11px;margin-left:6px">' + escHtml(h.p.group) + '</span></strong>' +
+          '<span>' + highlight(h.snippet, q) + '</span></a>';
+      });
+      searchResults.innerHTML = html;
+    }
+    searchResults.classList.add('is-open');
+    sideScroll.scrollTop = 0;
+  }
+  var searchTimer = null;
+  searchInput.addEventListener('input', function () {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(runSearch, 90);
+  });
+  searchInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+      var first = searchResults.querySelector('.search-hit');
+      if (first) { e.preventDefault(); first.click(); }
+    }
+  });
+  searchClear.addEventListener('click', function () {
+    searchInput.value = '';
+    searchBox.classList.remove('has-value');
+    hideSearch();
+    searchInput.focus();
+  });
+  searchResults.addEventListener('click', function (e) {
+    var hit = e.target.closest('.search-hit');
+    if (!hit) return;
+    searchInput.value = '';
+    searchBox.classList.remove('has-value');
+    hideSearch();
+  });
+  document.addEventListener('keydown', function (e) {
+    var tag = (document.activeElement && document.activeElement.tagName) || '';
+    var typing = tag === 'INPUT' || tag === 'TEXTAREA' || (document.activeElement && document.activeElement.isContentEditable);
+    if (e.key === '/' && !typing) {
+      e.preventDefault();
+      if (window.innerWidth < 1024) navOpen(true);
+      searchInput.focus();
+      searchInput.select();
+    } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (window.innerWidth < 1024) navOpen(true);
+      searchInput.focus();
+      searchInput.select();
+    }
+  });
+
+  /* ---------- TOC ---------- */
+  var tocButtons = [];
+  function buildToc(article) {
+    var heads = Array.prototype.slice.call(article.querySelectorAll('h2[id], h3[id]'));
+    tocNav.innerHTML = '';
+    tocButtons = [];
+    if (heads.length < 2) { tocWrap.hidden = true; return; }
+    tocWrap.hidden = false;
+    heads.forEach(function (h) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'toc-link' + (h.tagName === 'H3' ? ' is-sub' : '');
+      btn.textContent = h.textContent;
+      btn.setAttribute('data-target', h.id);
+      btn.addEventListener('click', function () {
+        var target = document.getElementById(h.id);
+        if (!target) return;
+        var y = target.getBoundingClientRect().top + window.pageYOffset - 74;
+        window.scrollTo({ top: y < 0 ? 0 : y, behavior: 'smooth' });
+        setActiveToc(h.id);
+      });
+      tocNav.appendChild(btn);
+      tocButtons.push({ id: h.id, el: btn });
+    });
+    setActiveToc(heads[0].id);
+  }
+  function setActiveToc(id) {
+    tocButtons.forEach(function (b) {
+      b.el.classList.toggle('is-active', b.id === id);
+    });
+  }
+  function syncTocOnScroll() {
+    if (tocWrap.hidden || !tocButtons.length) return;
+    var active = tocButtons[0].id;
+    for (var i = 0; i < tocButtons.length; i++) {
+      var el = document.getElementById(tocButtons[i].id);
+      if (el && el.getBoundingClientRect().top <= 110) active = tocButtons[i].id;
+      else break;
+    }
+    setActiveToc(active);
+  }
+  var tocTick = false;
+  window.addEventListener('scroll', function () {
+    if (tocTick) return;
+    tocTick = true;
+    window.requestAnimationFrame(function () { tocTick = false; syncTocOnScroll(); });
+  }, { passive: true });
+
+  /* ---------- router ---------- */
+  function parseHash() {
+    var h = (window.location.hash || '').replace(/^#\/?/, '');
+    h = h.split(/[?#]/)[0];
+    return h || 'home';
+  }
+  function show(id) {
+    var target = document.getElementById(id);
+    if (!target || !target.classList.contains('page')) {
+      id = 'home';
+      target = document.getElementById(id);
+    }
+    currentPage = id;
+    pages.forEach(function (p) { p.classList.toggle('is-active', p === target); });
+    navLinks.forEach(function (a) {
+      var on = a.getAttribute('href') === '#/' + id;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    var title = target.getAttribute('data-title') || '首页';
+    crumbPage.textContent = title;
+    document.title = id === 'home' ? baseTitle : title + ' · LTEDC Wiki';
+    buildToc(target);
+    window.scrollTo(0, 0);
+    navOpen(false);
+  }
+  window.addEventListener('hashchange', function () { show(parseHash()); });
+  show(parseHash());
+})();
+</script>
+</body>
+</html>
