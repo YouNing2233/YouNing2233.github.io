@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="gate-locked">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("ltedc_gate_v1")==="1")document.documentElement.classList.remove("gate-locked");}catch(e){}</script>
 <title>LTEDC · MTR 4.x 装饰拓展模组</title>
-<meta name="description" content="LTEDC（LTY's Transit Expansion Decoration For MTR4）是 MTR 4.x 的装饰拓展模组，当前处于内测阶段，暂不开放下载。">
+<meta name="description" content="LTEDC（LTY's Transit Expansion Decoration For MTR4）是 MTR 4.x 的装饰拓展模组，当前处于内测阶段，构建通过 GitHub Releases 发布。">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html{height:100%;-webkit-text-size-adjust:100%}
@@ -85,6 +86,8 @@ svg{display:block}
 
 /* notice composer */
 .composer{display:flex;align-items:center;gap:14px;max-width:640px;margin:22px auto 0;padding:11px 11px 11px 18px;text-align:left;background:#ffffff;border:1px solid #e2e2e6;border-radius:26px;box-shadow:0 8px 26px rgba(13,13,13,.06)}
+.composer{text-decoration:none;color:inherit}
+a.composer:hover{border-color:#c9c9d0;box-shadow:0 10px 30px rgba(13,13,13,.09)}
 .composer-icon{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;flex:0 0 32px;border-radius:50%;background:var(--surface-2);color:var(--text-2)}
 .composer-icon svg{width:16px;height:16px}
 .composer-text{flex:1;min-width:0}
@@ -120,6 +123,8 @@ svg{display:block}
 .steps li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #f0f0f2;font-size:13px;line-height:1.6;color:var(--text-2)}
 .steps li:last-child{border-bottom:0}
 .step-no{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex:0 0 20px;margin-top:1px;border-radius:50%;background:var(--surface-2);font-size:11.5px;font-weight:600;line-height:1;color:var(--text)}
+.inline-link{color:var(--text);text-decoration:underline;text-decoration-color:#c9c9d3;text-underline-offset:2px}
+.inline-link:hover{text-decoration-color:#0d0d0d}
 .steps code,.spec-list code{font-family:ui-monospace,SFMono-Regular,"Cascadia Mono",Consolas,monospace;font-size:12px;background:var(--surface-2);padding:1px 5px;border-radius:5px;color:var(--text)}
 .spec-list{margin:0;padding:4px 14px}
 .spec-list > div{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid #f0f0f2;font-size:13px;line-height:1.6}
@@ -128,7 +133,7 @@ svg{display:block}
 .spec-list dd{flex:1;min-width:0;margin:0;color:var(--text-2);overflow-wrap:anywhere}
 
 /* beta */
-.beta-card{display:flex;gap:14px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.beta-card{display:flex;gap:14px;padding:15px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
 .beta-icon{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:0 0 38px;border:1px solid var(--line);border-radius:11px;background:#ffffff;color:var(--text)}
 .beta-icon svg{width:19px;height:19px}
 .beta-card h3{margin:1px 0 4px;font-size:15px;line-height:1.45;font-weight:600}
@@ -138,6 +143,19 @@ svg{display:block}
 .beta-list li + li{margin-top:2px}
 .beta-list li::before{content:"";position:absolute;left:2px;top:.68em;width:5px;height:5px;border-radius:50%;background:#9a9aa8}
 .beta-list a{color:var(--text);text-decoration:underline;text-decoration-color:#c9c9d3;text-underline-offset:2px}
+.notes-head{margin:12px 0 7px;font-size:12.5px;line-height:1.5;font-weight:600;letter-spacing:.02em;color:var(--muted)}
+.note-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.note-card{border:1px solid var(--line);border-radius:14px;padding:11px 14px 10px;background:#ffffff}
+.note-card h4{display:flex;align-items:center;gap:8px;margin:0 0 5px;font-size:13.5px;line-height:1.45;font-weight:600;letter-spacing:-.005em}
+.note-no{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex:0 0 20px;border-radius:6px;background:var(--surface-2);font-size:11px;font-weight:600;line-height:1;color:var(--text)}
+.note-list{margin:0;padding:0;list-style:none}
+.note-list li{position:relative;padding-left:13px;font-size:12.5px;line-height:1.64;color:#55555f}
+.note-list li + li{margin-top:2px}
+.note-list li::before{content:"";position:absolute;left:1px;top:.66em;width:4px;height:4px;border-radius:50%;background:#9a9aa8}
+.note-list code{font-family:ui-monospace,SFMono-Regular,"Cascadia Mono",Consolas,monospace;font-size:11.5px;background:var(--surface-2);padding:1px 5px;border-radius:5px;color:var(--text)}
+.beta-foot{margin:8px 0 0;font-size:12px;line-height:1.65;color:var(--faint)}
+.beta-foot a{color:var(--muted);text-decoration:underline;text-decoration-color:#c9c9d3;text-underline-offset:2px}
+.beta-foot a:hover{color:var(--text)}
 
 /* footer (pinned under content) */
 .site-footer{flex:none;border-top:1px solid var(--line);padding:9px 24px;background:#ffffff}
@@ -163,6 +181,65 @@ svg{display:block}
   .side-status .st-desc{display:none}
   .side-status .st-meta{margin-top:5px;padding-top:5px}
 }
+
+/* shorter windows: compact beta notes so they still fit without scrolling */
+@media (max-height:860px){
+  .beta-card{padding:11px 15px;gap:12px}
+  .beta-icon{width:34px;height:34px;flex-basis:34px}
+  .beta-card h3{margin-bottom:2px;font-size:14px}
+  .beta-card p,.beta-list li{font-size:12.5px;line-height:1.55}
+  .beta-list{margin-top:4px}
+  .beta-list li + li{margin-top:1px}
+  .notes-head{margin:8px 0 6px}
+  .note-card{padding:9px 12px 8px}
+  .note-card h4{margin-bottom:3px;font-size:13px}
+  .note-list li{font-size:12px;line-height:1.56}
+  .beta-foot{margin-top:6px;font-size:11.5px}
+}
+
+
+/* ---------- first-visit agreement gate ---------- */
+.gate-locked .app{visibility:hidden}
+.gate{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(247,247,248,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.gate.is-open{display:flex}
+.gate-dialog{width:min(92vw,520px);max-height:calc(100vh - 32px);overflow-y:auto;padding:24px 24px 18px;border:1px solid #e7e7ea;border-radius:18px;background:#ffffff;box-shadow:0 24px 70px rgba(13,13,13,.16);scrollbar-width:thin}
+.gate-head{display:flex;align-items:center;gap:12px}
+.gate-mark{display:inline-flex;width:38px;height:38px;flex:0 0 38px;border-radius:11px;box-shadow:0 8px 18px rgba(13,13,13,.12)}
+.gate-mark svg{width:100%;height:100%}
+.gate-kicker{margin:0 0 1px;font-size:11.5px;line-height:1.5;letter-spacing:.04em;color:var(--faint)}
+.gate-head h2{margin:0;font-size:20px;line-height:1.35;font-weight:600;letter-spacing:-.015em}
+.gate-lead{margin:12px 0 14px;font-size:13px;line-height:1.68;color:var(--muted)}
+.gate-docs{display:flex;flex-direction:column;gap:8px}
+.gate-doc{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px 11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.gate-doc strong{display:block;font-size:13.5px;line-height:1.5;font-weight:600}
+.gate-doc span{display:block;font-size:12px;line-height:1.55;color:var(--muted)}
+.gate-link{display:inline-flex;align-items:center;gap:5px;flex:none;padding:6px 11px;border:1px solid var(--line-2);border-radius:999px;background:#ffffff;font:inherit;font-size:12.5px;line-height:1.4;color:var(--text);text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+.gate-link:hover{background:var(--surface-2);border-color:#c9c9d0}
+.gate-link svg{width:12px;height:12px;color:var(--muted)}
+.gate-beta{padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#ffffff}
+.gate-beta[hidden]{display:none}
+.gate-beta ul{margin:0;padding:0;list-style:none}
+.gate-beta li{position:relative;padding-left:12px;font-size:12.5px;line-height:1.65;color:var(--text-2)}
+.gate-beta li + li{margin-top:3px}
+.gate-beta li::before{content:"";position:absolute;left:0;top:.68em;width:4px;height:4px;border-radius:50%;background:#9a9aa8}
+.gate-check{display:flex;align-items:flex-start;gap:9px;margin-top:14px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;font-size:13px;line-height:1.6;color:var(--text);cursor:pointer;-webkit-user-select:none;user-select:none;transition:border-color .15s,background .15s}
+.gate-check:has(input:checked){border-color:#0d0d0d;background:var(--surface)}
+.gate-check input{-webkit-appearance:none;appearance:none;width:16px;height:16px;flex:0 0 16px;margin:2px 0 0;border:1.5px solid #b9b9c2;border-radius:4px;background:#ffffff;cursor:pointer;position:relative;transition:background .12s,border-color .12s}
+.gate-check input:checked{background:#0d0d0d;border-color:#0d0d0d}
+.gate-check input:checked::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #ffffff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.gate-check a{color:var(--text);text-decoration:underline;text-decoration-color:#c9c9d3;text-underline-offset:2px}
+.gate-exit{margin:12px 0 0;padding:11px 13px;border-radius:12px;background:var(--surface);font-size:13px;line-height:1.65;color:var(--text-2)}
+.gate-exit[hidden]{display:none}
+.gate-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.gate-btns{display:flex;gap:8px}
+.gate-count{font-size:12px;line-height:1.5;color:var(--muted);white-space:nowrap}
+.gate-btn{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 16px;border-radius:999px;font:inherit;font-size:13.5px;font-weight:500;line-height:1;cursor:pointer;transition:background .15s,border-color .15s,opacity .15s}
+.gate-btn.ghost{border:1px solid var(--line-2);background:#ffffff;color:var(--text-2)}
+.gate-btn.ghost:hover{background:var(--surface);color:var(--text)}
+.gate-btn.primary{border:1px solid #0d0d0d;background:#0d0d0d;color:#ffffff}
+.gate-btn.primary:hover:not(:disabled){background:#242424}
+.gate-btn.primary:disabled{opacity:.35;cursor:not-allowed}
+.gate-hint{margin:10px 0 0;text-align:right;font-size:11.5px;line-height:1.55;color:var(--faint)}
 
 /* ---------- responsive ---------- */
 @media (max-width:1023px){
@@ -196,14 +273,25 @@ svg{display:block}
   .grid{grid-template-columns:1fr;gap:8px}
   .top-link.opt{display:none}
   .top-divider{display:none}
-  .beta-card{flex-direction:column;gap:11px;padding:16px}
+  .beta-card{flex-direction:column;gap:11px;padding:15px 16px}
+  .gate-dialog{padding:20px 16px 14px;border-radius:16px}
+  .gate-head h2{font-size:18px}
+  .gate-doc{flex-direction:column;align-items:flex-start;gap:8px}
+  .gate-actions{flex-direction:column;align-items:stretch;gap:10px}
+  .gate-btns{flex-direction:column-reverse}
+  .gate-count{text-align:center}
+  .gate-btn{width:100%}
+  .gate-hint{text-align:center}
+  .note-grid{grid-template-columns:1fr;gap:8px}
+  .notes-head{margin-top:14px}
   .spec-list > div{flex-direction:column;gap:1px}
   .spec-list dt{flex:none}
 }
 @media print{
   body{overflow:visible;height:auto}
   .app{display:block;height:auto;overflow:visible}
-  .sidebar,.topbar,.scrim{display:none}
+  .sidebar,.topbar,.scrim,.gate{display:none !important}
+  .gate-locked .app{visibility:visible}
   .main{height:auto;margin-left:0;overflow:visible}
   .content{max-width:none;padding:0;overflow:visible}
   .view{display:flex !important;flex-direction:column;margin-bottom:24px}
@@ -243,6 +331,11 @@ svg{display:block}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>
         <span>内测说明</span>
       </a>
+      <a class="nav-item" href="https://github.com/YouNing2233/LTY-s-Transit-Expansion-Decoration-For-MTR4/releases" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg>
+        <span>下载</span>
+        <svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg>
+      </a>
     </nav>
 
     <nav class="nav-group" aria-label="相关链接">
@@ -271,7 +364,7 @@ svg{display:block}
 
     <div class="side-status">
       <p class="status-line"><span class="status-dot" aria-hidden="true"></span>内测阶段</p>
-      <p class="st-desc">暂不开放下载，公开渠道尚未提供安装包。</p>
+      <p class="st-desc">内测构建发布于 GitHub Releases。</p>
       <p class="st-meta">v4.0.0 · Minecraft 1.18.2 – 1.20.4</p>
     </div>
 
@@ -318,19 +411,19 @@ svg{display:block}
           <p class="hero-sub">LTY's Transit Expansion Decoration For MTR4</p>
           <p class="hero-desc">MTR 4.x 的装饰拓展模组。为车站补上屏蔽门与站台方块、PIDS 显示屏、发车倒数器、标识时钟以及一整套站内设备。</p>
 
-          <div class="composer" role="note" aria-label="内测状态">
+          <a class="composer" href="https://github.com/YouNing2233/LTY-s-Transit-Expansion-Decoration-For-MTR4/releases" target="_blank" rel="noopener noreferrer" aria-label="前往 GitHub Releases 下载 LTEDC">
             <span class="composer-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg>
             </span>
             <span class="composer-text">
-              <strong>内测进行中，暂不开放下载</strong>
-              <span>当前版本仅面向参与内测的成员，公开下载渠道尚未开放。</span>
+              <strong>获取 LTEDC（前往 GitHub Releases）</strong>
+              <span>内测构建统一在 Releases 页面发布，点击跳转下载。</span>
             </span>
             <span class="composer-send" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
             </span>
-          </div>
-          <p class="composer-note">公开版本发布后会在此页与 GitHub 仓库同步公告。使用前请阅读<a href="../legal/ltedc.html">《LTEDC 用户协议》</a>。</p>
+          </a>
+          <p class="composer-note">内测构建仅通过 GitHub Releases 发布，请勿从第三方渠道获取安装包。使用前请阅读<a href="../legal/ltedc.html">《LTEDC 用户协议》</a>。</p>
 
           <nav class="chips" aria-label="快捷入口">
             <a class="chip" href="#features" data-view="features">
@@ -412,7 +505,7 @@ svg{display:block}
       <section class="view" data-view="install" aria-label="安装与依赖">
         <div class="view-head">
           <h2 class="sec-head">安装与依赖</h2>
-          <p class="sec-desc">当前为内测阶段，安装说明供了解运行环境；正式安装包尚未公开发布。</p>
+          <p class="sec-desc">当前为内测阶段，以下说明供了解运行环境；构建请前往 <a class="inline-link" href="https://github.com/YouNing2233/LTY-s-Transit-Expansion-Decoration-For-MTR4/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a> 获取。</p>
         </div>
         <div class="split">
           <div>
@@ -422,7 +515,7 @@ svg{display:block}
               <div><dt>Minecraft</dt><dd>1.18.2 / 1.19.2 / 1.20.1 / 1.20.4</dd></div>
               <div><dt>安装位置</dt><dd>客户端与服务端均需安装</dd></div>
               <div><dt>模组标识符</dt><dd><code>mtrlte</code></dd></div>
-              <div><dt>当前版本</dt><dd>v4.0.0（内测，未公开发布）</dd></div>
+              <div><dt>当前版本</dt><dd>v4.0.0（内测，通过 GitHub Releases 发布）</dd></div>
               <div><dt>许可证</dt><dd>MITNC-1.0（MIT + NO CLAUDE）</dd></div>
             </dl>
           </div>
@@ -431,7 +524,7 @@ svg{display:block}
             <ol class="panel steps">
               <li><span class="step-no" aria-hidden="true">1</span><span>安装 Fabric Loader 与 Fabric API。</span></li>
               <li><span class="step-no" aria-hidden="true">2</span><span>安装 MTR 4.x。</span></li>
-              <li><span class="step-no" aria-hidden="true">3</span><span>将 <code>lted-&lt;version&gt;.jar</code> 放入 <code>mods/</code>（正式发布后提供）。</span></li>
+              <li><span class="step-no" aria-hidden="true">3</span><span>从 <a class="inline-link" href="https://github.com/YouNing2233/LTY-s-Transit-Expansion-Decoration-For-MTR4/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a> 下载对应版本的 <code>lted-&lt;version&gt;.jar</code>，放入 <code>mods/</code>。</span></li>
               <li><span class="step-no" aria-hidden="true">4</span><span>可选：在 Mod Menu 中点击「配置」打开 LTED 仪表板。</span></li>
             </ol>
           </div>
@@ -441,21 +534,62 @@ svg{display:block}
       <section class="view" data-view="beta" aria-label="内测说明">
         <div class="view-head">
           <h2 class="sec-head">内测说明</h2>
+          <p class="sec-desc">当前处于小范围定向内测，构建通过 GitHub Releases 发布；参与测试前请先了解以下注意事项。</p>
         </div>
         <div class="beta-card">
           <span class="beta-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle cx="12" cy="15.2" r="1.2"/></svg>
           </span>
           <div>
-            <h3>当前处于内测阶段，不开放下载</h3>
-            <p>LTEDC 目前由作者在小范围内测，本页面与 GitHub 仓库均不提供安装包下载：</p>
+            <h3>当前处于内测阶段，构建通过 GitHub Releases 发布</h3>
+            <p>LTEDC 目前由作者在小范围内测，安装包统一在 GitHub Releases 发布：</p>
             <ul class="beta-list">
-              <li>未开放任何公开下载链接，请勿从第三方渠道获取所谓「内测包」。</li>
+              <li>请只从 <a href="https://github.com/YouNing2233/LTY-s-Transit-Expansion-Decoration-For-MTR4/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a> 获取构建，勿使用第三方渠道提供的所谓「内测包」。</li>
               <li>内测期间功能、贴图与配置项仍会调整，模组版本与支持范围以正式发布时为准。</li>
-              <li>正式开放下载后，会在本页与 GitHub 仓库同步公告；使用前请先阅读<a href="../legal/ltedc.html">用户协议</a>。</li>
+              <li>使用前请先阅读<a href="../legal/ltedc.html">用户协议</a>，并了解下方内测注意事项。</li>
             </ul>
           </div>
         </div>
+
+        <h3 class="notes-head">内测注意事项</h3>
+        <div class="note-grid">
+          <article class="note-card">
+            <h4><span class="note-no" aria-hidden="true">1</span>测试范围与存档安全</h4>
+            <ul class="note-list">
+              <li>内测构建通过 GitHub Releases 定向提供给受邀测试者；来自其他渠道的转载版本可能被改动，请勿使用。</li>
+              <li>请先在测试存档或已备份的世界中试用，不要直接用于正式存档或公共服务器。</li>
+              <li>内测期不保证存档与方块数据的跨版本兼容，升级前请保留旧存档备份。</li>
+            </ul>
+          </article>
+
+          <article class="note-card">
+            <h4><span class="note-no" aria-hidden="true">2</span>环境匹配</h4>
+            <ul class="note-list">
+              <li>需要 Minecraft Java 1.18.2 / 1.19.2 / 1.20.1 / 1.20.4，以及 Fabric Loader、Fabric API 与 MTR 4.x。</li>
+              <li>不同 Minecraft 版本使用各自对应的构建，请勿混用；客户端与服务端均需安装。</li>
+              <li>本模组只提供装饰内容，不包含 LTE 的优化功能，两者可同时安装、互不依赖。</li>
+            </ul>
+          </article>
+
+          <article class="note-card">
+            <h4><span class="note-no" aria-hidden="true">3</span>已知限制</h4>
+            <ul class="note-list">
+              <li>内测期间方块、贴图、配方与配置项均可能调整，部分界面与文案仍在打磨。</li>
+              <li>PIDS 广告表通过资源包配置；eyecandy 采用运行时 <code>.obj</code> 几何，大量摆放或首次加载时可能有性能开销。</li>
+              <li>请勿将内测表现（含未完成内容）作为正式版本功能对外承诺。</li>
+            </ul>
+          </article>
+
+          <article class="note-card">
+            <h4><span class="note-no" aria-hidden="true">4</span>问题反馈</h4>
+            <ul class="note-list">
+              <li>请通过 <a href="https://github.com/YouNing2233/LTY-s-Transit-Expansion-Decoration-For-MTR4/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> 反馈，并附上 Minecraft 版本、Fabric API 与 MTR 版本、复现步骤及截图。</li>
+              <li>遇到崩溃或渲染异常，请一并提供崩溃报告或 <code>latest.log</code>，并说明是单方块配置（刷子右键）还是仪表板全局配置。</li>
+              <li>发车倒数器显示异常时，可先执行 <code>/mtr_lte dep debug on</code> 采集日志后再反馈。</li>
+            </ul>
+          </article>
+        </div>
+        <p class="beta-foot">内测构建同样按「现状」交付，不提供额外保证；因未备份、用于正式存档或超出支持范围运行造成的损失，由使用者自行承担。完整条款见<a href="../legal/ltedc.html">《LTEDC 用户协议》</a>。</p>
       </section>
 
     </main>
@@ -475,6 +609,58 @@ svg{display:block}
   </div>
 </div>
 
+<!-- first-visit agreement gate -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" aria-describedby="gateLead">
+  <div class="gate-dialog">
+    <div class="gate-head">
+      <span class="gate-mark" aria-hidden="true"><svg viewBox="0 0 22 22" fill="none"><rect width="22" height="22" rx="5" fill="#0d0d0d"/><path d="M6 8h10M6 11h10M6 14h6" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+      <div>
+        <p class="gate-kicker">LTEDC · 内测阶段</p>
+        <h2 id="gateTitle">使用前请阅读并同意</h2>
+      </div>
+    </div>
+    <p class="gate-lead" id="gateLead">进入本站前，请先阅读以下两份文件，它们说明了授权范围、内测注意事项与风险承担方式。</p>
+    <div class="gate-docs">
+      <div class="gate-doc">
+        <div>
+          <strong>《LTEDC 用户协议》</strong>
+          <span>授权范围、第三方组件许可、现状交付与责任限制</span>
+        </div>
+        <a class="gate-link" href="../legal/ltedc.html" target="_blank" rel="noopener noreferrer">阅读全文<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></a>
+      </div>
+      <div class="gate-doc">
+        <div>
+          <strong>《内测说明》</strong>
+          <span>内测范围、存档备份、环境匹配与问题反馈</span>
+        </div>
+        <button class="gate-link" type="button" id="gateBetaToggle" aria-expanded="false" aria-controls="gateBeta">展开阅读</button>
+      </div>
+      <div class="gate-beta" id="gateBeta" hidden>
+        <ul>
+          <li>内测构建仅通过 GitHub Releases 发布并定向提供给受邀测试者，请勿使用来源不明的「内测包」。</li>
+          <li>请先在测试存档或已备份的世界中试用；内测期不保证存档与方块数据的跨版本兼容。</li>
+          <li>需要 Minecraft 1.18.2 / 1.19.2 / 1.20.1 / 1.20.4，配合 Fabric Loader、Fabric API 与 MTR 4.x；客户端与服务端均需安装。</li>
+          <li>功能、贴图与配置项仍可能调整；问题请通过 GitHub Issues 反馈并附版本、日志与复现步骤。</li>
+          <li>内测构建按「现状」交付，因未备份或超出支持范围运行造成的损失由使用者自行承担。</li>
+        </ul>
+      </div>
+    </div>
+    <label class="gate-check" for="gateAgree">
+      <input type="checkbox" id="gateAgree">
+      <span>我已阅读并同意<a href="../legal/ltedc.html" target="_blank" rel="noopener noreferrer">《LTEDC 用户协议》</a>与《内测说明》</span>
+    </label>
+    <p class="gate-exit" id="gateExit" hidden>已退出。如果标签页没有自动关闭，请直接关闭此标签页。</p>
+    <div class="gate-actions">
+      <span class="gate-count" id="gateCount" role="status" aria-live="polite">请阅读至少 15 秒（还需 15 秒）</span>
+      <div class="gate-btns">
+        <button class="gate-btn ghost" id="gateReject" type="button">不同意并退出</button>
+        <button class="gate-btn primary" id="gateAccept" type="button" disabled>同意并进入</button>
+      </div>
+    </div>
+    <p class="gate-hint">需等待 15 秒阅读倒计时结束并勾选同意后方可进入；同意后将在本浏览器记住你的选择，不再重复提示。</p>
+  </div>
+</div>
+
 <script>
 (function () {
   var app = document.getElementById('app');
@@ -483,6 +669,88 @@ svg{display:block}
   var sidebar = document.getElementById('sidebar');
   var content = document.getElementById('content');
   var topTitle = document.getElementById('topTitle');
+
+  /* ---------- first-visit agreement gate ---------- */
+  var gate = document.getElementById('gate');
+  var gateDialog = gate.querySelector('.gate-dialog');
+  var gateAgree = document.getElementById('gateAgree');
+  var gateAccept = document.getElementById('gateAccept');
+  var gateReject = document.getElementById('gateReject');
+  var gateBetaToggle = document.getElementById('gateBetaToggle');
+  var gateBeta = document.getElementById('gateBeta');
+  var gateExit = document.getElementById('gateExit');
+  var gateCount = document.getElementById('gateCount');
+  var gateKey = 'ltedc_gate_v1';
+  var gateReadSeconds = 15;
+  var gateReady = false;
+  var gateTimer = null;
+
+  if (document.documentElement.classList.contains('gate-locked')) {
+    gate.classList.add('is-open');
+    app.setAttribute('inert', '');
+    app.setAttribute('aria-hidden', 'true');
+
+    var gateDeadline = Date.now() + gateReadSeconds * 1000;
+    function gateSync() {
+      var left = Math.max(0, Math.ceil((gateDeadline - Date.now()) / 1000));
+      if (left <= 0) {
+        gateReady = true;
+        if (gateTimer) { clearInterval(gateTimer); gateTimer = null; }
+      }
+      gateAccept.disabled = !(gateReady && gateAgree.checked);
+      if (!gateReady) {
+        gateCount.textContent = '请阅读至少 ' + gateReadSeconds + ' 秒（还需 ' + left + ' 秒）';
+      } else {
+        gateCount.textContent = gateAgree.checked ? '阅读时间已满足，可点击进入' : '阅读时间已满足，请勾选同意';
+      }
+    }
+    gateSync();
+    gateTimer = setInterval(gateSync, 250);
+
+    gateAgree.addEventListener('change', gateSync);
+    gateBetaToggle.addEventListener('click', function () {
+      var open = gateBeta.hidden;
+      gateBeta.hidden = !open;
+      gateBetaToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      gateBetaToggle.textContent = open ? '收起' : '展开阅读';
+    });
+    gateAccept.addEventListener('click', function () {
+      if (!gateReady || !gateAgree.checked) return;
+      if (gateTimer) { clearInterval(gateTimer); gateTimer = null; }
+      try { localStorage.setItem(gateKey, '1'); } catch (e) {}
+      gate.classList.remove('is-open');
+      app.removeAttribute('inert');
+      app.removeAttribute('aria-hidden');
+      document.documentElement.classList.remove('gate-locked');
+      menuBtn.focus();
+    });
+    gateReject.addEventListener('click', function () {
+      if (gateTimer) { clearInterval(gateTimer); gateTimer = null; }
+      try { window.open('', '_self'); window.close(); } catch (e) {}
+      gateBetaToggle.parentNode.style.display = 'none';
+      gateBeta.hidden = true;
+      gateExit.hidden = false;
+      ['.gate-lead', '.gate-docs', '.gate-check', '.gate-actions', '.gate-hint'].forEach(function (sel) {
+        var el = gateDialog.querySelector(sel);
+        if (el) el.style.display = 'none';
+      });
+      setTimeout(function () {
+        try { window.location.replace('about:blank'); } catch (e) {}
+      }, 300);
+    });
+    gate.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      var f = Array.prototype.filter.call(
+        gateDialog.querySelectorAll('a[href],button,input'),
+        function (el) { return !el.disabled && el.offsetParent !== null; }
+      );
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    setTimeout(function () { gateAgree.focus(); }, 60);
+  }
 
   function setNav(open) {
     app.classList.toggle('nav-open', open);
