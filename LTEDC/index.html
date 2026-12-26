@@ -7,21 +7,23 @@
 <meta name="description" content="LTEDC（LTY's Transit Expansion Decoration For MTR4）是 MTR 4.x 的装饰拓展模组，当前处于内测阶段，暂不开放下载。">
 <style>
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{height:100%;-webkit-text-size-adjust:100%}
+body{height:100%;margin:0;overflow:hidden;background:#ffffff;color:#0d0d0d;font-family:"Söhne","Inter","Segoe UI","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:inherit}
+svg{display:block}
+::selection{background:#e8e8ec}
+:focus-visible{outline:2px solid #0d0d0d;outline-offset:2px;border-radius:6px}
 :root{
   --text:#0d0d0d;--text-2:#3f3f46;--muted:#6e6e80;--faint:#8f8f96;
   --line:#e9e9ec;--line-2:#dcdce1;--surface:#f9f9f9;--surface-2:#f4f4f6;
   --hover:#ececec;--active:#e8e8ea;
 }
-body{margin:0;background:#ffffff;color:var(--text);font-family:"Söhne","Inter","Segoe UI","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-a{color:inherit}
-svg{display:block}
-::selection{background:#e8e8ec}
-:focus-visible{outline:2px solid var(--text);outline-offset:2px;border-radius:6px}
 
-.app{display:flex;min-height:100vh}
+.app{display:flex;height:100%;overflow:hidden}
+
 /* ---------- sidebar ---------- */
-.sidebar{position:fixed;top:0;bottom:0;left:0;width:260px;z-index:70;display:flex;flex-direction:column;padding:12px 10px 10px;background:var(--surface);border-right:1px solid var(--line);transition:transform .22s ease}
+.sidebar{position:fixed;top:0;bottom:0;left:0;width:260px;z-index:70;display:flex;flex-direction:column;padding:12px 10px 10px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;background:var(--surface);border-right:1px solid var(--line);transition:transform .22s ease}
+.sidebar::-webkit-scrollbar{display:none}
 .side-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 6px 10px 8px}
 .side-brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--text)}
 .side-brand .mark{width:24px;height:24px;flex:0 0 24px}
@@ -29,12 +31,12 @@ svg{display:block}
 .icon-btn:hover{background:var(--hover)}
 .nav-group{margin-top:10px}
 .nav-label{margin:0;padding:6px 10px;font-size:11.5px;line-height:1.5;font-weight:600;letter-spacing:.04em;color:var(--faint)}
-.nav-item{display:flex;align-items:center;gap:10px;min-height:36px;padding:6px 10px;border-radius:8px;font-size:14px;line-height:1.45;color:var(--text);text-decoration:none;transition:background .15s}
+.nav-item{display:flex;align-items:center;gap:10px;min-height:36px;padding:6px 10px;border-radius:8px;font-size:14px;line-height:1.45;color:var(--text);text-decoration:none;cursor:pointer;transition:background .15s}
 .nav-item svg{width:18px;height:18px;flex:0 0 18px;color:var(--text-2)}
 .nav-item:hover{background:var(--hover)}
 .nav-item.is-active{background:var(--active);font-weight:600}
 .nav-item .ext{margin-left:auto;width:13px;height:13px;color:var(--faint)}
-.side-spacer{flex:1;min-height:16px}
+.side-spacer{flex:1;min-height:12px}
 .side-status{margin:8px 4px 8px;padding:12px 12px 11px;border:1px solid var(--line);border-radius:12px;background:#ffffff}
 .status-line{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:13px;font-weight:600;line-height:1.5}
 .status-dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#0d0d0d;box-shadow:0 0 0 3px #e8e8ea}
@@ -50,8 +52,8 @@ svg{display:block}
 .app.nav-open .scrim{opacity:1;pointer-events:auto}
 
 /* ---------- main / topbar ---------- */
-.main{flex:1;min-width:0;margin-left:260px}
-.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:8px;height:56px;padding:0 20px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid #f1f1f3}
+.main{flex:1;min-width:0;height:100%;margin-left:260px;display:flex;flex-direction:column;overflow:hidden}
+.topbar{position:relative;z-index:50;flex:none;display:flex;align-items:center;gap:8px;height:56px;padding:0 20px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid #f1f1f3}
 .menu-btn{display:none}
 .top-title{display:inline-flex;align-items:center;gap:7px;padding:5px 8px;margin-left:-8px;border:0;border-radius:8px;background:transparent;font:inherit;font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--text)}
 .top-title svg{width:14px;height:14px;color:var(--faint)}
@@ -64,78 +66,103 @@ svg{display:block}
 .top-divider{width:1px;height:20px;margin:0 4px;background:var(--line)}
 .top-avatar{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;flex:0 0 28px;background:#e4e4ea;color:#0d0d0d;font-size:12px;font-weight:600;line-height:1;text-decoration:none}
 
-/* ---------- content ---------- */
-.content{max-width:768px;margin:0 auto;padding:44px 24px 88px}
+/* ---------- content / sub-views ---------- */
+.content{flex:1;min-height:0;width:100%;max-width:820px;margin:0 auto;padding:14px 24px 12px;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
+.view{display:none;flex:none}
+.view.is-active{display:flex;flex-direction:column;flex:1;min-height:0}
+.view[data-view="overview"].is-active{justify-content:center}
+.view-head{flex:none;margin:0 0 14px}
+.sec-head{margin:0 0 3px;font-size:21px;line-height:1.35;font-weight:600;letter-spacing:-.015em}
+.sec-desc{margin:0;font-size:13.5px;line-height:1.65;color:var(--muted)}
 
-/* hero */
-.hero{text-align:center;padding:28px 0 4px;scroll-margin-top:72px}
-.hero-mark{display:inline-flex;width:60px;height:60px;border-radius:17px;box-shadow:0 10px 26px rgba(13,13,13,.14)}
+/* overview / hero */
+.hero{padding:4px 0;text-align:center}
+.hero-mark{display:inline-flex;width:52px;height:52px;border-radius:15px;box-shadow:0 10px 24px rgba(13,13,13,.14)}
 .hero-mark svg{width:100%;height:100%}
-.hero h1{margin:20px 0 4px;font-size:38px;line-height:1.15;font-weight:600;letter-spacing:-.025em}
-.hero-sub{margin:0;font-size:14px;line-height:1.6;color:var(--faint)}
-.hero-desc{max-width:540px;margin:16px auto 0;font-size:16.5px;line-height:1.75;color:var(--text-2)}
+.hero h1{margin:14px 0 3px;font-size:34px;line-height:1.15;font-weight:600;letter-spacing:-.025em}
+.hero-sub{margin:0;font-size:13.5px;line-height:1.6;color:var(--faint)}
+.hero-desc{max-width:540px;margin:12px auto 0;font-size:15.5px;line-height:1.72;color:var(--text-2)}
 
-/* notice composer (ChatGPT-style input replica) */
-.composer{display:flex;align-items:center;gap:14px;max-width:660px;margin:30px auto 0;padding:13px 13px 13px 20px;text-align:left;background:#ffffff;border:1px solid #e2e2e6;border-radius:26px;box-shadow:0 8px 26px rgba(13,13,13,.06)}
-.composer-icon{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:var(--surface-2);color:var(--text-2)}
-.composer-icon svg{width:17px;height:17px}
+/* notice composer */
+.composer{display:flex;align-items:center;gap:14px;max-width:640px;margin:22px auto 0;padding:11px 11px 11px 18px;text-align:left;background:#ffffff;border:1px solid #e2e2e6;border-radius:26px;box-shadow:0 8px 26px rgba(13,13,13,.06)}
+.composer-icon{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;flex:0 0 32px;border-radius:50%;background:var(--surface-2);color:var(--text-2)}
+.composer-icon svg{width:16px;height:16px}
 .composer-text{flex:1;min-width:0}
-.composer-text strong{display:block;font-size:15.5px;line-height:1.5;font-weight:500;color:var(--text)}
-.composer-text span{display:block;margin-top:2px;font-size:12.5px;line-height:1.55;color:var(--faint)}
-.composer-send{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:#0d0d0d;color:#ffffff}
-.composer-send svg{width:16px;height:16px}
-.composer-note{margin:12px auto 0;max-width:620px;font-size:12.5px;line-height:1.6;color:var(--faint)}
+.composer-text strong{display:block;font-size:15px;line-height:1.5;font-weight:500;color:var(--text)}
+.composer-text span{display:block;margin-top:1px;font-size:12px;line-height:1.55;color:var(--faint)}
+.composer-send{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;flex:0 0 36px;border-radius:50%;background:#0d0d0d;color:#ffffff}
+.composer-send svg{width:15px;height:15px}
+.composer-note{margin:10px auto 0;max-width:620px;font-size:12.5px;line-height:1.6;color:var(--faint)}
 .composer-note a{color:var(--muted);text-decoration:underline;text-decoration-color:#c9c9d3;text-underline-offset:2px}
 .composer-note a:hover{color:var(--text)}
 
 /* suggestion chips */
-.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
-.chip{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:#ffffff;font-size:13.5px;line-height:1;color:var(--text-2);text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:#ffffff;font-size:13px;line-height:1;color:var(--text-2);text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
 .chip svg{width:15px;height:15px;color:var(--muted)}
 .chip:hover{background:var(--surface);border-color:var(--line-2);color:var(--text)}
 
-/* sections */
-.section{margin-top:68px;scroll-margin-top:76px}
-.sec-head{margin:0 0 4px;font-size:22px;line-height:1.35;font-weight:600;letter-spacing:-.015em}
-.sec-desc{margin:0;font-size:14px;line-height:1.7;color:var(--muted)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
-.card{border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;background:#ffffff;transition:border-color .15s,box-shadow .15s}
-.card:hover{border-color:var(--line-2);box-shadow:0 6px 18px rgba(13,13,13,.045)}
-.card-icon{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:var(--surface-2);color:var(--text)}
-.card-icon svg{width:18px;height:18px}
-.card h3{margin:13px 0 5px;font-size:15px;line-height:1.45;font-weight:600;letter-spacing:-.005em}
-.card p{margin:0;font-size:13.5px;line-height:1.7;color:#55555f}
+/* features grid (compact, fits without scrolling) */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.card{border:1px solid var(--line);border-radius:14px;padding:13px 14px 12px;background:#ffffff;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:var(--line-2);box-shadow:0 6px 16px rgba(13,13,13,.045)}
+.card-icon{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:var(--surface-2);color:var(--text)}
+.card-icon svg{width:16px;height:16px}
+.card h3{margin:9px 0 3px;font-size:14px;line-height:1.4;font-weight:600;letter-spacing:-.005em}
+.card p{margin:0;font-size:12.5px;line-height:1.62;color:#55555f}
+.card code{font-family:ui-monospace,SFMono-Regular,"Cascadia Mono",Consolas,monospace;font-size:11.5px;background:var(--surface-2);padding:1px 5px;border-radius:5px;color:var(--text)}
 
-/* install */
-.panel{margin-top:20px;border:1px solid var(--line);border-radius:16px;background:#ffffff;overflow:hidden}
-.steps{list-style:none;margin:0;padding:6px 18px}
-.steps li{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid #f0f0f2;font-size:14px;line-height:1.6;color:var(--text-2)}
+/* install (two compact columns) */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.col-head{margin:0 0 7px;font-size:12.5px;line-height:1.5;font-weight:600;letter-spacing:.02em;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:14px;background:#ffffff;overflow:hidden}
+.steps{list-style:none;margin:0;padding:4px 14px}
+.steps li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #f0f0f2;font-size:13px;line-height:1.6;color:var(--text-2)}
 .steps li:last-child{border-bottom:0}
-.step-no{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex:0 0 22px;margin-top:1px;border-radius:50%;background:var(--surface-2);font-size:12px;font-weight:600;line-height:1;color:var(--text)}
-.steps code,.spec-list code{font-family:ui-monospace,SFMono-Regular,"Cascadia Mono",Consolas,monospace;font-size:12.5px;background:var(--surface-2);padding:1px 6px;border-radius:5px;color:var(--text)}
-.spec-list{margin:0;padding:4px 18px}
-.spec-list > div{display:flex;gap:18px;padding:13px 0;border-bottom:1px solid #f0f0f2;font-size:14px;line-height:1.6}
+.step-no{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex:0 0 20px;margin-top:1px;border-radius:50%;background:var(--surface-2);font-size:11.5px;font-weight:600;line-height:1;color:var(--text)}
+.steps code,.spec-list code{font-family:ui-monospace,SFMono-Regular,"Cascadia Mono",Consolas,monospace;font-size:12px;background:var(--surface-2);padding:1px 5px;border-radius:5px;color:var(--text)}
+.spec-list{margin:0;padding:4px 14px}
+.spec-list > div{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid #f0f0f2;font-size:13px;line-height:1.6}
 .spec-list > div:last-child{border-bottom:0}
-.spec-list dt{flex:0 0 118px;margin:0;color:var(--muted)}
+.spec-list dt{flex:0 0 88px;margin:0;color:var(--muted)}
 .spec-list dd{flex:1;min-width:0;margin:0;color:var(--text-2);overflow-wrap:anywhere}
-.sub-head{margin:28px 0 0;font-size:15px;line-height:1.5;font-weight:600}
 
 /* beta */
-.beta-card{display:flex;gap:14px;margin-top:20px;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.beta-card{display:flex;gap:14px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
 .beta-icon{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:0 0 38px;border:1px solid var(--line);border-radius:11px;background:#ffffff;color:var(--text)}
 .beta-icon svg{width:19px;height:19px}
-.beta-card h3{margin:2px 0 4px;font-size:15.5px;line-height:1.45;font-weight:600}
+.beta-card h3{margin:1px 0 4px;font-size:15px;line-height:1.45;font-weight:600}
 .beta-card p{margin:0;font-size:13.5px;line-height:1.7;color:var(--text-2)}
-.beta-list{margin:8px 0 0;padding:0;list-style:none}
+.beta-list{margin:7px 0 0;padding:0;list-style:none}
 .beta-list li{position:relative;padding-left:16px;font-size:13.5px;line-height:1.7;color:var(--text-2)}
 .beta-list li + li{margin-top:2px}
 .beta-list li::before{content:"";position:absolute;left:2px;top:.68em;width:5px;height:5px;border-radius:50%;background:#9a9aa8}
+.beta-list a{color:var(--text);text-decoration:underline;text-decoration-color:#c9c9d3;text-underline-offset:2px}
 
-/* footer */
-.site-footer{margin-top:76px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px 24px;font-size:12.5px;line-height:1.65;color:var(--faint)}
-.site-footer p{margin:0}
-.site-footer a{color:var(--muted);text-decoration:underline;text-decoration-color:#c9c9d3;text-underline-offset:2px}
-.site-footer a:hover{color:var(--text)}
+/* footer (pinned under content) */
+.site-footer{flex:none;border-top:1px solid var(--line);padding:9px 24px;background:#ffffff}
+.footer-inner{max-width:772px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 18px;font-size:11.5px;line-height:1.55;color:var(--faint)}
+.footer-inner p{margin:0}
+.footer-inner a{color:var(--muted);text-decoration:underline;text-decoration-color:#c9c9d3;text-underline-offset:2px}
+.footer-inner a:hover{color:var(--text)}
+
+/* short viewports: compact sidebar so all entries stay visible */
+@media (max-height:720px){
+  .side-head{padding-bottom:6px}
+  .nav-group{margin-top:4px}
+  .nav-label{padding:4px 10px}
+  .nav-item{min-height:32px;padding:4px 10px}
+  .side-spacer{min-height:4px}
+  .side-status{margin:6px 4px;padding:9px 11px 8px}
+  .side-user{padding:6px 8px}
+}
+
+@media (max-height:600px){
+  .side-head{padding:2px 6px 4px 8px}
+  .nav-item{min-height:30px}
+  .side-status .st-desc{display:none}
+  .side-status .st-meta{margin-top:5px;padding-top:5px}
+}
 
 /* ---------- responsive ---------- */
 @media (max-width:1023px){
@@ -146,33 +173,40 @@ svg{display:block}
   .topbar{padding:0 12px;gap:4px}
   .top-title{margin-left:0}
 }
-@media (max-width:640px){
-  .content{padding:24px 18px 64px}
-  .hero{padding-top:14px}
-  .hero-mark{width:52px;height:52px;border-radius:15px}
-  .hero h1{font-size:31px;margin-top:16px}
-  .hero-desc{font-size:15px}
-  .composer{padding:11px 11px 11px 14px;gap:10px;border-radius:22px}
-  .composer-icon{width:30px;height:30px;flex-basis:30px}
-  .composer-text strong{font-size:14.5px}
-  .composer-text span{font-size:12px}
-  .composer-send{width:34px;height:34px;flex-basis:34px}
-  .chips{gap:8px;margin-top:18px}
-  .chip{height:33px;padding:0 12px;font-size:12.5px}
-  .section{margin-top:52px}
+@media (max-width:860px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .split{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .content{padding:12px 18px}
+  .site-footer{padding:8px 18px}
+  .footer-inner{justify-content:flex-start}
+  .view[data-view="overview"].is-active{justify-content:flex-start}
+  .hero{padding:10px 0 4px}
+  .hero-mark{width:46px;height:46px;border-radius:13px}
+  .hero h1{font-size:29px;margin-top:12px}
+  .hero-desc{font-size:14.5px}
+  .composer{padding:9px 9px 9px 13px;gap:9px;border-radius:22px}
+  .composer-icon{width:28px;height:28px;flex-basis:28px}
+  .composer-text strong{font-size:14px}
+  .composer-send{width:32px;height:32px;flex-basis:32px}
+  .chips{gap:7px;margin-top:14px}
+  .chip{height:31px;padding:0 11px;font-size:12.5px}
   .sec-head{font-size:19px}
-  .grid{grid-template-columns:1fr;gap:10px}
+  .grid{grid-template-columns:1fr;gap:8px}
   .top-link.opt{display:none}
   .top-divider{display:none}
-  .spec-list > div{flex-direction:column;gap:2px}
+  .beta-card{flex-direction:column;gap:11px;padding:16px}
+  .spec-list > div{flex-direction:column;gap:1px}
   .spec-list dt{flex:none}
-  .beta-card{flex-direction:column;gap:12px;padding:18px}
-  .site-footer{flex-direction:column}
 }
 @media print{
+  body{overflow:visible;height:auto}
+  .app{display:block;height:auto;overflow:visible}
   .sidebar,.topbar,.scrim{display:none}
-  .main{margin-left:0}
-  .content{max-width:none;padding:0}
+  .main{height:auto;margin-left:0;overflow:visible}
+  .content{max-width:none;padding:0;overflow:visible}
+  .view{display:flex !important;flex-direction:column;margin-bottom:24px}
   .card,.panel,.beta-card,.composer{break-inside:avoid;box-shadow:none}
 }
 </style>
@@ -182,7 +216,7 @@ svg{display:block}
 
   <aside class="sidebar" id="sidebar" aria-label="站内导航">
     <div class="side-head">
-      <a class="side-brand" href="index.html">
+      <a class="side-brand" href="#overview" data-view="overview">
         <span class="mark" aria-hidden="true"><svg viewBox="0 0 22 22" fill="none"><rect width="22" height="22" rx="5" fill="#0d0d0d"/><path d="M6 8h10M6 11h10M6 14h6" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/></svg></span>
         <span>LTEDC</span>
       </a>
@@ -193,19 +227,19 @@ svg{display:block}
 
     <nav class="nav-group" aria-label="页面章节">
       <p class="nav-label">站内导航</p>
-      <a class="nav-item is-active" href="#overview" data-spy="overview">
+      <a class="nav-item is-active" href="#overview" data-view="overview" aria-current="page">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16M4 12h16M4 18.5h10"/></svg>
         <span>概览</span>
       </a>
-      <a class="nav-item" href="#features" data-spy="features">
+      <a class="nav-item" href="#features" data-view="features">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/></svg>
         <span>功能特性</span>
       </a>
-      <a class="nav-item" href="#install" data-spy="install">
+      <a class="nav-item" href="#install" data-view="install">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 19.5h16"/></svg>
         <span>安装与依赖</span>
       </a>
-      <a class="nav-item" href="#beta" data-spy="beta">
+      <a class="nav-item" href="#beta" data-view="beta">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>
         <span>内测说明</span>
       </a>
@@ -258,7 +292,7 @@ svg{display:block}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4.5 7h15M4.5 12h15M4.5 17h15"/></svg>
       </button>
       <div class="top-title">
-        <span>LTEDC</span>
+        <span id="topTitle">概览</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
       </div>
       <span class="beta-pill">内测中</span>
@@ -275,128 +309,139 @@ svg{display:block}
       <span class="top-avatar" aria-hidden="true">Y</span>
     </header>
 
-    <main class="content">
+    <main class="content" id="content">
 
-      <section class="hero" id="overview">
-        <span class="hero-mark" aria-hidden="true"><svg viewBox="0 0 22 22" fill="none"><rect width="22" height="22" rx="5" fill="#0d0d0d"/><path d="M6 8h10M6 11h10M6 14h6" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/></svg></span>
-        <h1>LTEDC</h1>
-        <p class="hero-sub">LTY's Transit Expansion Decoration For MTR4</p>
-        <p class="hero-desc">MTR 4.x 的装饰拓展模组。为车站补上屏蔽门与站台方块、PIDS 显示屏、发车倒数器、标识时钟以及一整套站内设备。</p>
+      <section class="view is-active" data-view="overview" aria-label="概览">
+        <div class="hero">
+          <span class="hero-mark" aria-hidden="true"><svg viewBox="0 0 22 22" fill="none"><rect width="22" height="22" rx="5" fill="#0d0d0d"/><path d="M6 8h10M6 11h10M6 14h6" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+          <h1>LTEDC</h1>
+          <p class="hero-sub">LTY's Transit Expansion Decoration For MTR4</p>
+          <p class="hero-desc">MTR 4.x 的装饰拓展模组。为车站补上屏蔽门与站台方块、PIDS 显示屏、发车倒数器、标识时钟以及一整套站内设备。</p>
 
-        <div class="composer" role="note" aria-label="内测状态">
-          <span class="composer-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>
-          </span>
-          <span class="composer-text">
-            <strong>内测进行中，暂不开放下载</strong>
-            <span>当前版本仅面向参与内测的成员，公开下载渠道尚未开放。</span>
-          </span>
-          <span class="composer-send" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
-          </span>
-        </div>
-        <p class="composer-note">公开版本发布后会在此页与 GitHub 仓库同步公告。使用前请阅读<a href="../legal/ltedc.html">《LTEDC 用户协议》</a>。</p>
+          <div class="composer" role="note" aria-label="内测状态">
+            <span class="composer-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>
+            </span>
+            <span class="composer-text">
+              <strong>内测进行中，暂不开放下载</strong>
+              <span>当前版本仅面向参与内测的成员，公开下载渠道尚未开放。</span>
+            </span>
+            <span class="composer-send" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+            </span>
+          </div>
+          <p class="composer-note">公开版本发布后会在此页与 GitHub 仓库同步公告。使用前请阅读<a href="../legal/ltedc.html">《LTEDC 用户协议》</a>。</p>
 
-        <div class="chips">
-          <a class="chip" href="#features">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>
-            <span>功能特性</span>
-          </a>
-          <a class="chip" href="#install">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 19.5h16"/></svg>
-            <span>安装与依赖</span>
-          </a>
-          <a class="chip" href="#beta">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>
-            <span>内测说明</span>
-          </a>
-          <a class="chip" href="../legal/ltedc.html">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8L14 3.5z"/><path d="M14 3.5V8h4.5M9 12.5h6M9 16h4"/></svg>
-            <span>用户协议</span>
-          </a>
+          <nav class="chips" aria-label="快捷入口">
+            <a class="chip" href="#features" data-view="features">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>
+              <span>功能特性</span>
+            </a>
+            <a class="chip" href="#install" data-view="install">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 19.5h16"/></svg>
+              <span>安装与依赖</span>
+            </a>
+            <a class="chip" href="#beta" data-view="beta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>
+              <span>内测说明</span>
+            </a>
+            <a class="chip" href="../legal/ltedc.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8L14 3.5z"/><path d="M14 3.5V8h4.5M9 12.5h6M9 16h4"/></svg>
+              <span>用户协议</span>
+            </a>
+          </nav>
         </div>
       </section>
 
-      <section class="section" id="features">
-        <h2 class="sec-head">功能特性</h2>
-        <p class="sec-desc">基于 MTR 的列车、线路与站台数据工作，只做装饰内容；与 MTR 4.x 的列车运行、线路绘制联动。</p>
-
+      <section class="view" data-view="features" aria-label="功能特性">
+        <div class="view-head">
+          <h2 class="sec-head">功能特性</h2>
+          <p class="sec-desc">基于 MTR 的列车、线路与站台数据工作，只做装饰内容。</p>
+        </div>
         <div class="grid">
-          <article class="card">
+          <article class="card" title="全高屏蔽门（PSD）与半高屏蔽门（APG），覆盖 1 / 2 / 3 / 4 / 6 号线；到站自动开门、线路指示与门灯联动。含大理石 / RCC 站台方块，以及不需安装方速即可使用的方速屏蔽门搬运版（5 款旋转端门 + 2 款厦门滑动门）。">
             <span class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 4v16"/><path d="M7 12h2M15 12h2"/></svg>
             </span>
             <h3>屏蔽门与站台</h3>
-            <p>全高屏蔽门（PSD）与半高屏蔽门（APG），覆盖 1 / 2 / 3 / 4 / 6 号线；到站自动开门、线路指示与门灯联动。含大理石 / RCC 站台方块，以及不需安装方速即可使用的方速屏蔽门搬运版（5 款旋转端门 + 2 款厦门滑动门）。</p>
+            <p>PSD / APG 覆盖 1、2、3、4、6 号线，到站自动开门、线路指示与门灯联动；含大理石 / RCC 站台方块。</p>
           </article>
 
-          <article class="card">
+          <article class="card" title="厦门 PIDS 地铁版 / BRT 版两款，广告表走资源包并支持全局广告集；PSD-LCD 顶板挂板可横向拼接成 1~N 格长条。另有挂墙、挂顶发车倒数器与挂杆。">
             <span class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="11" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M7.5 9h4M7.5 12h6"/></svg>
             </span>
             <h3>显示屏与发车倒数器</h3>
-            <p>厦门 PIDS 地铁版 / BRT 版两款，广告表走资源包并支持全局广告集；PSD-LCD 顶板挂板可横向拼接成 1~N 格长条。另有挂墙、挂顶发车倒数器与挂杆。</p>
+            <p>厦门 PIDS 地铁 / BRT 两款，PSD-LCD 可横向拼接；另有挂墙、挂顶倒数器与挂杆。</p>
           </article>
 
-          <article class="card">
+          <article class="card" title="厦门 / 角美 / LTE 标识方块与贴墙标识，四件站外标志（挂墙 / 杆上）。时钟采用代码绘制钟面，支持刷子配置、整点报时与红石控制。">
             <span class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>
             </span>
             <h3>标识与时钟</h3>
-            <p>厦门 / 角美 / LTE 标识方块与贴墙标识，四件站外标志（挂墙 / 杆上）。时钟采用代码绘制钟面，支持刷子配置、整点报时与红石控制。</p>
+            <p>厦门 / 角美 / LTE 标识与站外标志；时钟支持刷子配置、整点报时与红石控制。</p>
           </article>
 
-          <article class="card">
+          <article class="card" title="售票机、余额查询机、进站 / 出站闸机、共享充电宝、饮料售卖机与液体安检机，配合 PIDS 与标识构成完整的站厅陈设。">
             <span class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 12.5h8M8 16h4"/></svg>
             </span>
             <h3>站内设备</h3>
-            <p>售票机、余额查询机、进站 / 出站闸机、共享充电宝、饮料售卖机与液体安检机，配合 PIDS 与标识构成完整的站厅陈设。</p>
+            <p>售票机、余额查询机、进出站闸机、共享充电宝、售卖机与液体安检机。</p>
           </article>
 
-          <article class="card">
+          <article class="card" title="eyecandy 物件包：厦门风格 26 件、南普陀 34 件（运行时 .obj 几何），另有墙面与玻璃扶手等细节方块。">
             <span class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M18.2 15.2l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7.7-1.9z"/></svg>
             </span>
             <h3>站台细节物件</h3>
-            <p>eyecandy 物件包：厦门风格 26 件、南普陀 34 件（运行时 .obj 几何），另有墙面与玻璃扶手等细节方块。</p>
+            <p>eyecandy 物件包：厦门 26 件 + 南普陀 34 件，另有墙面与玻璃扶手等细节。</p>
           </article>
 
-          <article class="card">
+          <article class="card" title="主指令 /mtr_lte 打开 LTED 仪表板（旧别名 /externallights），也可刷子右键单块配置。含发车倒数器读数、方向切换与取证调试指令。">
             <span class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M7.5 9.5l2.5 2.5-2.5 2.5M12.5 14.5h4"/></svg>
             </span>
             <h3>仪表板与指令</h3>
-            <p>主指令 <code>/mtr_lte</code> 打开 LTED 仪表板（旧别名 <code>/externallights</code>），也可刷子右键单块配置。含发车倒数器读数、方向切换与取证调试指令。</p>
+            <p><code>/mtr_lte</code> 打开 LTED 仪表板，刷子右键单块配置；含倒数器方向与调试指令。</p>
           </article>
         </div>
       </section>
 
-      <section class="section" id="install">
-        <h2 class="sec-head">安装与依赖</h2>
-        <p class="sec-desc">当前为内测阶段，安装说明供了解运行环境；正式安装包尚未公开发布。</p>
-
-        <h3 class="sub-head">运行环境</h3>
-        <dl class="panel spec-list">
-          <div><dt>运行环境</dt><dd>Fabric · Fabric API · MTR 4.x</dd></div>
-          <div><dt>Minecraft</dt><dd>1.18.2 / 1.19.2 / 1.20.1 / 1.20.4</dd></div>
-          <div><dt>客户端 / 服务端</dt><dd>双端安装：服务端负责方块注册与数据，客户端负责渲染</dd></div>
-          <div><dt>模组标识符</dt><dd><code>mtrlte</code></dd></div>
-          <div><dt>当前版本</dt><dd>v4.0.0（内测，未公开发布）</dd></div>
-          <div><dt>许可证</dt><dd>MITNC-1.0（MIT + NO CLAUDE），第三方组件许可见仓库 <code>LICENSE</code> 与 <code>NOTICE.md</code></dd></div>
-        </dl>
-
-        <h3 class="sub-head">安装步骤</h3>
-        <ol class="panel steps">
-          <li><span class="step-no" aria-hidden="true">1</span><span>安装 Fabric Loader 与 Fabric API。</span></li>
-          <li><span class="step-no" aria-hidden="true">2</span><span>安装 MTR 4.x。</span></li>
-          <li><span class="step-no" aria-hidden="true">3</span><span>将 <code>lted-&lt;version&gt;.jar</code> 放入游戏目录的 <code>mods/</code> 文件夹（正式发布后提供下载）。</span></li>
-          <li><span class="step-no" aria-hidden="true">4</span><span>可选：安装 Mod Menu，在模组列表中点「配置」直接打开 LTED 仪表板。</span></li>
-        </ol>
+      <section class="view" data-view="install" aria-label="安装与依赖">
+        <div class="view-head">
+          <h2 class="sec-head">安装与依赖</h2>
+          <p class="sec-desc">当前为内测阶段，安装说明供了解运行环境；正式安装包尚未公开发布。</p>
+        </div>
+        <div class="split">
+          <div>
+            <h3 class="col-head">运行环境</h3>
+            <dl class="panel spec-list">
+              <div><dt>运行环境</dt><dd>Fabric · Fabric API · MTR 4.x</dd></div>
+              <div><dt>Minecraft</dt><dd>1.18.2 / 1.19.2 / 1.20.1 / 1.20.4</dd></div>
+              <div><dt>安装位置</dt><dd>客户端与服务端均需安装</dd></div>
+              <div><dt>模组标识符</dt><dd><code>mtrlte</code></dd></div>
+              <div><dt>当前版本</dt><dd>v4.0.0（内测，未公开发布）</dd></div>
+              <div><dt>许可证</dt><dd>MITNC-1.0（MIT + NO CLAUDE）</dd></div>
+            </dl>
+          </div>
+          <div>
+            <h3 class="col-head">安装步骤</h3>
+            <ol class="panel steps">
+              <li><span class="step-no" aria-hidden="true">1</span><span>安装 Fabric Loader 与 Fabric API。</span></li>
+              <li><span class="step-no" aria-hidden="true">2</span><span>安装 MTR 4.x。</span></li>
+              <li><span class="step-no" aria-hidden="true">3</span><span>将 <code>lted-&lt;version&gt;.jar</code> 放入 <code>mods/</code>（正式发布后提供）。</span></li>
+              <li><span class="step-no" aria-hidden="true">4</span><span>可选：在 Mod Menu 中点击「配置」打开 LTED 仪表板。</span></li>
+            </ol>
+          </div>
+        </div>
       </section>
 
-      <section class="section" id="beta">
-        <h2 class="sec-head">内测说明</h2>
+      <section class="view" data-view="beta" aria-label="内测说明">
+        <div class="view-head">
+          <h2 class="sec-head">内测说明</h2>
+        </div>
         <div class="beta-card">
           <span class="beta-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle cx="12" cy="15.2" r="1.2"/></svg>
@@ -413,7 +458,10 @@ svg{display:block}
         </div>
       </section>
 
-      <footer class="site-footer">
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
         <p>© 2026 攸宁（__YouNing__） · LTEDC v4.0.0 · 内测阶段</p>
         <p>
           <a href="../legal/ltedc.html">用户协议</a>
@@ -422,9 +470,8 @@ svg{display:block}
           <span aria-hidden="true"> · </span>
           <a href="https://github.com/YouNing2233/LTY-s-Transit-Expansion-Decoration-For-MTR4" target="_blank" rel="noopener noreferrer">GitHub</a>
         </p>
-      </footer>
-
-    </main>
+      </div>
+    </footer>
   </div>
 </div>
 
@@ -434,6 +481,8 @@ svg{display:block}
   var menuBtn = document.getElementById('menuBtn');
   var scrim = document.getElementById('scrim');
   var sidebar = document.getElementById('sidebar');
+  var content = document.getElementById('content');
+  var topTitle = document.getElementById('topTitle');
 
   function setNav(open) {
     app.classList.toggle('nav-open', open);
@@ -449,20 +498,33 @@ svg{display:block}
     if (e.key === 'Escape') setNav(false);
   });
 
-  var links = Array.prototype.slice.call(document.querySelectorAll('[data-spy]'));
-  var sections = links.map(function (a) { return document.getElementById(a.getAttribute('data-spy')); });
-  function updateSpy() {
-    var probe = 150;
-    var idx = 0;
-    for (var i = 0; i < sections.length; i++) {
-      if (sections[i] && sections[i].getBoundingClientRect().top <= probe) idx = i;
-    }
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) idx = links.length - 1;
-    links.forEach(function (a, i) { a.classList.toggle('is-active', i === idx); });
+  var views = Array.prototype.slice.call(document.querySelectorAll('.view'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-item[data-view]'));
+  var labels = { overview: '概览', features: '功能特性', install: '安装与依赖', beta: '内测说明' };
+  var baseTitle = document.title;
+
+  function show(name) {
+    if (!Object.prototype.hasOwnProperty.call(labels, name)) name = 'overview';
+    views.forEach(function (v) {
+      v.classList.toggle('is-active', v.getAttribute('data-view') === name);
+    });
+    navLinks.forEach(function (a) {
+      var on = a.getAttribute('data-view') === name;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    if (topTitle) topTitle.textContent = labels[name];
+    document.title = name === 'overview' ? baseTitle : labels[name] + ' · LTEDC';
+    content.scrollTop = 0;
   }
-  window.addEventListener('scroll', updateSpy, { passive: true });
-  window.addEventListener('resize', updateSpy);
-  updateSpy();
+
+  function currentView() {
+    return (window.location.hash || '').replace(/^#/, '');
+  }
+
+  window.addEventListener('hashchange', function () { show(currentView()); });
+  show(currentView());
 })();
 </script>
 </body>
